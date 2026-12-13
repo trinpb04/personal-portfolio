@@ -1,0 +1,29 @@
+{
+  "id": "airflow",
+  "title": "Apache Airflow",
+  "seriesTitle": "Cùng học Apache Airflow",
+  "taglineEn": "My study log for a 24-part Apache Airflow series (Airflow 3): full lessons, runnable code, quizzes, exercises, and my own takeaways.",
+  "description": "Khóa tự học Airflow 3 đi theo series 24 bài của anh Thái Kiên trên Xóm Data (22/07 đến 12/12/2026). Mỗi bài có phần giảng giải, code chạy được, lỗi thường gặp, quiz có giải thích, bài tập có lời giải và nhật ký học của mình.",
+  "version": "Airflow 3.x (đối chiếu docs 3.4)",
+  "source": {
+    "author": "Thái Kiên",
+    "community": "Xóm Data",
+    "groupUrl": "https://www.facebook.com/groups/xomdata"
+  },
+  "project": {
+    "label": "xom-ecommerce-data-pipeline",
+    "url": "https://github.com/trinpb04/xom-ecommerce-data-pipeline"
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Season 1",
+      "subtitle": "Nền tảng: DAG, scheduling, dữ liệu đúng, vận hành cơ bản"
+    },
+    {
+      "id": "s2",
+      "title": "Season 2",
+      "subtitle": "Production: control flow, cấu hình, tải, quan sát, bảo mật, nâng cấp, asset"
+    }
+  ]
+}

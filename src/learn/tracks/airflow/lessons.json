@@ -1,0 +1,462 @@
+[
+  {
+    "n": 1,
+    "section": "s1",
+    "title": "Vì sao cần một orchestrator, và khi nào cron không còn đủ",
+    "date": "2026-07-22",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2076257389954421/",
+    "tags": ["orchestration", "cron", "control plane"],
+    "keyPoints": [
+      "Airflow là control plane (quyết định chạy gì, khi nào, sau gì); compute nặng nên giao cho data plane như warehouse, Spark, dbt.",
+      "Cron chỉ biết \"đến giờ thì chạy\". Khi có nhiều bước, team phải tự xây dependency, retry có backoff, backfill, state và observability.",
+      "Airflow đóng gói các semantics đó qua DAG, DagRun, TaskInstance.",
+      "Cron, Airflow, Dagster, Prefect: chọn theo workload, kỹ năng team và chi phí vận hành, không có tool thắng mọi bối cảnh."
+    ],
+    "selfCheck": "Liệt kê 5 thứ mà một workflow nhiều bước cần nhưng cron không tự cung cấp.",
+    "docs": [
+      { "label": "Architecture overview", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html" }
+    ]
+  },
+  {
+    "n": 2,
+    "section": "s1",
+    "title": "DAG, Task, Operator và TaskInstance khác nhau như thế nào?",
+    "date": "2026-07-24",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2077688393144654/",
+    "tags": ["DAG", "Task", "Operator", "TaskInstance", "DagRun"],
+    "keyPoints": [
+      "DAG là bản thiết kế (đồ thị có hướng, không chu trình), không phải một lần chạy.",
+      "DagRun là một lần kích hoạt; Operator là khuôn công việc; Task là operator đã cấu hình trong DAG; TaskInstance là task trong một DagRun cụ thể, có state và log riêng.",
+      "Fan-out cho task song song, fan-in mặc định chờ mọi upstream thành công. Toán tử >> chỉ khai báo phụ thuộc.",
+      "Cần lặp nghiệp vụ thì dùng Dynamic Task Mapping, nhiều DagRun, hoặc lặp có giới hạn bên trong task, không tạo cạnh vòng."
+    ],
+    "selfCheck": "Task \"load_raw\" chạy 3 ngày liên tiếp: có bao nhiêu Task, DagRun và TaskInstance?",
+    "docs": [
+      { "label": "Dags", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html" },
+      { "label": "Tasks", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/tasks.html" },
+      { "label": "Operators", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/operators.html" }
+    ]
+  },
+  {
+    "n": 3,
+    "section": "s1",
+    "title": "Bên trong Airflow 3: ai quyết định, ai chuyển việc, ai thực thi?",
+    "date": "2026-07-27",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2081205762792917/",
+    "tags": ["architecture", "scheduler", "executor", "API server", "triggerer"],
+    "keyPoints": [
+      "DAG Processor parse và serialize DAG; Scheduler tạo DagRun và xét task nào đủ điều kiện.",
+      "Executor nằm trong Scheduler, quyết định cách submit (Local, Celery, Kubernetes); worker hoặc pod mới là nơi code chạy.",
+      "Airflow 3: task runtime nói chuyện với control plane qua API Server, không truy cập thẳng metadata DB. Triggerer phục vụ deferrable operator.",
+      "Task kẹt ở queued thường do executor, worker capacity, pool hoặc queue, đừng vội đổ cho Scheduler. Scale theo bottleneck đo được."
+    ],
+    "selfCheck": "Task đứng ở trạng thái queued rất lâu trong khi Scheduler vẫn khỏe. Bạn kiểm tra những gì, theo thứ tự nào?",
+    "docs": [
+      { "label": "Architecture overview", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html" },
+      { "label": "Executor", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/index.html" },
+      { "label": "Upgrading to Airflow 3", "url": "https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html" }
+    ]
+  },
+  {
+    "n": 4,
+    "section": "s1",
+    "title": "Dựng môi trường local và chạy DAG đầu tiên",
+    "date": "2026-07-30",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2083899199190240/",
+    "tags": ["Astro CLI", "Docker", "setup", "top-level code"],
+    "keyPoints": [
+      "Astro CLI (của Astronomer, không bắt buộc) đóng gói các component vào container: astro dev init, start, parse.",
+      "Cấu trúc project: dags/, include/, requirements.txt (pin version), Dockerfile, airflow_settings.yaml (không commit secret thật).",
+      "Code ở top-level chạy mỗi lần parse: tránh gọi API, query DB, đọc file lớn.",
+      "start_date là mốc tĩnh có timezone, không dùng datetime.now(); {{ ds }} render từ logical date của run."
+    ],
+    "selfCheck": "Vì sao gọi API ở top-level của file DAG có thể làm DAG biến mất khỏi UI?",
+    "docs": [
+      { "label": "Quick start", "url": "https://airflow.apache.org/docs/apache-airflow/stable/start.html" },
+      { "label": "Running Airflow in Docker", "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html" },
+      { "label": "Astro CLI", "url": "https://www.astronomer.io/docs/astro/cli/overview" },
+      { "label": "Best practices: top-level code", "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html" }
+    ]
+  },
+  {
+    "n": 5,
+    "section": "s1",
+    "title": "TaskFlow API: code giống hàm Python nhưng không chạy ngay",
+    "date": "2026-08-01",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2083902592523234/",
+    "tags": ["TaskFlow", "@task", "XComArg"],
+    "keyPoints": [
+      "Gọi một hàm @task lúc parse chỉ tạo task và trả về XComArg, hàm chưa chạy.",
+      "Truyền output của task này vào task kia vừa tạo luồng dữ liệu vừa tạo dependency.",
+      "TaskFlow vẫn dựa trên Operator và XCom, chỉ đổi cách viết.",
+      "Tích hợp hệ thống ngoài nên ưu tiên provider operator thay vì tự viết Python trong @task."
+    ],
+    "selfCheck": "Một hàm @task trả về giá trị: lúc parse giá trị đó là gì, và nó tồn tại ở đâu khi task chạy xong?",
+    "docs": [
+      { "label": "TaskFlow tutorial", "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/taskflow.html" }
+    ]
+  },
+  {
+    "n": 6,
+    "section": "s1",
+    "title": "XCom: truyền thông tin nhỏ, không truyền cả dataset",
+    "date": "2026-08-03",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2087223012191192/",
+    "tags": ["XCom", "object storage", "anti-pattern"],
+    "keyPoints": [
+      "Task có thể chạy ở process, worker, pod khác nhau, nên biến trong RAM không dùng để giao tiếp.",
+      "XCom là phiếu gửi đồ: chỉ chứa URI, tên bảng, partition key; dữ liệu thật nằm ở object storage hoặc warehouse.",
+      "Backend mặc định ghi payload vào metadata DB; backend object storage có thể offload nhưng vẫn quản lý reference qua Airflow.",
+      "Anti-pattern: trả DataFrame lớn qua XCom; không để secret trong XCom."
+    ],
+    "selfCheck": "Task ingest ghi 12 GB đơn hàng. Task sau cần gì qua XCom, và dữ liệu nên nằm ở đâu?",
+    "docs": [
+      { "label": "XComs", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html" }
+    ]
+  },
+  {
+    "n": 7,
+    "section": "s1",
+    "title": "Task chạy hôm nay nhưng có thể xử lý dữ liệu của hôm qua",
+    "date": "2026-08-05",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2089094528670707/",
+    "tags": ["logical_date", "data interval", "timetable", "templating"],
+    "keyPoints": [
+      "Ba mốc khác nhau: logical_date (định danh run), data_interval_start/end (khoảng dữ liệu), thời điểm task thực sự chạy.",
+      "Lọc dữ liệu bằng datetime.now() làm kết quả thay đổi theo lúc chạy, retry và backfill ra số khác.",
+      "Lọc theo data interval giúp mỗi lần chạy lại tái tạo đúng cùng một phép xử lý.",
+      "Schedule và timetable phải khớp nghĩa nghiệp vụ của \"một kỳ dữ liệu\"."
+    ],
+    "selfCheck": "Run daily có interval 20/07 00:00 đến 21/07 00:00 chạy lúc 21/07 00:05. Retry lúc 22/07 thì nên xử lý dữ liệu ngày nào?",
+    "docs": [
+      { "label": "Dag runs and data intervals", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html" },
+      { "label": "Timetables", "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html" },
+      { "label": "Templates reference", "url": "https://airflow.apache.org/docs/apache-airflow/stable/templates-ref.html" }
+    ]
+  },
+  {
+    "n": 8,
+    "section": "s1",
+    "title": "Catchup và backfill: chạy bù mà không làm quá tải hệ thống",
+    "date": "2026-08-07",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2090720588508101/",
+    "tags": ["catchup", "backfill", "concurrency"],
+    "keyPoints": [
+      "Catchup: Scheduler tự tạo run cho các interval bị lỡ theo timetable.",
+      "Backfill: chủ động chọn khoảng thời gian và chính sách xử lý lại.",
+      "Cả hai chỉ an toàn khi task idempotent và có giới hạn concurrency (số run, pool).",
+      "Có checklist trước khi backfill: phạm vi, tải lên warehouse, cách ghi đè, theo dõi."
+    ],
+    "selfCheck": "Khác biệt cốt lõi giữa catchup và backfill là gì, và cái gì phải đúng trước khi bật một trong hai?",
+    "docs": [
+      { "label": "Catchup", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html" },
+      { "label": "Backfill", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html" }
+    ]
+  },
+  {
+    "n": 9,
+    "section": "s1",
+    "title": "Chạy lại không duplicate, ghi lỗi không để dữ liệu dở dang",
+    "date": "2026-08-10",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2093286701584823/",
+    "tags": ["idempotency", "atomicity", "MERGE", "watermark"],
+    "keyPoints": [
+      "Idempotent: chạy lại cho cùng kết quả. Atomic: lỗi giữa chừng không để lại trạng thái dở.",
+      "Append thuần đơn giản nhưng retry dễ nhân đôi dữ liệu.",
+      "Pattern an toàn: thay partition trong transaction, hoặc MERGE theo khóa ổn định.",
+      "Watermark giúp đọc tăng dần nhưng tự nó chưa đảm bảo idempotency; Airflow retry được, còn storage phải chịu được retry."
+    ],
+    "selfCheck": "Pipeline append đơn hàng theo ngày bị retry 2 lần. Bạn sửa bằng pattern nào, và cần gì từ nguồn để pattern đó đúng?",
+    "docs": [
+      { "label": "Best practices", "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html" }
+    ]
+  },
+  {
+    "n": 10,
+    "section": "s1",
+    "title": "Connections, Hooks và Secrets: tách cấu hình nhạy cảm khỏi DAG code",
+    "date": "2026-08-12",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2095040394742787/",
+    "tags": ["Connection", "Hook", "secrets backend", "Variable"],
+    "keyPoints": [
+      "DAG chỉ gọi tài nguyên bằng conn_id; Hook (vd PostgresHook) lo phần tích hợp.",
+      "Connection khác Variable: một bên là thông tin kết nối, một bên là giá trị cấu hình.",
+      "Connection có thể lưu ở metadata DB, biến môi trường, hoặc secrets backend ngoài.",
+      "Biến môi trường chỉ là kênh truyền, không tự an toàn; cần rotate secret và phân quyền."
+    ],
+    "selfCheck": "Muốn đổi mật khẩu database mà không sửa DAG nào, bạn cần thiết kế ba lớp nào?",
+    "docs": [
+      { "label": "Managing connections", "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/connection.html" },
+      { "label": "Variables", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/variables.html" }
+    ]
+  },
+  {
+    "n": 11,
+    "section": "s1",
+    "title": "Điều phối dbt bằng Cosmos: quan sát chi tiết hơn, vận hành phức tạp hơn",
+    "date": "2026-08-14",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2096840947896065/",
+    "tags": ["dbt", "Cosmos", "DbtDag", "DbtTaskGroup"],
+    "keyPoints": [
+      "Một task \"dbt build\" duy nhất khó quan sát và khó chạy lại từng model.",
+      "Cosmos biến đồ thị dbt thành task Airflow (DbtDag), mỗi model một node.",
+      "Đổi lại Airflow phải parse, lên lịch và lưu state cho nhiều task hơn.",
+      "Chọn execution mode theo nhu cầu cô lập môi trường và dependency."
+    ],
+    "selfCheck": "Khi nào một task dbt build là đủ, khi nào đáng chuyển sang Cosmos?",
+    "docs": [
+      { "label": "Astronomer Cosmos", "url": "https://astronomer.github.io/astronomer-cosmos/" }
+    ]
+  },
+  {
+    "n": 12,
+    "section": "s1",
+    "title": "Data quality gate: biến kiểm tra dữ liệu thành dependency có trạng thái",
+    "date": "2026-08-17",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2099542130959280/",
+    "tags": ["data quality", "SQL check", "gate"],
+    "keyPoints": [
+      "Task chạy xong chưa có nghĩa dữ liệu dùng được.",
+      "Gate khác logging: kết quả kiểm tra phải đổi state của workflow và chặn bước sau.",
+      "Hai cách: custom business gate hoặc SQL check operator của provider.",
+      "Đặt gate trước bước publish, tách lỗi dữ liệu với lỗi hạ tầng, alert kèm đủ context."
+    ],
+    "selfCheck": "Hãy chọn một rule nên chặn pipeline và một rule chỉ nên cảnh báo trong một mart doanh thu.",
+    "docs": [
+      { "label": "Common SQL operators", "url": "https://airflow.apache.org/docs/apache-airflow-providers-common-sql/stable/operators.html" }
+    ]
+  },
+  {
+    "n": 13,
+    "section": "s1",
+    "title": "Chờ dữ liệu mà không giữ worker vô ích",
+    "date": "2026-08-19",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2101345607445599/",
+    "tags": ["sensor", "reschedule", "deferrable", "triggerer", "notifier"],
+    "keyPoints": [
+      "Chờ và báo lỗi là hai trách nhiệm tách riêng.",
+      "poke giữ worker slot, hợp với chờ ngắn; reschedule nhả slot giữa các lần kiểm tra; deferrable giao việc chờ cho Triggerer.",
+      "Alert qua Notifier phải nói được cần làm gì, không chỉ báo failed.",
+      "Cân nhắc asset scheduling thay cho sensor khi nguồn phát được event."
+    ],
+    "selfCheck": "Sensor chờ file đến lúc 1h đến 3h sáng, kiểm tra 10 phút một lần: chọn mode nào, vì sao?",
+    "docs": [
+      { "label": "Sensors", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/sensors.html" },
+      { "label": "Deferrable operators", "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/deferring.html" },
+      { "label": "Notifications", "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/notifications.html" }
+    ]
+  },
+  {
+    "n": 14,
+    "section": "s1",
+    "title": "Bốn mảnh ghép production giải bốn bài toán khác nhau",
+    "date": "2026-08-21",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2103034847276675/",
+    "tags": ["executor", "dynamic task mapping", "assets", "testing"],
+    "keyPoints": [
+      "Chọn Executor theo workload, không theo kiểu \"càng xịn càng tốt\".",
+      "Dynamic Task Mapping cho fan-out theo dữ liệu runtime.",
+      "Asset-aware scheduling cho workflow chạy theo dữ liệu.",
+      "Test DAG trong CI và một production checklist; không executor nào tự biến DAG thành hệ thống production."
+    ],
+    "selfCheck": "Bốn mảnh ghép trong bài giải bốn câu hỏi gì? Ghép mỗi mảnh với câu hỏi của nó.",
+    "docs": [
+      { "label": "Executor", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/index.html" },
+      { "label": "Dynamic Task Mapping", "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/dynamic-task-mapping.html" },
+      { "label": "Assets", "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/assets.html" },
+      { "label": "Testing a Dag", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/debug.html" }
+    ]
+  },
+  {
+    "n": 15,
+    "section": "s1",
+    "title": "Checklist nền tảng: từ DAG chạy được đến data product vận hành được",
+    "date": "2026-08-24",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2105916253655201/",
+    "tags": ["checklist", "capstone", "review"],
+    "keyPoints": [
+      "Bài tổng kết Season 1, gom lại theo năm nhóm.",
+      "Workflow semantics và data correctness: interval, idempotency, quality gate.",
+      "Độ tin cậy, kiểm soát tài nguyên, bảo mật và khả năng vận hành.",
+      "Software engineering cho DAG, kèm đề xuất một capstone project để tự làm."
+    ],
+    "selfCheck": "Tự chấm một DAG bạn đang có theo năm nhóm checklist: nhóm nào yếu nhất?",
+    "docs": [
+      { "label": "Best practices", "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html" }
+    ]
+  },
+  {
+    "n": 16,
+    "section": "s2",
+    "title": "Rẽ nhánh, bỏ qua và hội tụ đúng cách",
+    "date": "2026-08-27",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2108386086741551/",
+    "tags": ["branching", "trigger rules", "skip", "ShortCircuit"],
+    "keyPoints": [
+      "Branch function chỉ chọn đường đi, không làm compute nặng.",
+      "task_id trả về phải tồn tại và nằm ngay downstream của branch.",
+      "Task join hay bị skip ngoài ý muốn vì trigger rule mặc định; chọn trigger rule theo điều kiện nghiệp vụ.",
+      "Đừng dùng all_done chỉ để task \"chạy bằng được\"; test từng nhánh, nhánh rỗng và upstream fail."
+    ],
+    "selfCheck": "Sau branch, task join bị skip. Nguyên nhân thường gặp là gì, và trigger rule nào hợp với ý \"chạy khi nhánh được chọn thành công\"?",
+    "docs": [
+      { "label": "Dags: branching and trigger rules", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html" }
+    ]
+  },
+  {
+    "n": 17,
+    "section": "s2",
+    "title": "Nhóm task, quản lý tài nguyên tạm và sinh DAG từ cấu hình",
+    "date": "2026-08-28",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2109278703318956/",
+    "tags": ["TaskGroup", "setup/teardown", "dynamic DAG generation"],
+    "keyPoints": [
+      "TaskGroup chỉ nhóm giao diện và namespace, không phải execution boundary.",
+      "Setup/teardown mô hình hóa vòng đời create, use, delete của tài nguyên tạm.",
+      "Dynamic DAG Generation sinh nhiều DAG có cấu trúc ổn định; Dynamic Task Mapping fan-out theo kết quả runtime.",
+      "Sinh DAG từ config đã có sẵn trong deployment, tránh query DB lúc parse."
+    ],
+    "selfCheck": "Bạn cần tạo cluster tạm, chạy job, rồi luôn xóa cluster kể cả khi job lỗi. Dùng cơ chế nào?",
+    "docs": [
+      { "label": "Setup and teardown", "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/setup-and-teardown.html" },
+      { "label": "Dynamic Dag generation", "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/dynamic-dag-generation.html" }
+    ]
+  },
+  {
+    "n": 18,
+    "section": "s2",
+    "title": "Mỗi loại cấu hình cần được đặt đúng chỗ",
+    "date": "2026-09-02",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2113498676230292/",
+    "tags": ["Params", "Variables", "Connections", "config"],
+    "keyPoints": [
+      "Phân loại giá trị theo vòng đời trước khi chọn chỗ lưu.",
+      "Bốn loại: Params (input theo từng run), Variables, Connections, config triển khai cùng code.",
+      "Params không phải ranh giới bảo mật.",
+      "Tránh I/O ở top-level; config tĩnh nên là env hoặc file Python đi cùng DAG bundle."
+    ],
+    "selfCheck": "Ngày chạy lại thủ công cho một run nên là Params hay Variable? Vì sao?",
+    "docs": [
+      { "label": "Params", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/params.html" },
+      { "label": "Variables", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/variables.html" },
+      { "label": "Dag bundles", "url": "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/dag-bundles.html" }
+    ]
+  },
+  {
+    "n": 19,
+    "section": "s2",
+    "title": "Giới hạn tải và đưa task tới đúng worker",
+    "date": "2026-09-04",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2115336342713192/",
+    "tags": ["pools", "concurrency", "queues", "executor"],
+    "keyPoints": [
+      "Executor chạy được 500 task không có nghĩa warehouse chịu được 500 query.",
+      "Giới hạn (pool, concurrency của DAG và hệ thống) khác định tuyến (queue, executor).",
+      "Mỗi lớp giới hạn bảo vệ một tài nguyên riêng.",
+      "Sizing bắt đầu từ quota thật của warehouse hoặc API, giữ headroom, đo queue time và service time."
+    ],
+    "selfCheck": "Warehouse chỉ chịu 20 query đồng thời, nhiều DAG cùng gọi vào. Dùng lớp giới hạn nào?",
+    "docs": [
+      { "label": "Pools", "url": "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/pools.html" },
+      { "label": "Executor", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/index.html" }
+    ]
+  },
+  {
+    "n": 20,
+    "section": "s2",
+    "title": "Quan sát hệ thống: từ log của task đến độ mới của dữ liệu",
+    "date": "2026-09-07",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2117878805792279/",
+    "tags": ["observability", "logging", "metrics", "Deadline Alerts", "freshness"],
+    "keyPoints": [
+      "Có log chưa có nghĩa là observable: phải trả lời được lỗi ở đâu, ảnh hưởng dữ liệu nào, nghẽn ở đâu, ai vừa thay đổi gì.",
+      "Cần nhiều lớp tín hiệu, từ log task tới độ mới của dữ liệu.",
+      "Dashboard tốt trả lời câu hỏi kinh doanh; alert phát ra phải hành động được; không đưa secret vào log.",
+      "Airflow 3 đã bỏ SLA cũ; Deadline Alerts (từ 3.1) vẫn experimental ở 3.3."
+    ],
+    "selfCheck": "Dashboard của bạn có trả lời được \"bảng doanh thu hôm nay đã mới chưa\" không? Cần tín hiệu gì?",
+    "docs": [
+      { "label": "Logging and monitoring", "url": "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/logging-monitoring/index.html" },
+      { "label": "Deadline Alerts", "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/deadline-alerts.html" }
+    ]
+  },
+  {
+    "n": 21,
+    "section": "s2",
+    "title": "Phân quyền không tự cô lập code của các đội",
+    "date": "2026-09-30",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2138713310375495/",
+    "tags": ["security", "auth manager", "RBAC", "multi-team"],
+    "keyPoints": [
+      "Phân quyền trên UI và cô lập code là hai lớp bảo vệ khác nhau.",
+      "Auth manager theo nguyên tắc least privilege.",
+      "Multi-team ở bản 3.3 làm được một phần, chưa cô lập hoàn toàn.",
+      "Checklist: secrets từ backend và rotate, cập nhật image, mã hóa, audit quyền trigger, clear, sửa Connection; review DAG tìm injection."
+    ],
+    "selfCheck": "Hai đội có quyền UI riêng nhưng cùng chạy trên một worker. Rủi ro nào RBAC không chặn được?",
+    "docs": [
+      { "label": "Security", "url": "https://airflow.apache.org/docs/apache-airflow/stable/security/index.html" },
+      { "label": "Auth manager", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/auth-manager/index.html" },
+      { "label": "Multi-team", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/multi-team.html" }
+    ]
+  },
+  {
+    "n": 22,
+    "section": "s2",
+    "title": "Triển khai, tính sẵn sàng cao và nâng cấp Airflow an toàn",
+    "date": "2026-10-02",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2140753830171443/",
+    "tags": ["deployment", "high availability", "upgrade", "backup"],
+    "keyPoints": [
+      "Upgrade là migration cả hệ thống, không chỉ đổi tag image.",
+      "Nền móng không được bỏ: backup và diễn tập restore metadata DB.",
+      "HA nghĩa là loại bỏ điểm lỗi thật: database, broker, object storage, key, network, credential store.",
+      "Theo dõi split-brain, queue backlog và heartbeat của component."
+    ],
+    "selfCheck": "Trước khi nâng minor version Airflow, bạn cần chuẩn bị những gì?",
+    "docs": [
+      { "label": "Production deployment", "url": "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/production-deployment.html" },
+      { "label": "Upgrading to Airflow 3", "url": "https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html" },
+      { "label": "Set up a database backend", "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/set-up-database.html" }
+    ]
+  },
+  {
+    "n": 23,
+    "section": "s2",
+    "title": "Chạy workflow khi dữ liệu đã sẵn sàng",
+    "date": "2026-10-07",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2145434746370018/",
+    "tags": ["assets", "asset events", "AssetWatcher", "event-driven"],
+    "keyPoints": [
+      "Asset đại diện cho dữ liệu; asset event cho phép DAG chạy theo trạng thái dữ liệu thay vì đồng hồ.",
+      "Asset event không chỉ là dependency giữa hai DAG.",
+      "AssetWatcher nhận event từ hệ thống ngoài; Airflow 3.3 có partition-aware scheduling.",
+      "Test các ca event thiếu, trễ, trùng và backfill; không dùng asset event làm message bus chở payload lớn."
+    ],
+    "selfCheck": "Workflow nào của bạn nên chạy theo dữ liệu thay vì cron? Cần xử lý event trễ ra sao?",
+    "docs": [
+      { "label": "Assets", "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/assets.html" },
+      { "label": "Event-driven scheduling", "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/event-scheduling.html" }
+    ]
+  },
+  {
+    "n": 24,
+    "section": "s2",
+    "title": "Nơi chạy, cách chờ, nơi giữ state và thời hạn là bốn bài toán khác nhau",
+    "date": "2026-12-12",
+    "url": "https://www.facebook.com/groups/xomdata/posts/2214093512837474/",
+    "tags": ["multiple executors", "deferrable", "state", "Deadline Alerts"],
+    "keyPoints": [
+      "Tách bốn trục trước khi chọn công nghệ: nơi chạy, cách chờ, nơi giữ state, thời hạn.",
+      "Một deployment có thể dùng nhiều executor.",
+      "Deferrable/resumable không phải là executor.",
+      "State store mới cho task và asset trong 3.3; Deadline Alerts thay hướng SLA cũ nhưng vẫn experimental, cần monitoring độc lập."
+    ],
+    "selfCheck": "Workload nào cần pod isolation, workload nào cần latency worker thấp? Bạn đặt chúng vào executor nào?",
+    "docs": [
+      { "label": "Executor (multiple executors)", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/index.html" },
+      { "label": "Deferrable operators", "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/deferring.html" },
+      { "label": "Deadline Alerts", "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/deadline-alerts.html" }
+    ]
+  }
+]

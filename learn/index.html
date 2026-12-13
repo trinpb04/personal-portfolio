@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1512" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)" />
+    <title>Learning Log | Edward Nguyen</title>
+    <meta name="description" content="Edward Nguyen's learning log: a structured Apache Airflow 3 course with lessons, runnable code, quizzes and exercises. SQL track coming soon." />
+    <meta name="author" content="Nguyen Phuoc Bao Tri" />
+    <meta property="og:title" content="Learning Log | Edward Nguyen" />
+    <meta property="og:description" content="My study log for a 24-part Apache Airflow series (Airflow 3), with lessons, quizzes, exercises and my own takeaways." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://trinpb04.vercel.app/learn/" />
+    <meta property="og:image" content="https://trinpb04.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://trinpb04.vercel.app/og-image.png" />
+    <script>
+      // Apply the shared portfolio theme before first paint (same 'theme' key as the main site).
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        var el = document.documentElement;
+        el.classList.add(t);
+        el.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/learn/main.jsx"></script>
+  </body>
+</html>

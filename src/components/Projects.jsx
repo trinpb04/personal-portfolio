@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Database, Star, GitFork, ExternalLink, FileText, GraduationCap, Rocket } from 'lucide-react';
+import { Database, Star, GitFork, ExternalLink, FileText, GraduationCap, Rocket, BookOpen } from 'lucide-react';
 import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 import projectData from '../data/projects.json';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -187,6 +187,16 @@ export default function Projects() {
                       </span>
                       <Rocket size={16} /> {t.projects.liveDemo}
                       <ExternalLink size={14} className="opacity-70 group-hover/btn:translate-x-0.5 transition-transform" />
+                    </a>
+                  )}
+
+                  {/* Learning log for the tools behind this project (internal page, same tab) */}
+                  {project.learningUrl && (
+                    <a
+                      href={project.learningUrl}
+                      className="inline-flex items-center gap-2 px-4 py-2 mb-4 w-fit rounded-full border border-card-border text-sm font-semibold text-text-primary hover:text-accent hover:border-accent transition-colors"
+                    >
+                      <BookOpen size={15} /> {t.projects.learningLog}
                     </a>
                   )}
 

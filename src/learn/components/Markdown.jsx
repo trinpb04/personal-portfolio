@@ -1,0 +1,105 @@
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { Lightbulb, AlertTriangle, Info, Bug, KeyRound } from 'lucide-react';
+import CodeBlock from './CodeBlock';
+import Quiz from './Quiz';
+import { slugify, hastText } from '../lib/text';
+
+// Lesson markdown = GitHub-flavored markdown plus a few fenced "widgets":
+//   ```python / ```sql / ...      highlighted code with a copy button
+//   ```tip / ```note / ```warning / ```mistake / ```key   callout boxes (markdown inside)
+//   ```quiz                        one multiple-choice question (JSON)
+//   ````solution                   collapsible worked solution (markdown inside;
+//                                  use 4 backticks so it can contain code fences)
+
+const CALLOUTS = {
+  tip: { title: 'Mẹo', Icon: Lightbulb },
+  note: { title: 'Ghi chú', Icon: Info },
+  info: { title: 'Bối cảnh', Icon: Info },
+  warning: { title: 'Cẩn thận', Icon: AlertTriangle },
+  mistake: { title: 'Lỗi thường gặp', Icon: Bug },
+  key: { title: 'Ý chính cần nhớ', Icon: KeyRound },
+};
+
+function Callout({ kind, body }) {
+  const { title, Icon } = CALLOUTS[kind];
+  // Optional custom title on the first line: "title: ..."
+  let heading = title;
+  let content = body;
+  const m = body.match(/^title:\s*(.+)\n/);
+  if (m) {
+    heading = m[1];
+    content = body.slice(m[0].length);
+  }
+  return (
+    <aside className={`callout callout-${kind} not-prose`}>
+      <p className="callout-title">
+        <Icon size={17} /> {heading}
+      </p>
+      <Markdown source={content} compact />
+    </aside>
+  );
+}
+
+function Solution({ body }) {
+  return (
+    <details className="group rounded-2xl border border-card-border bg-card">
+      <summary className="cursor-pointer list-none select-none px-4 py-3 min-h-12 flex items-center justify-between gap-3 font-semibold text-accent">
+        <span>Xem lời giải</span>
+        <span className="text-xs font-mono text-text-secondary group-open:hidden">mở</span>
+        <span className="text-xs font-mono text-text-secondary hidden group-open:inline">đóng</span>
+      </summary>
+      <div className="px-4 pb-4 border-t border-card-border pt-4">
+        <Markdown source={body} compact />
+      </div>
+    </details>
+  );
+}
+
+function Heading({ level, node, children }) {
+  const Tag = `h${level}`;
+  const id = slugify(hastText(node));
+  return <Tag id={id}>{children}</Tag>;
+}
+
+const components = {
+  h2: (props) => <Heading level={2} {...props} />,
+  h3: (props) => <Heading level={3} {...props} />,
+  pre({ node }) {
+    const codeEl = node.children.find((c) => c.tagName === 'code');
+    const cls = (codeEl?.properties?.className || []).find((c) => String(c).startsWith('language-'));
+    const lang = cls ? String(cls).slice('language-'.length) : '';
+    const text = hastText(codeEl).replace(/\n$/, '');
+    if (lang === 'quiz') return <Quiz raw={text} />;
+    if (lang === 'solution') return <Solution body={text} />;
+    if (CALLOUTS[lang]) return <Callout kind={lang} body={text} />;
+    // ```python title=dags/xom_orders.py
+    const title = codeEl?.data?.meta?.match(/title=(\S+)/)?.[1];
+    return <CodeBlock code={text} lang={lang} title={title} />;
+  },
+  a({ href, children }) {
+    const external = /^https?:\/\//.test(href || '');
+    return (
+      <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {children}
+      </a>
+    );
+  },
+  table({ children }) {
+    return (
+      <div className="table-wrap">
+        <table>{children}</table>
+      </div>
+    );
+  },
+};
+
+export default function Markdown({ source, compact = false }) {
+  return (
+    <div className={compact ? 'prose-lesson prose-compact' : 'prose-lesson'}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+        {source}
+      </ReactMarkdown>
+    </div>
+  );
+}

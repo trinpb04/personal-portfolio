@@ -1,0 +1,37 @@
+import { useEffect } from 'react';
+import { useRoute, useScrollTopOnChange, initEditMode } from './lib/router';
+import { getTrack } from './tracks';
+import Hub from './pages/Hub';
+import TrackPage from './pages/TrackPage';
+import LessonPage from './pages/LessonPage';
+import GlossaryPage from './pages/GlossaryPage';
+
+const EDIT = initEditMode();
+
+export default function LearnApp() {
+  const { track: trackId, page, key } = useRoute();
+  useScrollTopOnChange(key);
+  const track = trackId ? getTrack(trackId) : null;
+
+  let view;
+  let title = 'Learning Log | Edward Nguyen';
+  if (!track) {
+    view = <Hub edit={EDIT} />;
+  } else if (page === 'glossary') {
+    view = <GlossaryPage track={track} edit={EDIT} />;
+    title = `Thuật ngữ ${track.title} | Edward Nguyen`;
+  } else if (page && /^\d+$/.test(page)) {
+    view = <LessonPage track={track} n={Number(page)} edit={EDIT} />;
+    const l = track.lessons.find((x) => x.n === Number(page));
+    title = l ? `Bài ${l.n}: ${l.title} | ${track.title}` : `${track.title} Learning Log | Edward Nguyen`;
+  } else {
+    view = <TrackPage track={track} edit={EDIT} />;
+    title = `${track.title} Learning Log | Edward Nguyen`;
+  }
+
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+
+  return <div className="min-h-screen flex flex-col">{view}</div>;
+}
