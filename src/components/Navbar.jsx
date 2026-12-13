@@ -1,6 +1,21 @@
 import { useState, useEffect } from 'react';
-import { Sun, Moon, Menu, X, Languages } from 'lucide-react';
+import { Sun, Moon, Menu, X, Languages, GraduationCap } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+
+// Entry point to the /learn/ learning log (a separate page of this site).
+function StudyButton({ label, hint, className = '', compact = false }) {
+  return (
+    <a
+      href="/learn/"
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent text-[var(--background)] hover:opacity-90 transition-opacity text-xs font-bold font-display uppercase tracking-wide ${className}`}
+      aria-label={label}
+      title={hint}
+    >
+      <GraduationCap size={16} />
+      <span className={compact ? 'hidden xl:inline' : ''}>{label}</span>
+    </a>
+  );
+}
 
 export default function Navbar({ theme, setTheme }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -107,12 +122,14 @@ export default function Navbar({ theme, setTheme }) {
 
           {/* Actions */}
           <div className="hidden lg:flex items-center gap-2">
+            <StudyButton label={t.nav.study} hint={t.nav.studyHint} compact />
             <LangButton />
             <ThemeButton withLabel />
           </div>
 
           {/* Mobile actions */}
           <div className="lg:hidden flex items-center gap-2">
+            <StudyButton label={t.nav.study} hint={t.nav.studyHint} compact className="!px-2.5" />
             <LangButton />
             <ThemeButton />
             <button
@@ -144,6 +161,7 @@ export default function Navbar({ theme, setTheme }) {
                 {link.name}
               </a>
             ))}
+            <StudyButton label={t.nav.study} hint={t.nav.studyHint} className="mt-3 px-4 py-2.5 text-sm" />
           </div>
         </div>
       )}

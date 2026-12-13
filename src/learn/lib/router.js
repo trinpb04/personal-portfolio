@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 
 // Tiny hash router: #/ (hub), #/airflow (track), #/airflow/7 (lesson),
-// #/airflow/glossary. Hash routing keeps every page a static file on Vercel.
+// #/airflow/glossary, #/sql/learn/<lesson>. Hash routing keeps every page a static file on Vercel.
 
 function subscribe(cb) {
   window.addEventListener('hashchange', cb);
@@ -13,7 +13,7 @@ const getHash = () => window.location.hash;
 export function useRoute() {
   const hash = useSyncExternalStore(subscribe, getHash, () => '');
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
-  return { track: parts[0] || null, page: parts[1] || null, key: hash };
+  return { track: parts[0] || null, page: parts[1] || null, sub: parts[2] || null, key: hash };
 }
 
 export function href(...parts) {

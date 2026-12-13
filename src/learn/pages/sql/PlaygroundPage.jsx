@@ -7,7 +7,7 @@ import DialectSwitch, { EngineNote } from '../../components/sql/DialectSwitch';
 import { runQuery, preload, isTimeout, TIMEOUT_SECONDS } from '../../lib/sql/client';
 import { useDialect, loadCode, saveCode } from '../../lib/sql/practiceStore';
 import { href } from '../../lib/router';
-import { TableCard } from './shared';
+import { TableCard, SqlTabs } from './shared';
 
 const DEFAULT = `-- Sân chơi: chạy bất kỳ truy vấn đọc dữ liệu nào.
 SELECT c.city, COUNT(*) AS orders
@@ -68,7 +68,8 @@ export default function PlaygroundPage({ track }) {
 
   return (
     <>
-      <Header crumbs={[{ label: 'Luyện tập SQL', to: href('sql') }, { label: 'Sân chơi' }]} />
+      <Header crumbs={[{ label: 'SQL', to: href('sql') }, { label: 'Sân chơi' }]} />
+      <SqlTabs active="playground" />
       <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 pt-8 pb-10">
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-text-primary">Sân chơi SQL</h1>
         <p className="mt-2 text-text-secondary max-w-3xl">

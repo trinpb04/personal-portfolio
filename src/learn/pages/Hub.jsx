@@ -5,7 +5,7 @@ import { useTrackLog, progressOf } from '../lib/logStore';
 import { useProgress, personalProgressOf } from '../lib/progressStore';
 import { href } from '../lib/router';
 import { formatDate } from '../lib/storage';
-import { usePractice, solvedCount } from '../lib/sql/practiceStore';
+import { usePractice, solvedCount, useLessonProgress, lessonStatusOf } from '../lib/sql/practiceStore';
 
 function ActiveTrackCard({ track }) {
   const { entries, lessons, updatedAt } = useTrackLog(track);
@@ -45,30 +45,42 @@ function ActiveTrackCard({ track }) {
 
 function PracticeTrackCard({ track }) {
   const solved = solvedCount(usePractice(), track.exercises);
+  const lessonProgress = useLessonProgress();
+  const lessons = track.lessons || [];
+  const learned = lessons.filter((l) => lessonStatusOf(lessonProgress, l.slug) === 'done').length;
   const total = track.exercises.length;
   const pct = Math.round((solved / total) * 100);
   return (
-    <a href={href(track.id)} className="bento-card group flex flex-col gap-5 no-underline">
+    <div className="bento-card flex flex-col gap-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-mono font-bold uppercase tracking-widest text-accent mb-2">Luyện tập</p>
+          <p className="text-xs font-mono font-bold uppercase tracking-widest text-accent mb-2">Kiến thức + luyện tập</p>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-text-primary">{track.title}</h2>
           <p className="text-text-secondary mt-1">{track.seriesTitle}</p>
         </div>
-        <span className="font-display text-4xl font-bold text-accent leading-none">{total}</span>
+        <span className="text-right leading-none">
+          <span className="block font-display text-4xl font-bold text-accent">{total}</span>
+          <span className="text-xs text-text-secondary">bài luyện</span>
+        </span>
       </div>
       <p className="text-text-secondary leading-relaxed">{track.description}</p>
       <div>
         <ProgressBar value={pct} />
         <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-sm text-text-secondary">
-          <span><b className="text-text-primary">{solved}/{total}</b> bài bạn đã giải trên máy này</span>
+          <span><b className="text-text-primary">{learned}/{lessons.length}</b> bài lý thuyết đã học</span>
+          <span><b className="text-text-primary">{solved}/{total}</b> bài luyện đã giải</span>
           <span>SQLite và PostgreSQL</span>
         </div>
       </div>
-      <span className="inline-flex items-center gap-2 font-semibold text-accent mt-auto">
-        Vào luyện <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
-      </span>
-    </a>
+      <div className="flex flex-wrap gap-x-6 gap-y-2 mt-auto">
+        <a href={href(track.id, 'learn')} className="group inline-flex items-center gap-2 font-semibold text-accent">
+          Học kiến thức <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
+        </a>
+        <a href={href(track.id)} className="group inline-flex items-center gap-2 font-semibold text-text-primary hover:text-accent">
+          Vào luyện tập <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+    </div>
   );
 }
 
@@ -88,7 +100,7 @@ function SoonTrackCard({ track }) {
 }
 
 const STEPS = [
-  { Icon: BookOpen, title: 'Đọc bài', text: 'Mỗi bài giảng giải khái niệm từ gốc, có ví dụ chạy được trên Airflow 3. Đọc tới cuối bài là trang tự ghi nhận đã học trên máy bạn.' },
+  { Icon: BookOpen, title: 'Đọc bài', text: 'Mỗi bài giảng giải khái niệm từ gốc, có ví dụ chạy được (Airflow 3, hoặc SQL chạy ngay trên trang). Đọc tới cuối bài là trang tự ghi nhận đã học trên máy bạn.' },
   { Icon: ListChecks, title: 'Làm quiz', text: 'Câu hỏi trắc nghiệm có giải thích, chấm ngay trên trang, lưu trên máy bạn.' },
   { Icon: Code2, title: 'Làm bài tập', text: 'Bài tập thực hành có lời giải mẫu. Track SQL chấm tự động ngay trên trình duyệt.' },
   { Icon: NotebookPen, title: 'Ghi takeaway', text: 'Sau mỗi bài mình ghi lại điều rút ra và gắn link code thật.' },

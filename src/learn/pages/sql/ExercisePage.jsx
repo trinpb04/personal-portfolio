@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Play, Send, RotateCcw, Lightbulb, Eye, CheckCircle2, XCircle, Loader2, Database } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Play, Send, RotateCcw, Lightbulb, Eye, CheckCircle2, XCircle, Loader2, Database, BookOpen } from 'lucide-react';
 import { Header, Footer } from '../../components/ui';
 import Markdown from '../../components/Markdown';
 import CodeBlock from '../../components/CodeBlock';
@@ -11,7 +11,7 @@ import { grade } from '../../lib/sql/grade';
 import { usePractice, practiceActions, statusOf, useDialect, loadCode, saveCode } from '../../lib/sql/practiceStore';
 import { solutionFor } from '../../tracks/sql/exercises';
 import { href } from '../../lib/router';
-import { LevelBadge, PracticeStatusIcon, SkillTag, TableCard } from './shared';
+import { LevelBadge, PracticeStatusIcon, SkillTag, TableCard, SqlTabs } from './shared';
 
 const expectedCache = new Map();
 
@@ -214,10 +214,12 @@ export default function ExercisePage({ track, slug }) {
   };
 
   const tables = ex.tables.map((t) => track.schema.find((s) => s.table === t)).filter(Boolean);
+  const lessonsFor = (track.lessons || []).filter((l) => l.practice.includes(ex.slug)).slice(0, 2);
 
   return (
     <>
-      <Header crumbs={[{ label: 'Luyện tập SQL', to: href('sql') }, { label: `${idx + 1}. ${ex.title}` }]} />
+      <Header crumbs={[{ label: 'SQL', to: href('sql') }, { label: `${idx + 1}. ${ex.title}` }]} />
+      <SqlTabs active="practice" />
       <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 pt-6 pb-10">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           {/* ---------------- problem ---------------- */}
@@ -235,6 +237,16 @@ export default function ExercisePage({ track, slug }) {
               <div className="flex flex-wrap gap-1.5 mt-3">
                 {ex.skills.map((s) => <SkillTag key={s}>{s}</SkillTag>)}
               </div>
+              {lessonsFor.length > 0 && (
+                <p className="mt-3 text-sm text-text-secondary flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <BookOpen size={15} className="text-accent" /> Ôn kiến thức:
+                  {lessonsFor.map((l, i) => (
+                    <a key={l.slug} href={href('sql', 'learn', l.slug)} className="text-accent hover:underline">
+                      {l.title}{i < lessonsFor.length - 1 ? ',' : ''}
+                    </a>
+                  ))}
+                </p>
+              )}
             </div>
 
             <div className="rounded-2xl border border-card-border bg-card p-5">

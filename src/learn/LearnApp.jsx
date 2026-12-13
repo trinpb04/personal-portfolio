@@ -8,11 +8,13 @@ import GlossaryPage from './pages/GlossaryPage';
 import PracticePage from './pages/sql/PracticePage';
 import ExercisePage from './pages/sql/ExercisePage';
 import PlaygroundPage from './pages/sql/PlaygroundPage';
+import LearnHomePage from './pages/sql/LearnHomePage';
+import SqlLessonPage from './pages/sql/SqlLessonPage';
 
 const EDIT = initEditMode();
 
 export default function LearnApp() {
-  const { track: trackId, page, key } = useRoute();
+  const { track: trackId, page, sub, key } = useRoute();
   useScrollTopOnChange(key);
   const track = trackId ? getTrack(trackId) : null;
 
@@ -24,6 +26,13 @@ export default function LearnApp() {
     if (!page) {
       view = <PracticePage track={track} />;
       title = 'Luyện tập SQL | Edward Nguyen';
+    } else if (page === 'learn' && !sub) {
+      view = <LearnHomePage track={track} />;
+      title = 'Kiến thức SQL | Edward Nguyen';
+    } else if (page === 'learn') {
+      view = <SqlLessonPage track={track} slug={sub} />;
+      const l = track.lessons.find((x) => x.slug === sub);
+      title = l ? `${l.title} | Kiến thức SQL` : 'Kiến thức SQL | Edward Nguyen';
     } else if (page === 'playground') {
       view = <PlaygroundPage track={track} />;
       title = 'Sân chơi SQL | Edward Nguyen';

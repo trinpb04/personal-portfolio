@@ -55,9 +55,20 @@ Quy ước: không dùng dấu gạch dài (em dash) trong chữ hiển thị; k
 2. Trong `src/learn/tracks/index.js`: import các file, thêm `import.meta.glob('./sql/content/*.md', ...)`, thay mục placeholder `sql` bằng track thật với `status: 'active'`.
 3. `npx eslint src/learn` và `npm run build`.
 
-## SQL practice track (`#/sql`)
+## SQL track (`#/sql`)
 
-- `tracks/sql/exercises.js`: the exercises (prompt, hints, solution, explanation). A solution is one string, or `{ sqlite, postgres }` when the dialects differ.
+Three sections share one tab bar: Kiến thức (`#/sql/learn`, theory), Luyện tập (`#/sql`, graded exercises) and Sân chơi (`#/sql/playground`).
+
+### Theory lessons (`#/sql/learn/<slug>`)
+
+- `tracks/sql/lessons.js` lists the 26 lessons in three levels (Cơ bản, Trung cấp, Nâng cao, which map to the Dễ, Trung bình, Khó/Ác mộng exercises) and the exercise slugs each lesson links to. Bodies are `tracks/sql/lessons/<slug>.md`, loaded on demand.
+- Lesson markdown supports the usual widgets plus ` ```sqlrun `: an editable example that runs on the reader's chosen engine. Put `-- @sqlite` and `-- @postgres` marker lines in a block to give each dialect its own query. A block starting with `-- expect-error` must fail on both engines; one containing `-- engines-differ` may differ by design.
+- After editing, run `node src/learn/tracks/sql/tools/verify-lessons.mjs`: every example must run on both engines and agree, quizzes must parse, practice slugs must exist and the text must not contain an em dash.
+- Reading progress (`learn:sql:lessons`) and quiz answers (`learn:sql:quiz`) are stored per browser; reaching the end of a lesson marks it done.
+
+### Practice exercises
+
+- `tracks/sql/exercises.js` and `exercises-more.js`: the exercises (prompt, hints, solution, explanation), merged and grouped by level. A solution is one string, or `{ sqlite, postgres }` when the dialects differ.
 - `tracks/sql/dataset.*.sql` and `schema.json` are generated: edit `tools/gen-dataset.mjs`, then run `node src/learn/tracks/sql/tools/gen-dataset.mjs`.
 - After any change run `node src/learn/tracks/sql/tools/verify-exercises.mjs`: every solution must run on SQLite and PostgreSQL, return rows, and both engines must agree.
 - Queries run in a Web Worker (`lib/sql/worker.js`): SQLite via sql.js, PostgreSQL via PGlite (loaded only when chosen). The data is read-only and a query is stopped after 10 seconds.

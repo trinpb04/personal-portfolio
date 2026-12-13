@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Search, Shuffle, TerminalSquare, RotateCcw, Cpu } from 'lucide-react';
+import { Search, Shuffle, TerminalSquare, RotateCcw, Cpu, BookOpen } from 'lucide-react';
 import { Header, Footer, ProgressBar } from '../../components/ui';
 import { usePractice, practiceActions, statusOf, solvedCount } from '../../lib/sql/practiceStore';
 import { href } from '../../lib/router';
 import { LEVELS } from '../../tracks/sql/exercises';
-import { LevelBadge, PracticeStatusIcon, SkillTag } from './shared';
+import { LevelBadge, PracticeStatusIcon, SkillTag, SqlTabs } from './shared';
 import { LEVEL_META } from './levels';
 
 const STATUS_FILTERS = [
@@ -70,13 +70,16 @@ export default function PracticePage({ track }) {
 
   return (
     <>
-      <Header crumbs={[{ label: 'Luyện tập SQL' }]} />
+      <Header crumbs={[{ label: 'SQL', to: href('sql') }, { label: 'Luyện tập' }]} />
+      <SqlTabs active="practice" />
       <main className="flex-1">
         <section className="max-w-[1400px] mx-auto px-4 sm:px-6 pt-12 pb-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] items-start">
           <div>
             <p className="text-xs font-mono font-bold uppercase tracking-widest text-accent mb-3">SQL · {exercises.length} bài chấm tự động</p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-text-primary leading-[1.05]">Luyện tập SQL</h1>
-            <p className="mt-4 text-lg text-text-primary max-w-3xl">{track.description}</p>
+            <p className="mt-4 text-lg text-text-primary max-w-3xl">
+              Từ SELECT cơ bản tới JOIN, GROUP BY, window function, CTE đệ quy, cohort và RFM. Viết truy vấn, bấm Nộp bài và biết ngay đúng sai. Mới học? Đọc phần Kiến thức trước: mỗi cấp Cơ bản, Trung cấp, Nâng cao ứng với độ khó Dễ, Trung bình, Khó.
+            </p>
             <ul className="mt-5 grid gap-2 sm:grid-cols-2 text-sm text-text-secondary max-w-3xl">
               <li className="flex gap-2"><Cpu size={16} className="text-accent shrink-0 mt-0.5" /> Chọn SQLite hoặc PostgreSQL thật, chạy ngay trên trình duyệt bằng WebAssembly.</li>
               <li className="flex gap-2"><TerminalSquare size={16} className="text-accent shrink-0 mt-0.5" /> Một bộ dữ liệu bán lẻ 8 bảng dùng chung cho mọi bài, xem được trong Sân chơi.</li>
@@ -85,6 +88,9 @@ export default function PracticePage({ track }) {
               <button type="button" onClick={randomUnsolved} className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 min-h-11 font-semibold text-[var(--background)] hover:opacity-90">
                 <Shuffle size={16} /> Bài ngẫu nhiên chưa giải
               </button>
+              <a href={href('sql', 'learn')} className="inline-flex items-center gap-2 rounded-xl border border-card-border bg-card px-4 min-h-11 font-semibold text-text-primary hover:border-accent hover:text-accent">
+                <BookOpen size={16} /> Học kiến thức trước
+              </a>
               <a href={href('sql', 'playground')} className="inline-flex items-center gap-2 rounded-xl border border-card-border bg-card px-4 min-h-11 font-semibold text-text-primary hover:border-accent hover:text-accent">
                 <TerminalSquare size={16} /> Sân chơi và bộ dữ liệu
               </a>

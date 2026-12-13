@@ -1,9 +1,37 @@
 import { useState } from 'react';
-import { CheckCircle2, CircleDot, Circle, Table2, Play, Loader2 } from 'lucide-react';
+import { CheckCircle2, CircleDot, Circle, Table2, Play, Loader2, BookOpen, Dumbbell, TerminalSquare } from 'lucide-react';
+import { href } from '../../lib/router';
 import ResultTable from '../../components/sql/ResultTable';
 import { runQuery } from '../../lib/sql/client';
 import { LEVEL_META } from './levels';
 
+const SQL_TABS = [
+  { id: 'learn', label: 'Kiến thức', Icon: BookOpen, to: href('sql', 'learn') },
+  { id: 'practice', label: 'Luyện tập', Icon: Dumbbell, to: href('sql') },
+  { id: 'playground', label: 'Sân chơi', Icon: TerminalSquare, to: href('sql', 'playground') },
+];
+
+// Section switcher shared by every SQL page.
+export function SqlTabs({ active }) {
+  return (
+    <nav aria-label="Mục SQL" className="border-b border-card-border bg-[var(--background)]">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto">
+        {SQL_TABS.map(({ id, label, Icon, to }) => (
+          <a
+            key={id}
+            href={to}
+            aria-current={active === id ? 'page' : undefined}
+            className={`inline-flex items-center gap-2 px-3 sm:px-4 min-h-12 text-sm font-semibold border-b-2 -mb-px whitespace-nowrap transition-colors ${
+              active === id ? 'border-accent text-text-primary' : 'border-transparent text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            <Icon size={16} className={active === id ? 'text-accent' : ''} /> {label}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
 
 export function LevelBadge({ level, small = false }) {
   const m = LEVEL_META[level];

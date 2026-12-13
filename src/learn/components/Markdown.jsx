@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Lightbulb, AlertTriangle, Info, Bug, KeyRound } from 'lucide-react';
@@ -5,10 +6,14 @@ import CodeBlock from './CodeBlock';
 import Quiz from './Quiz';
 import { slugify, hastText } from '../lib/text';
 
+// Runnable SQL examples load the editor and engine client only when a lesson uses them.
+const SqlRunner = lazy(() => import('./sql/SqlRunner'));
+
 // Lesson markdown = GitHub-flavored markdown plus a few fenced "widgets":
 //   ```python / ```sql / ...      highlighted code with a copy button
 //   ```tip / ```note / ```warning / ```mistake / ```key   callout boxes (markdown inside)
 //   ```quiz                        one multiple-choice question (JSON)
+//   ```sqlrun                      editable SQL example that runs in the browser (SQL track)
 //   ````solution                   collapsible worked solution (markdown inside;
 //                                  use 4 backticks so it can contain code fences)
 
@@ -72,6 +77,13 @@ const components = {
     const text = hastText(codeEl).replace(/\n$/, '');
     if (lang === 'quiz') return <Quiz raw={text} />;
     if (lang === 'solution') return <Solution body={text} />;
+    if (lang === 'sqlrun') {
+      return (
+        <Suspense fallback={<CodeBlock code={text} lang="sql" />}>
+          <SqlRunner body={text} />
+        </Suspense>
+      );
+    }
     if (CALLOUTS[lang]) return <Callout kind={lang} body={text} />;
     // ```python title=dags/xom_orders.py
     const title = codeEl?.data?.meta?.match(/title=(\S+)/)?.[1];

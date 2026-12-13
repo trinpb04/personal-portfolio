@@ -9,9 +9,18 @@ import airflowLog from './airflow/log.json';
 import airflowGlossary from './airflow/glossary.json';
 import sqlExercises from './sql/exercises.js';
 import sqlSchema from './sql/schema.json';
+import { LESSONS as sqlLessons, COURSE_LEVELS as sqlLevels } from './sql/lessons.js';
 
 // Lesson bodies are loaded on demand, one chunk per lesson.
 const airflowContent = import.meta.glob('./airflow/content/*.md', { query: '?raw', import: 'default' });
+const sqlLessonContent = import.meta.glob('./sql/lessons/*.md', { query: '?raw', import: 'default' });
+
+function lessonLoader(globbed) {
+  return (slug) => {
+    const load = globbed[`./sql/lessons/${slug}.md`];
+    return load ? load().then((md) => md.replace(/\r\n?/g, '\n')) : Promise.resolve(null);
+  };
+}
 
 function contentLoader(globbed) {
   const byNumber = {};
@@ -38,11 +47,14 @@ export const TRACKS = [
     kind: 'practice',
     status: 'active',
     title: 'SQL',
-    seriesTitle: 'Luyện tập SQL chấm tự động',
+    seriesTitle: 'Học và luyện SQL chấm tự động',
     taglineEn: 'Auto-graded SQL practice that runs real SQLite and PostgreSQL in the browser.',
-    description: 'Từ SELECT cơ bản tới JOIN, GROUP BY, window function, CTE đệ quy, cohort và sessionization. Viết truy vấn, bấm Nộp bài và biết ngay đúng sai.',
+    description: 'Kiến thức chia ba cấp Cơ bản, Trung cấp, Nâng cao, mỗi bài có ví dụ chạy ngay trên trình duyệt. Kèm kho bài luyện chấm tự động từ SELECT tới window function, CTE đệ quy, cohort và RFM.',
     exercises: sqlExercises,
     schema: sqlSchema,
+    lessons: sqlLessons,
+    courseLevels: sqlLevels,
+    loadLesson: lessonLoader(sqlLessonContent),
   },
 ];
 

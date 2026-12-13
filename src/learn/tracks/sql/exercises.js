@@ -3,6 +3,8 @@
 // prompt (markdown), hints, solution (string for both dialects, or { sqlite, postgres }), explain (markdown).
 // Verify after editing: node src/learn/tracks/sql/tools/verify-exercises.mjs
 
+import more from './exercises-more.js';
+
 const LINE = 'oi.quantity * oi.unit_price * (1 - oi.discount)';
 
 export const LEVELS = [
@@ -1397,7 +1399,11 @@ LIMIT 5;`,
   },
 ];
 
-export default exercises;
+// Merge both batches, grouped by level (stable sort keeps authoring order inside a level).
+const ORDER = { easy: 0, medium: 1, hard: 2, nightmare: 3 };
+const all = [...exercises, ...more].sort((a, b) => ORDER[a.level] - ORDER[b.level]);
+
+export default all;
 
 export function solutionFor(exercise, dialect) {
   return typeof exercise.solution === 'string' ? exercise.solution : exercise.solution[dialect];

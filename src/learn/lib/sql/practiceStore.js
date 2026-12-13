@@ -5,6 +5,7 @@ import { readJSON, writeJSON, removeKey } from '../storage';
 //   learn:sql:practice         { [slug]: { status: 'solved'|'attempted', attempts, solvedAt, dialects: { sqlite?: true, postgres?: true } } }
 //   learn:sql:dialect          'sqlite' | 'postgres'
 //   learn:sql:code:<slug>:<d>  the learner's last query for that exercise and dialect
+//   learn:sql:lessons          { [lessonSlug]: { status: 'learning'|'done', openedAt, doneAt? } }
 
 const KEY = 'learn:sql:practice';
 const DIALECT_KEY = 'learn:sql:dialect';
@@ -101,4 +102,64 @@ export function loadCode(slug, dialect) {
 export function saveCode(slug, dialect, code) {
   if (code === null) removeKey(codeKey(slug, dialect));
   else writeJSON(codeKey(slug, dialect), code);
+}
+
+// ---- lesson (theory) progress
+const LESSONS_KEY = 'learn:sql:lessons';
+let lessonsCache = null;
+
+function getLessons() {
+  if (!lessonsCache) lessonsCache = readJSON(LESSONS_KEY, {});
+  return lessonsCache;
+}
+
+function saveLessons(next) {
+  lessonsCache = next;
+  writeJSON(LESSONS_KEY, next);
+  emit();
+}
+
+function subscribeLessons(cb) {
+  listeners.add(cb);
+  const onStorage = (e) => {
+    if (e.key === LESSONS_KEY) {
+      lessonsCache = null;
+      cb();
+    }
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    listeners.delete(cb);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+export function useLessonProgress() {
+  return useSyncExternalStore(subscribeLessons, getLessons, () => ({}));
+}
+
+export const lessonActions = {
+  open(slug) {
+    const state = getLessons();
+    if (state[slug]) return;
+    saveLessons({ ...state, [slug]: { status: 'learning', openedAt: new Date().toISOString() } });
+  },
+  setDone(slug, done) {
+    const state = getLessons();
+    const prev = state[slug] || { openedAt: new Date().toISOString() };
+    const entry = done ? { ...prev, status: 'done', doneAt: prev.doneAt || new Date().toISOString() } : { ...prev, status: 'learning', doneAt: undefined };
+    saveLessons({ ...state, [slug]: entry });
+  },
+  autoComplete(slug) {
+    const state = getLessons();
+    if (state[slug]?.status === 'done') return;
+    lessonActions.setDone(slug, true);
+  },
+  reset() {
+    saveLessons({});
+  },
+};
+
+export function lessonStatusOf(state, slug) {
+  return state[slug]?.status || 'todo';
 }
