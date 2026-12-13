@@ -5,6 +5,9 @@ import Hub from './pages/Hub';
 import TrackPage from './pages/TrackPage';
 import LessonPage from './pages/LessonPage';
 import GlossaryPage from './pages/GlossaryPage';
+import PracticePage from './pages/sql/PracticePage';
+import ExercisePage from './pages/sql/ExercisePage';
+import PlaygroundPage from './pages/sql/PlaygroundPage';
 
 const EDIT = initEditMode();
 
@@ -17,6 +20,18 @@ export default function LearnApp() {
   let title = 'Learning Log | Edward Nguyen';
   if (!track) {
     view = <Hub edit={EDIT} />;
+  } else if (track.kind === 'practice') {
+    if (!page) {
+      view = <PracticePage track={track} />;
+      title = 'Luyện tập SQL | Edward Nguyen';
+    } else if (page === 'playground') {
+      view = <PlaygroundPage track={track} />;
+      title = 'Sân chơi SQL | Edward Nguyen';
+    } else {
+      view = <ExercisePage track={track} slug={page} />;
+      const ex = track.exercises.find((e) => e.slug === page);
+      title = ex ? `${ex.title} | Luyện tập SQL` : 'Luyện tập SQL | Edward Nguyen';
+    }
   } else if (page === 'glossary') {
     view = <GlossaryPage track={track} edit={EDIT} />;
     title = `Thuật ngữ ${track.title} | Edward Nguyen`;

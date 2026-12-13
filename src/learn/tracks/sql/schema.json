@@ -1,0 +1,328 @@
+[
+  {
+    "table": "customers",
+    "description": "Khách hàng đã đăng ký tài khoản.",
+    "columns": [
+      {
+        "name": "customer_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã khách hàng (khóa chính)"
+      },
+      {
+        "name": "full_name",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "Họ tên"
+      },
+      {
+        "name": "email",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "Email, có thể NULL"
+      },
+      {
+        "name": "city",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "Thành phố, có thể NULL"
+      },
+      {
+        "name": "signup_date",
+        "sqlite": "TEXT",
+        "postgres": "DATE",
+        "description": "Ngày đăng ký, dạng 'YYYY-MM-DD'"
+      },
+      {
+        "name": "segment",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "Nhóm khách: 'regular' hoặc 'vip'"
+      },
+      {
+        "name": "referred_by",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "customer_id của người giới thiệu, NULL nếu tự đăng ký"
+      }
+    ],
+    "rows": 64
+  },
+  {
+    "table": "orders",
+    "description": "Đơn hàng năm 2025. Giá trị đơn = tổng dòng trong order_items + shipping_fee.",
+    "columns": [
+      {
+        "name": "order_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã đơn (khóa chính)"
+      },
+      {
+        "name": "customer_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Khách đặt đơn → customers"
+      },
+      {
+        "name": "order_date",
+        "sqlite": "TEXT",
+        "postgres": "TIMESTAMP",
+        "description": "Thời điểm đặt, dạng 'YYYY-MM-DD HH:MM:SS'"
+      },
+      {
+        "name": "status",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "'pending', 'shipped', 'delivered', 'cancelled', 'returned'"
+      },
+      {
+        "name": "channel",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "Kênh bán: 'web', 'app', 'store'"
+      },
+      {
+        "name": "shipping_fee",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Phí giao hàng (VND)"
+      },
+      {
+        "name": "employee_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Nhân viên bán tại cửa hàng → employees; NULL với đơn online"
+      }
+    ],
+    "rows": 430
+  },
+  {
+    "table": "order_items",
+    "description": "Từng dòng sản phẩm trong đơn. Thành tiền một dòng = quantity * unit_price * (1 - discount).",
+    "columns": [
+      {
+        "name": "order_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã đơn → orders"
+      },
+      {
+        "name": "product_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã sản phẩm → products"
+      },
+      {
+        "name": "quantity",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Số lượng"
+      },
+      {
+        "name": "unit_price",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Đơn giá lúc bán (VND)"
+      },
+      {
+        "name": "discount",
+        "sqlite": "REAL",
+        "postgres": "NUMERIC(4,2)",
+        "description": "Tỉ lệ giảm giá: 0, 0.05, 0.1 hoặc 0.2"
+      }
+    ],
+    "rows": 793
+  },
+  {
+    "table": "products",
+    "description": "Danh mục sản phẩm.",
+    "columns": [
+      {
+        "name": "product_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã sản phẩm (khóa chính)"
+      },
+      {
+        "name": "product_name",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "Tên sản phẩm"
+      },
+      {
+        "name": "category_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Danh mục → categories"
+      },
+      {
+        "name": "price",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Giá bán niêm yết (VND)"
+      },
+      {
+        "name": "cost",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Giá vốn (VND)"
+      },
+      {
+        "name": "stock",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Tồn kho hiện tại"
+      },
+      {
+        "name": "is_active",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "1 = đang bán, 0 = ngừng bán"
+      },
+      {
+        "name": "launched_date",
+        "sqlite": "TEXT",
+        "postgres": "DATE",
+        "description": "Ngày ra mắt, dạng 'YYYY-MM-DD'"
+      }
+    ],
+    "rows": 32
+  },
+  {
+    "table": "categories",
+    "description": "Danh mục dạng cây: danh mục con trỏ tới danh mục cha qua parent_id.",
+    "columns": [
+      {
+        "name": "category_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã danh mục (khóa chính)"
+      },
+      {
+        "name": "category_name",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "Tên danh mục"
+      },
+      {
+        "name": "parent_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Danh mục cha → categories, NULL nếu là gốc"
+      }
+    ],
+    "rows": 10
+  },
+  {
+    "table": "payments",
+    "description": "Các lần thanh toán. Một đơn có thể có 0, 1 hoặc nhiều lần thanh toán.",
+    "columns": [
+      {
+        "name": "payment_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã thanh toán (khóa chính)"
+      },
+      {
+        "name": "order_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã đơn → orders"
+      },
+      {
+        "name": "paid_at",
+        "sqlite": "TEXT",
+        "postgres": "TIMESTAMP",
+        "description": "Thời điểm thanh toán, dạng 'YYYY-MM-DD HH:MM:SS'"
+      },
+      {
+        "name": "method",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "'cod', 'card', 'ewallet', 'bank', 'cash'"
+      },
+      {
+        "name": "amount",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Số tiền (VND)"
+      }
+    ],
+    "rows": 423
+  },
+  {
+    "table": "employees",
+    "description": "Nhân viên; manager_id trỏ tới quản lý trực tiếp.",
+    "columns": [
+      {
+        "name": "employee_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã nhân viên (khóa chính)"
+      },
+      {
+        "name": "full_name",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "Họ tên"
+      },
+      {
+        "name": "title",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "Chức danh"
+      },
+      {
+        "name": "manager_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Quản lý trực tiếp → employees, NULL với giám đốc"
+      },
+      {
+        "name": "hire_date",
+        "sqlite": "TEXT",
+        "postgres": "DATE",
+        "description": "Ngày vào làm, dạng 'YYYY-MM-DD'"
+      }
+    ],
+    "rows": 10
+  },
+  {
+    "table": "web_events",
+    "description": "Hành vi trên website/app tháng 11 và 12/2025.",
+    "columns": [
+      {
+        "name": "event_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Mã sự kiện (khóa chính)"
+      },
+      {
+        "name": "customer_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Khách → customers"
+      },
+      {
+        "name": "event_time",
+        "sqlite": "TEXT",
+        "postgres": "TIMESTAMP",
+        "description": "Thời điểm, dạng 'YYYY-MM-DD HH:MM:SS'"
+      },
+      {
+        "name": "event_type",
+        "sqlite": "TEXT",
+        "postgres": "TEXT",
+        "description": "'view', 'cart' hoặc 'checkout'"
+      },
+      {
+        "name": "product_id",
+        "sqlite": "INTEGER",
+        "postgres": "INTEGER",
+        "description": "Sản phẩm liên quan → products"
+      }
+    ],
+    "rows": 568
+  }
+]

@@ -54,3 +54,12 @@ Quy ước: không dùng dấu gạch dài (em dash) trong chữ hiển thị; k
 1. Tạo `src/learn/tracks/sql/` với `track.json`, `lessons.json`, `log.json`, `glossary.json`, `content/01.md...` (theo mẫu của `airflow/`).
 2. Trong `src/learn/tracks/index.js`: import các file, thêm `import.meta.glob('./sql/content/*.md', ...)`, thay mục placeholder `sql` bằng track thật với `status: 'active'`.
 3. `npx eslint src/learn` và `npm run build`.
+
+## SQL practice track (`#/sql`)
+
+- `tracks/sql/exercises.js`: the exercises (prompt, hints, solution, explanation). A solution is one string, or `{ sqlite, postgres }` when the dialects differ.
+- `tracks/sql/dataset.*.sql` and `schema.json` are generated: edit `tools/gen-dataset.mjs`, then run `node src/learn/tracks/sql/tools/gen-dataset.mjs`.
+- After any change run `node src/learn/tracks/sql/tools/verify-exercises.mjs`: every solution must run on SQLite and PostgreSQL, return rows, and both engines must agree.
+- Queries run in a Web Worker (`lib/sql/worker.js`): SQLite via sql.js, PostgreSQL via PGlite (loaded only when chosen). The data is read-only and a query is stopped after 10 seconds.
+- Grading (`lib/sql/grade.js`) compares values by column position, numbers with a tiny tolerance, and row order only when `ordered: true`.
+- Progress, drafts and the chosen dialect live in localStorage (`learn:sql:*`), per browser.

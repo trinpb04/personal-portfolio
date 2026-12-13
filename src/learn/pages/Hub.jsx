@@ -5,6 +5,7 @@ import { useTrackLog, progressOf } from '../lib/logStore';
 import { useProgress, personalProgressOf } from '../lib/progressStore';
 import { href } from '../lib/router';
 import { formatDate } from '../lib/storage';
+import { usePractice, solvedCount } from '../lib/sql/practiceStore';
 
 function ActiveTrackCard({ track }) {
   const { entries, lessons, updatedAt } = useTrackLog(track);
@@ -42,6 +43,35 @@ function ActiveTrackCard({ track }) {
   );
 }
 
+function PracticeTrackCard({ track }) {
+  const solved = solvedCount(usePractice(), track.exercises);
+  const total = track.exercises.length;
+  const pct = Math.round((solved / total) * 100);
+  return (
+    <a href={href(track.id)} className="bento-card group flex flex-col gap-5 no-underline">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-mono font-bold uppercase tracking-widest text-accent mb-2">Luyện tập</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-text-primary">{track.title}</h2>
+          <p className="text-text-secondary mt-1">{track.seriesTitle}</p>
+        </div>
+        <span className="font-display text-4xl font-bold text-accent leading-none">{total}</span>
+      </div>
+      <p className="text-text-secondary leading-relaxed">{track.description}</p>
+      <div>
+        <ProgressBar value={pct} />
+        <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-sm text-text-secondary">
+          <span><b className="text-text-primary">{solved}/{total}</b> bài bạn đã giải trên máy này</span>
+          <span>SQLite và PostgreSQL</span>
+        </div>
+      </div>
+      <span className="inline-flex items-center gap-2 font-semibold text-accent mt-auto">
+        Vào luyện <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
+      </span>
+    </a>
+  );
+}
+
 function SoonTrackCard({ track }) {
   return (
     <div className="bento-card flex flex-col gap-4 opacity-90">
@@ -60,7 +90,7 @@ function SoonTrackCard({ track }) {
 const STEPS = [
   { Icon: BookOpen, title: 'Đọc bài', text: 'Mỗi bài giảng giải khái niệm từ gốc, có ví dụ chạy được trên Airflow 3. Đọc tới cuối bài là trang tự ghi nhận đã học trên máy bạn.' },
   { Icon: ListChecks, title: 'Làm quiz', text: 'Câu hỏi trắc nghiệm có giải thích, chấm ngay trên trang, lưu trên máy bạn.' },
-  { Icon: Code2, title: 'Làm bài tập', text: 'Bài tập thực hành có lời giải mẫu để đối chiếu sau khi tự làm.' },
+  { Icon: Code2, title: 'Làm bài tập', text: 'Bài tập thực hành có lời giải mẫu. Track SQL chấm tự động ngay trên trình duyệt.' },
   { Icon: NotebookPen, title: 'Ghi takeaway', text: 'Sau mỗi bài mình ghi lại điều rút ra và gắn link code thật.' },
 ];
 
@@ -83,7 +113,9 @@ export default function Hub() {
         </section>
 
         <section className="max-w-[1400px] mx-auto px-4 sm:px-6 grid gap-6 md:grid-cols-2" aria-label="Các track">
-          {TRACKS.map((t) => (t.status === 'active' ? <ActiveTrackCard key={t.id} track={t} /> : <SoonTrackCard key={t.id} track={t} />))}
+          {TRACKS.map((t) =>
+            t.status !== 'active' ? <SoonTrackCard key={t.id} track={t} /> : t.kind === 'practice' ? <PracticeTrackCard key={t.id} track={t} /> : <ActiveTrackCard key={t.id} track={t} />,
+          )}
         </section>
 
         <section className="max-w-[1400px] mx-auto px-4 sm:px-6 mt-16">

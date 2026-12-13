@@ -1,11 +1,14 @@
 // Registry of learning tracks.
-// To add a track (e.g. SQL): create tracks/<id>/ with track.json, lessons.json,
+// Lesson tracks (kind 'lessons', default): create tracks/<id>/ with track.json, lessons.json,
 // log.json, glossary.json and content/NN.md, then register it below with status 'active'.
+// Practice tracks (kind 'practice'): exercises + schema, see tracks/sql.
 
 import airflowTrack from './airflow/track.json';
 import airflowLessons from './airflow/lessons.json';
 import airflowLog from './airflow/log.json';
 import airflowGlossary from './airflow/glossary.json';
+import sqlExercises from './sql/exercises.js';
+import sqlSchema from './sql/schema.json';
 
 // Lesson bodies are loaded on demand, one chunk per lesson.
 const airflowContent = import.meta.glob('./airflow/content/*.md', { query: '?raw', import: 'default' });
@@ -32,16 +35,14 @@ export const TRACKS = [
   },
   {
     id: 'sql',
-    status: 'soon',
+    kind: 'practice',
+    status: 'active',
     title: 'SQL',
-    seriesTitle: 'SQL cho Data Analyst và Data Engineer',
-    taglineEn: 'Coming next: SQL from fundamentals to window functions, query tuning and warehouse modeling.',
-    description: 'Track tiếp theo: từ SELECT cơ bản tới window function, CTE, tối ưu truy vấn và mô hình hóa trên warehouse.',
-    sections: [],
-    lessons: [],
-    log: { updatedAt: '', entries: {} },
-    glossary: [],
-    loadContent: () => Promise.resolve(null),
+    seriesTitle: 'Luyện tập SQL chấm tự động',
+    taglineEn: 'Auto-graded SQL practice that runs real SQLite and PostgreSQL in the browser.',
+    description: 'Từ SELECT cơ bản tới JOIN, GROUP BY, window function, CTE đệ quy, cohort và sessionization. Viết truy vấn, bấm Nộp bài và biết ngay đúng sai.',
+    exercises: sqlExercises,
+    schema: sqlSchema,
   },
 ];
 

@@ -251,3 +251,71 @@ textarea.learn-input { resize: vertical; line-height: 1.6; }
 .prose-lesson .table-wrap td {
   min-width: 7.5rem;
 }
+
+/* ---------------- SQL practice ---------------- */
+.sql-editor {
+  position: relative;
+  min-height: 12rem;
+  max-height: 70vh;
+}
+.sql-editor pre,
+.sql-editor textarea {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 14px;
+  line-height: 1.6rem;
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+.sql-editor pre { overflow: hidden; pointer-events: none; }
+.sql-editor textarea {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--code-ink);
+  outline: none;
+}
+.sql-editor:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+.sql-editor textarea::selection { background: rgba(127, 224, 181, 0.28); color: transparent; }
+
+.sql-result {
+  overflow: auto;
+  max-height: 460px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.sql-result table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.86rem; }
+.sql-result th,
+.sql-result td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--card-border);
+  white-space: nowrap;
+  text-align: left;
+  color: var(--text-primary);
+}
+.sql-result th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-low);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  z-index: 1;
+}
+.sql-result th.text-right, .sql-result td.text-right { text-align: right; }
+.sql-result tr:last-child td { border-bottom: 0; }
+.sql-result tbody tr:hover td { background: var(--surface-low); }
+.sql-result .sql-rownum { color: var(--text-secondary); font-size: 0.75rem; width: 1%; text-align: right; }
+.sql-result .sql-row-bad td { background: var(--bad-bg); }
+.sql-null { color: var(--text-secondary); font-style: italic; font-size: 0.8em; }

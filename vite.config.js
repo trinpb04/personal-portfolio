@@ -9,6 +9,14 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  // SQL practice: PGlite ships its own wasm/data files and must not be pre-bundled;
+  // the SQL worker lazy-loads engines, which needs ES-module workers.
+  optimizeDeps: {
+    exclude: ['@electric-sql/pglite'],
+  },
+  worker: {
+    format: 'es',
+  },
   build: {
     rollupOptions: {
       // Two pages: the portfolio (/) and the learning hub (/learn/).
