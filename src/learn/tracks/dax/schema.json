@@ -1,0 +1,315 @@
+{
+ "tables": [
+  {
+   "name": "Sales",
+   "description": "Bảng fact: mỗi dòng là một dòng hàng của một đơn (2024-2025).",
+   "rows": 1481,
+   "columns": [
+    {
+     "name": "SalesKey",
+     "type": "int",
+     "description": "Khóa dòng bán hàng (duy nhất)."
+    },
+    {
+     "name": "OrderID",
+     "type": "int",
+     "description": "Mã đơn. Một đơn có thể có nhiều dòng."
+    },
+    {
+     "name": "OrderDate",
+     "type": "date",
+     "description": "Ngày đặt. Quan hệ đang bật tới Date[Date]."
+    },
+    {
+     "name": "ShipDate",
+     "type": "date",
+     "description": "Ngày giao. Quan hệ tới Date[Date] đang tắt (dùng USERELATIONSHIP)."
+    },
+    {
+     "name": "CustomerKey",
+     "type": "int",
+     "description": "Khóa khách hàng, nối tới Customer."
+    },
+    {
+     "name": "ProductKey",
+     "type": "int",
+     "description": "Khóa sản phẩm, nối tới Product."
+    },
+    {
+     "name": "Channel",
+     "type": "text",
+     "description": "Kênh bán: Web, App, Cửa hàng."
+    },
+    {
+     "name": "Status",
+     "type": "text",
+     "description": "Hoàn tất hoặc Trả hàng."
+    },
+    {
+     "name": "Quantity",
+     "type": "int",
+     "description": "Số lượng."
+    },
+    {
+     "name": "UnitPrice",
+     "type": "int",
+     "description": "Đơn giá lúc bán (năm 2024 thấp hơn giá niêm yết 5%)."
+    },
+    {
+     "name": "Discount",
+     "type": "decimal",
+     "description": "Tỉ lệ giảm giá: 0; 0,05; 0,1; 0,2."
+    },
+    {
+     "name": "SalesAmount",
+     "type": "int",
+     "description": "Thành tiền = Quantity * UnitPrice * (1 - Discount), làm tròn."
+    },
+    {
+     "name": "TotalCost",
+     "type": "int",
+     "description": "Giá vốn = Quantity * Product[UnitCost]."
+    }
+   ]
+  },
+  {
+   "name": "Product",
+   "description": "Bảng dimension sản phẩm (32 sản phẩm, 3 ngành hàng).",
+   "rows": 32,
+   "columns": [
+    {
+     "name": "ProductKey",
+     "type": "int",
+     "description": "Khóa sản phẩm."
+    },
+    {
+     "name": "ProductName",
+     "type": "text",
+     "description": "Tên sản phẩm."
+    },
+    {
+     "name": "Subcategory",
+     "type": "text",
+     "description": "Nhóm hàng, ví dụ Âm thanh, Nhà bếp."
+    },
+    {
+     "name": "Category",
+     "type": "text",
+     "description": "Ngành hàng: Thời trang, Điện tử, Nhà cửa."
+    },
+    {
+     "name": "ListPrice",
+     "type": "int",
+     "description": "Giá niêm yết hiện tại (VND)."
+    },
+    {
+     "name": "UnitCost",
+     "type": "int",
+     "description": "Giá vốn một sản phẩm (VND)."
+    },
+    {
+     "name": "IsActive",
+     "type": "bool",
+     "description": "Còn kinh doanh hay không."
+    },
+    {
+     "name": "LaunchDate",
+     "type": "date",
+     "description": "Ngày mở bán."
+    }
+   ]
+  },
+  {
+   "name": "Customer",
+   "description": "Bảng dimension khách hàng (140 khách, có khách chưa từng mua).",
+   "rows": 140,
+   "columns": [
+    {
+     "name": "CustomerKey",
+     "type": "int",
+     "description": "Khóa khách hàng."
+    },
+    {
+     "name": "CustomerName",
+     "type": "text",
+     "description": "Họ tên."
+    },
+    {
+     "name": "City",
+     "type": "text",
+     "description": "Thành phố."
+    },
+    {
+     "name": "Region",
+     "type": "text",
+     "description": "Miền Bắc, Miền Trung, Miền Nam."
+    },
+    {
+     "name": "Segment",
+     "type": "text",
+     "description": "Thường hoặc VIP."
+    },
+    {
+     "name": "SignupDate",
+     "type": "date",
+     "description": "Ngày đăng ký tài khoản."
+    }
+   ]
+  },
+  {
+   "name": "Date",
+   "description": "Bảng lịch (đánh dấu là Date table), mỗi ngày từ 2024-01-01 tới 2025-12-31.",
+   "rows": 731,
+   "columns": [
+    {
+     "name": "Date",
+     "type": "date",
+     "description": "Ngày, khóa của bảng."
+    },
+    {
+     "name": "Year",
+     "type": "int",
+     "description": "Năm."
+    },
+    {
+     "name": "Quarter",
+     "type": "text",
+     "description": "Quý: Q1 đến Q4."
+    },
+    {
+     "name": "MonthNumber",
+     "type": "int",
+     "description": "Tháng dạng số 1 đến 12."
+    },
+    {
+     "name": "Month",
+     "type": "text",
+     "description": "Tên tháng (Tháng 1...), sắp xếp theo MonthNumber.",
+     "sortBy": "MonthNumber"
+    },
+    {
+     "name": "YearMonth",
+     "type": "text",
+     "description": "Năm-tháng dạng 2025-01."
+    },
+    {
+     "name": "WeekdayNumber",
+     "type": "int",
+     "description": "1 = Thứ Hai ... 7 = Chủ Nhật."
+    },
+    {
+     "name": "Weekday",
+     "type": "text",
+     "description": "Thứ trong tuần.",
+     "sortBy": "WeekdayNumber"
+    },
+    {
+     "name": "IsWeekend",
+     "type": "bool",
+     "description": "TRUE nếu là Thứ Bảy hoặc Chủ Nhật."
+    }
+   ]
+  },
+  {
+   "name": "Stock",
+   "description": "Ảnh chụp tồn kho cuối mỗi tháng theo sản phẩm (dữ liệu bán cộng dồn).",
+   "rows": 626,
+   "columns": [
+    {
+     "name": "Date",
+     "type": "date",
+     "description": "Ngày cuối tháng của ảnh chụp."
+    },
+    {
+     "name": "ProductKey",
+     "type": "int",
+     "description": "Khóa sản phẩm."
+    },
+    {
+     "name": "OnHand",
+     "type": "int",
+     "description": "Số lượng tồn tại thời điểm chụp."
+    }
+   ]
+  },
+  {
+   "name": "Target",
+   "description": "Chỉ tiêu doanh thu theo tháng và ngành hàng (độ chi tiết khác Sales).",
+   "rows": 72,
+   "columns": [
+    {
+     "name": "MonthStart",
+     "type": "date",
+     "description": "Ngày đầu tháng, nối tới Date[Date]."
+    },
+    {
+     "name": "Category",
+     "type": "text",
+     "description": "Ngành hàng. KHÔNG có quan hệ tới Product."
+    },
+    {
+     "name": "TargetAmount",
+     "type": "int",
+     "description": "Chỉ tiêu doanh thu (VND)."
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "from": "Sales[ProductKey]",
+   "to": "Product[ProductKey]"
+  },
+  {
+   "from": "Sales[CustomerKey]",
+   "to": "Customer[CustomerKey]"
+  },
+  {
+   "from": "Sales[OrderDate]",
+   "to": "'Date'[Date]"
+  },
+  {
+   "from": "Sales[ShipDate]",
+   "to": "'Date'[Date]",
+   "active": false
+  },
+  {
+   "from": "Stock[ProductKey]",
+   "to": "Product[ProductKey]"
+  },
+  {
+   "from": "Stock[Date]",
+   "to": "'Date'[Date]"
+  },
+  {
+   "from": "Target[MonthStart]",
+   "to": "'Date'[Date]"
+  }
+ ],
+ "measures": [
+  {
+   "table": "Sales",
+   "name": "Total Sales",
+   "expression": "SUM ( Sales[SalesAmount] )",
+   "description": "Tổng doanh thu."
+  },
+  {
+   "table": "Sales",
+   "name": "Total Cost",
+   "expression": "SUM ( Sales[TotalCost] )",
+   "description": "Tổng giá vốn."
+  },
+  {
+   "table": "Sales",
+   "name": "Total Quantity",
+   "expression": "SUM ( Sales[Quantity] )",
+   "description": "Tổng số lượng bán."
+  },
+  {
+   "table": "Sales",
+   "name": "Order Count",
+   "expression": "DISTINCTCOUNT ( Sales[OrderID] )",
+   "description": "Số đơn hàng."
+  }
+ ]
+}

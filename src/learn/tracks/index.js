@@ -1,7 +1,7 @@
 // Registry of learning tracks.
 // Lesson tracks (kind 'lessons', default): create tracks/<id>/ with track.json, lessons.json,
 // log.json, glossary.json and content/NN.md, then register it below with status 'active'.
-// Practice tracks (kind 'practice'): exercises + schema, see tracks/sql.
+// Practice tracks (kind 'practice'): exercises + schema + lessons, see tracks/sql and tracks/dax.
 
 import airflowTrack from './airflow/track.json';
 import airflowLessons from './airflow/lessons.json';
@@ -10,14 +10,18 @@ import airflowGlossary from './airflow/glossary.json';
 import sqlExercises from './sql/exercises.js';
 import sqlSchema from './sql/schema.json';
 import { LESSONS as sqlLessons, COURSE_LEVELS as sqlLevels } from './sql/lessons.js';
+import daxExercises from './dax/exercises.js';
+import daxSchema from './dax/schema.json';
+import { LESSONS as daxLessons, COURSE_LEVELS as daxLevels } from './dax/lessons.js';
 
 // Lesson bodies are loaded on demand, one chunk per lesson.
 const airflowContent = import.meta.glob('./airflow/content/*.md', { query: '?raw', import: 'default' });
 const sqlLessonContent = import.meta.glob('./sql/lessons/*.md', { query: '?raw', import: 'default' });
+const daxLessonContent = import.meta.glob('./dax/lessons/*.md', { query: '?raw', import: 'default' });
 
-function lessonLoader(globbed) {
+function lessonLoader(globbed, dir) {
   return (slug) => {
-    const load = globbed[`./sql/lessons/${slug}.md`];
+    const load = globbed[`./${dir}/lessons/${slug}.md`];
     return load ? load().then((md) => md.replace(/\r\n?/g, '\n')) : Promise.resolve(null);
   };
 }
@@ -54,7 +58,23 @@ export const TRACKS = [
     schema: sqlSchema,
     lessons: sqlLessons,
     courseLevels: sqlLevels,
-    loadLesson: lessonLoader(sqlLessonContent),
+    loadLesson: lessonLoader(sqlLessonContent, 'sql'),
+    engineNote: 'SQLite và PostgreSQL',
+  },
+  {
+    id: 'dax',
+    kind: 'practice',
+    status: 'active',
+    title: 'DAX',
+    seriesTitle: 'Học và luyện DAX cho Power BI (PL-300)',
+    taglineEn: 'Auto-graded DAX practice on a star-schema model, run by an in-browser DAX simulator.',
+    description: 'Lộ trình ngắn gọn theo phần Model the data của PL-300: measure, CALCULATE, ngữ cảnh lọc, time intelligence, RANKX, semi-additive, bảng ảo. Ít lý thuyết, nhiều bài luyện chấm tự động từng ô của visual.',
+    exercises: daxExercises,
+    schema: daxSchema,
+    lessons: daxLessons,
+    courseLevels: daxLevels,
+    loadLesson: lessonLoader(daxLessonContent, 'dax'),
+    engineNote: 'Trình giả lập DAX trên trình duyệt',
   },
 ];
 

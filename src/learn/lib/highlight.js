@@ -15,9 +15,29 @@ hljs.registerLanguage('json', json);
 hljs.registerLanguage('ini', ini);
 hljs.registerLanguage('dockerfile', dockerfile);
 
+// Small DAX grammar: keywords, functions (any NAME followed by "("), 'tables', [columns/measures].
+hljs.registerLanguage('dax', () => ({
+  name: 'DAX',
+  case_insensitive: true,
+  keywords: {
+    keyword: 'VAR RETURN DEFINE EVALUATE MEASURE COLUMN TABLE ORDER BY ASC DESC IN NOT && ||',
+    literal: 'TRUE FALSE BLANK',
+  },
+  contains: [
+    hljs.COMMENT('//', '$'),
+    hljs.COMMENT('--', '$'),
+    hljs.C_BLOCK_COMMENT_MODE,
+    { scope: 'string', begin: '"', end: '"', contains: [{ begin: '""' }] },
+    { scope: 'title', begin: "'", end: "'" },
+    { scope: 'variable', begin: /\[/, end: /\]/, contains: [{ begin: /\]\]/ }] },
+    { scope: 'built_in', begin: /\b[A-Za-z_][A-Za-z0-9_.]*(?=\s*\()/ },
+    hljs.C_NUMBER_MODE,
+  ],
+}));
+
 const ALIASES = { py: 'python', sh: 'bash', shell: 'bash', console: 'bash', yml: 'yaml', toml: 'ini', cfg: 'ini', docker: 'dockerfile' };
 
-export const LANG_LABELS = { python: 'Python', bash: 'Terminal', sql: 'SQL', yaml: 'YAML', json: 'JSON', ini: 'Config', dockerfile: 'Dockerfile', text: 'Text' };
+export const LANG_LABELS = { python: 'Python', bash: 'Terminal', sql: 'SQL', yaml: 'YAML', json: 'JSON', ini: 'Config', dockerfile: 'Dockerfile', dax: 'DAX', text: 'Text' };
 
 export function normalizeLang(lang) {
   const l = (lang || '').toLowerCase();

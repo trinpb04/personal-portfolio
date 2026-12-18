@@ -10,6 +10,17 @@ import ExercisePage from './pages/sql/ExercisePage';
 import PlaygroundPage from './pages/sql/PlaygroundPage';
 import LearnHomePage from './pages/sql/LearnHomePage';
 import SqlLessonPage from './pages/sql/SqlLessonPage';
+import DaxPracticePage from './pages/dax/DaxPracticePage';
+import DaxExercisePage from './pages/dax/DaxExercisePage';
+import DaxPlaygroundPage from './pages/dax/DaxPlaygroundPage';
+import DaxLearnHomePage from './pages/dax/DaxLearnHomePage';
+import DaxLessonPage from './pages/dax/DaxLessonPage';
+
+// Page set of each practice track.
+const PRACTICE_PAGES = {
+  sql: { Practice: PracticePage, Exercise: ExercisePage, Playground: PlaygroundPage, LearnHome: LearnHomePage, Lesson: SqlLessonPage },
+  dax: { Practice: DaxPracticePage, Exercise: DaxExercisePage, Playground: DaxPlaygroundPage, LearnHome: DaxLearnHomePage, Lesson: DaxLessonPage },
+};
 
 const EDIT = initEditMode();
 
@@ -23,23 +34,25 @@ export default function LearnApp() {
   if (!track) {
     view = <Hub edit={EDIT} />;
   } else if (track.kind === 'practice') {
+    const P = PRACTICE_PAGES[track.id];
+    const name = track.title;
     if (!page) {
-      view = <PracticePage track={track} />;
-      title = 'Luyện tập SQL | Edward Nguyen';
+      view = <P.Practice track={track} />;
+      title = `Luyện tập ${name} | Edward Nguyen`;
     } else if (page === 'learn' && !sub) {
-      view = <LearnHomePage track={track} />;
-      title = 'Kiến thức SQL | Edward Nguyen';
+      view = <P.LearnHome track={track} />;
+      title = `Kiến thức ${name} | Edward Nguyen`;
     } else if (page === 'learn') {
-      view = <SqlLessonPage track={track} slug={sub} />;
+      view = <P.Lesson track={track} slug={sub} />;
       const l = track.lessons.find((x) => x.slug === sub);
-      title = l ? `${l.title} | Kiến thức SQL` : 'Kiến thức SQL | Edward Nguyen';
+      title = l ? `${l.title} | Kiến thức ${name}` : `Kiến thức ${name} | Edward Nguyen`;
     } else if (page === 'playground') {
-      view = <PlaygroundPage track={track} />;
-      title = 'Sân chơi SQL | Edward Nguyen';
+      view = <P.Playground track={track} />;
+      title = `Sân chơi ${name} | Edward Nguyen`;
     } else {
-      view = <ExercisePage track={track} slug={page} />;
+      view = <P.Exercise track={track} slug={page} />;
       const ex = track.exercises.find((e) => e.slug === page);
-      title = ex ? `${ex.title} | Luyện tập SQL` : 'Luyện tập SQL | Edward Nguyen';
+      title = ex ? `${ex.title} | Luyện tập ${name}` : `Luyện tập ${name} | Edward Nguyen`;
     }
   } else if (page === 'glossary') {
     view = <GlossaryPage track={track} edit={EDIT} />;

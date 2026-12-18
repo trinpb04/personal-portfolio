@@ -5,7 +5,11 @@ import { useTrackLog, progressOf } from '../lib/logStore';
 import { useProgress, personalProgressOf } from '../lib/progressStore';
 import { href } from '../lib/router';
 import { formatDate } from '../lib/storage';
-import { usePractice, solvedCount, useLessonProgress, lessonStatusOf } from '../lib/sql/practiceStore';
+import * as sqlStore from '../lib/sql/practiceStore';
+import * as daxStore from '../lib/dax/practiceStore';
+
+// Each practice track keeps its own progress store (same API).
+const STORES = { sql: sqlStore, dax: daxStore };
 
 function ActiveTrackCard({ track }) {
   const { entries, lessons, updatedAt } = useTrackLog(track);
@@ -44,10 +48,11 @@ function ActiveTrackCard({ track }) {
 }
 
 function PracticeTrackCard({ track }) {
-  const solved = solvedCount(usePractice(), track.exercises);
-  const lessonProgress = useLessonProgress();
+  const store = STORES[track.id];
+  const solved = store.solvedCount(store.usePractice(), track.exercises);
+  const lessonProgress = store.useLessonProgress();
   const lessons = track.lessons || [];
-  const learned = lessons.filter((l) => lessonStatusOf(lessonProgress, l.slug) === 'done').length;
+  const learned = lessons.filter((l) => store.lessonStatusOf(lessonProgress, l.slug) === 'done').length;
   const total = track.exercises.length;
   const pct = Math.round((solved / total) * 100);
   return (
@@ -69,7 +74,7 @@ function PracticeTrackCard({ track }) {
         <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-sm text-text-secondary">
           <span><b className="text-text-primary">{learned}/{lessons.length}</b> bài lý thuyết đã học</span>
           <span><b className="text-text-primary">{solved}/{total}</b> bài luyện đã giải</span>
-          <span>SQLite và PostgreSQL</span>
+          {track.engineNote && <span>{track.engineNote}</span>}
         </div>
       </div>
       <div className="flex flex-wrap gap-x-6 gap-y-2 mt-auto">

@@ -1,18 +1,18 @@
 import { useMemo, useRef } from 'react';
 import { highlight } from '../../lib/highlight';
 
-// Lightweight SQL editor: a transparent textarea over a highlighted <pre>.
+// Lightweight code editor (SQL by default, DAX with lang="dax"): a transparent textarea over a highlighted <pre>.
 // Keys: Tab = 2 spaces (Esc then Tab leaves the editor), Ctrl/Cmd+Enter = run,
 // Ctrl/Cmd+Shift+Enter = submit.
 
 const LINE = 1.6; // rem, must match .sql-editor line-height
 const PAD = 14; // px, vertical padding
 
-export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines = 10, label = 'Truy vấn SQL' }) {
+export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines = 10, label = 'Truy vấn SQL', lang = 'sql' }) {
   const ta = useRef(null);
   const pre = useRef(null);
   const escaped = useRef(false);
-  const html = useMemo(() => highlight(value + '\n', 'sql'), [value]);
+  const html = useMemo(() => highlight(value + '\n', lang), [value, lang]);
   const lines = Math.max(minLines, value.split('\n').length + 1);
 
   const sync = () => {
@@ -64,7 +64,7 @@ export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines =
   return (
     <div className="sql-editor code-block" style={{ height: `calc(${lines * LINE}rem + ${PAD * 2}px)` }}>
       <pre ref={pre} aria-hidden="true">
-        <code className="hljs language-sql" dangerouslySetInnerHTML={{ __html: html || '' }} />
+        <code className={`hljs language-${lang}`} dangerouslySetInnerHTML={{ __html: html || '' }} />
       </pre>
       <textarea
         ref={ta}
