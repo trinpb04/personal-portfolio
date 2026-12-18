@@ -301,7 +301,7 @@ textarea.learn-input { resize: vertical; line-height: 1.6; }
 .indent-guide {
   position: absolute;
   width: 0;
-  border-left: 1px solid rgba(230, 242, 236, 0.2);
+  border-left: 1px solid rgba(230, 242, 236, 0.28);
 }
 .code-measure { position: absolute; visibility: hidden; white-space: pre; }
 

@@ -27,25 +27,26 @@ const KIND = {
 
 const leading = (line) => line.match(/^ */)[0].length;
 
-// Vertical guides: one per indent level after the first (a line indented once
-// gets none, a line indented twice gets one at column 4), merged into runs of
-// consecutive lines. A blank line takes the smaller indent of its neighbours,
-// so guides do not break on it.
+// Vertical guides: one per indent level, merged into runs of consecutive lines.
+// A line with only spaces (just indented with Tab or Enter) shows its own guides
+// at once; a blank line also takes the smaller indent of its neighbours, so
+// guides do not break on it.
 function indentGuides(value) {
-  const lines = value.split('\n');
-  const raw = lines.map((l) => (l.trim() ? leading(l.replace(/\t/g, ' '.repeat(UNIT))) : -1));
+  const lines = value.split('\n').map((l) => l.replace(/\t/g, ' '.repeat(UNIT)));
+  const raw = lines.map((l) => (l.trim() ? leading(l) : -1));
   const levels = raw.map((n, i) => {
     if (n >= 0) return Math.ceil(n / UNIT);
+    const own = Math.ceil(lines[i].length / UNIT);
     let p = i - 1;
     while (p >= 0 && raw[p] < 0) p--;
     let q = i + 1;
     while (q < raw.length && raw[q] < 0) q++;
-    if (p < 0 || q >= raw.length) return 0;
-    return Math.ceil(Math.min(raw[p], raw[q]) / UNIT);
+    if (p < 0 || q >= raw.length) return own;
+    return Math.max(own, Math.ceil(Math.min(raw[p], raw[q]) / UNIT));
   });
   const runs = [];
   const max = Math.max(0, ...levels);
-  for (let k = 1; k < max; k++) {
+  for (let k = 0; k < max; k++) {
     let start = -1;
     for (let i = 0; i <= levels.length; i++) {
       const on = i < levels.length && levels[i] > k;
