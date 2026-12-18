@@ -93,3 +93,7 @@ There is no DAX engine for the browser, so `lib/dax/` is a small interpreter wri
 - `lessons.js` + `lessons/<slug>.md`: widgets as usual plus ` ```daxrun `, an editable DAX query, or a measure whose first line is `// visual: {...}` (add `"expectError": true` for an example that must fail).
 - After any change run `node src/learn/tracks/dax/tools/verify-dax.mjs`: solutions run, pass themselves, match SQLite, wrong answers fail, every daxrun block runs, quizzes parse, every exercise is linked from a lesson, no em dash.
 - Progress, drafts and lesson state live in localStorage (`learn:dax:*`).
+
+## Code editor (`components/sql/SqlEditor.jsx`)
+
+Shared by SQL and DAX. Typing a name opens suggestions from `lib/completion.js` (functions from `lib/dax/catalog.js` / `lib/sql/catalog.js`, tables and columns from each track's `schema.json`, measures, VAR names, SQL aliases after `alias.`); Tab or a click picks one, Ctrl+Space opens the list by hand. Without a list, Tab / Shift+Tab indent or outdent by 4 spaces (also on a selection), Enter keeps the indentation and opens a block between `(` and `)`. Line numbers and indent guides are drawn under the transparent textarea. Edits go through `execCommand('insertText')` so Ctrl+Z keeps working.

@@ -10,6 +10,8 @@ import { runExercise as run, judge } from '../../../lib/dax/exercise.js';
 import { grade, sameValue } from '../../../lib/sql/grade.js';
 import exercises from '../exercises.js';
 import { LESSONS } from '../lessons.js';
+import { DAX_FUNCTIONS } from '../../../lib/dax/catalog.js';
+import { FN } from '../../../lib/dax/functions.js';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..');
 const json = JSON.parse(readFileSync(join(DIR, 'model.json'), 'utf8'));
@@ -166,6 +168,13 @@ for (const l of LESSONS) {
 for (const f of lessonSlugs) if (!LESSONS.some((l) => l.slug === f)) fail(`lessons/${f}.md is not registered in lessons.js`);
 const orphans = exercises.filter((e) => !covered.has(e.slug)).map((e) => e.slug);
 if (orphans.length) fail(`exercises not linked from any lesson: ${orphans.join(', ')}`);
+
+// ---- autocomplete catalog matches the simulator's functions
+{
+  const listed = new Set(DAX_FUNCTIONS.map((f) => f.name));
+  for (const name of Object.keys(FN)) if (!listed.has(name)) fail(`lib/dax/catalog.js: missing ${name}`);
+  for (const name of listed) if (!FN[name]) fail(`lib/dax/catalog.js: ${name} is not in functions.js`);
+}
 
 // ---- em dashes
 const DASH = '\u2014';

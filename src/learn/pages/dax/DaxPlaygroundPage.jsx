@@ -77,7 +77,7 @@ export default function DaxPlaygroundPage({ track }) {
               >
                 {busy ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} />} Chạy
               </button>
-              <span className="text-xs text-text-secondary">Ctrl+Enter</span>
+              <span className="text-xs text-text-secondary">Tab chọn gợi ý · Ctrl+Enter chạy</span>
               <span className="text-xs text-text-secondary ml-auto">Ví dụ:</span>
               {EXAMPLES.map((x) => (
                 <button key={x.label} type="button" onClick={() => onCode(x.code)} className="text-xs font-semibold text-accent hover:underline min-h-9">

@@ -346,7 +346,7 @@ export default function DaxExercisePage({ track, slug }) {
               <button type="button" onClick={resetCode} className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-accent px-2 min-h-11" title="Đưa ô soạn về mẫu ban đầu">
                 <RotateCcw size={14} /> Làm lại
               </button>
-              <span className="text-xs text-text-secondary ml-auto hidden sm:inline">Ctrl+Enter chạy · Ctrl+Shift+Enter nộp</span>
+              <span className="text-xs text-text-secondary ml-auto hidden sm:inline">Tab chọn gợi ý · Ctrl+Enter chạy · Ctrl+Shift+Enter nộp</span>
             </div>
 
             <Verdict verdict={verdict} next={verdict?.ok ? next : null} />
