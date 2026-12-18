@@ -14,6 +14,8 @@ import { complete } from '../../lib/completion';
 const LINE = 1.6; // rem, must match .sql-editor line-height
 const PAD = 14; // px, vertical padding
 const UNIT = 4; // spaces per indent level
+// input types that never open the suggestion list
+const NO_TRIGGER = new Set(['insertLineBreak', 'insertParagraph', 'insertFromPaste', 'insertFromDrop']);
 const KIND = {
   fn: { tag: 'ƒ', label: 'Hàm' },
   table: { tag: 'T', label: 'Bảng' },
@@ -25,8 +27,10 @@ const KIND = {
 
 const leading = (line) => line.match(/^ */)[0].length;
 
-// Vertical guides: one per indent level, merged into runs of consecutive lines.
-// A blank line takes the smaller indent of its neighbours, so guides do not break on it.
+// Vertical guides: one per indent level after the first (a line indented once
+// gets none, a line indented twice gets one at column 4), merged into runs of
+// consecutive lines. A blank line takes the smaller indent of its neighbours,
+// so guides do not break on it.
 function indentGuides(value) {
   const lines = value.split('\n');
   const raw = lines.map((l) => (l.trim() ? leading(l.replace(/\t/g, ' '.repeat(UNIT))) : -1));
@@ -41,7 +45,7 @@ function indentGuides(value) {
   });
   const runs = [];
   const max = Math.max(0, ...levels);
-  for (let k = 0; k < max; k++) {
+  for (let k = 1; k < max; k++) {
     let start = -1;
     for (let i = 0; i <= levels.length; i++) {
       const on = i < levels.length && levels[i] > k;
@@ -150,13 +154,19 @@ export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines =
   const handleChange = (e) => {
     onChange(e.target.value);
     if (programmatic.current) return;
-    const ev = e.nativeEvent;
+    const next = e.target.value;
     const pos = e.target.selectionStart;
-    const type = ev?.inputType || '';
-    if (type.startsWith('insert') && type !== 'insertLineBreak' && /^[\w.[']$/.test(ev.data || '')) {
-      openAc(e.target.value, pos);
-    } else if (type.startsWith('delete') && ac) {
-      openAc(e.target.value, pos);
+    // Decide from the text, not from event.data: Vietnamese input methods
+    // (UniKey, Telex IME) send composition text or several characters at once.
+    const type = e.nativeEvent?.inputType || '';
+    const typed = type
+      ? type.startsWith('insert') && !NO_TRIGGER.has(type)
+      : next.length > value.length;
+    const deleted = type ? type.startsWith('delete') : next.length < value.length;
+    if (typed && /[\w.[']/.test(next[pos - 1] || '')) {
+      openAc(next, pos);
+    } else if (deleted && ac) {
+      openAc(next, pos);
     } else {
       setAc(null);
     }

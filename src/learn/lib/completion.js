@@ -40,7 +40,15 @@ function codeBeforeCursor(line, quote, comments) {
   return inStr ? null : out;
 }
 
-// Rank: names that start with the prefix first, then names that contain it (prefix of 2+ chars).
+// letters of p appear in key in order, e.g. "dtadd" in "dateadd"
+function subsequence(key, p) {
+  let j = 0;
+  for (let i = 0; i < key.length && j < p.length; i++) if (key[i] === p[j]) j++;
+  return j === p.length;
+}
+
+// Rank: names that start with the prefix first, then names that contain it,
+// then names that hold its letters in order (the last two need 2+ chars).
 function rank(items, prefix) {
   const p = prefix.toLowerCase();
   const scored = [];
@@ -50,6 +58,7 @@ function rank(items, prefix) {
     if (!p) score = 0;
     else if (key.startsWith(p)) score = key === p ? -1 : 0;
     else if (p.length >= 2 && key.includes(p)) score = 1;
+    else if (p.length >= 2 && key[0] === p[0] && subsequence(key, p)) score = 2;
     else continue;
     scored.push([score, it.group ?? 1, key, it]);
   }
