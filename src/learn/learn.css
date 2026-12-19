@@ -407,3 +407,111 @@ textarea.learn-input { resize: vertical; line-height: 1.6; }
 .sql-result .sql-rownum { color: var(--text-secondary); font-size: 0.75rem; width: 1%; text-align: right; }
 .sql-result .sql-row-bad td { background: var(--bad-bg); }
 .sql-null { color: var(--text-secondary); font-style: italic; font-size: 0.8em; }
+
+/* ---------------- Power Query editor (Power BI track) ---------------- */
+.pq-editor {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+  font-size: 13px;
+  position: relative;
+}
+.pq-ribbon { background: var(--surface-high); border-bottom: 1px solid var(--card-border); }
+.pq-tab { padding: 8px 12px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.pq-tab:hover { color: var(--text-primary); }
+.pq-tab-active { color: var(--text-primary); border-bottom-color: var(--accent); }
+.pq-ribbon-body { display: flex; gap: 2px; overflow-x: auto; padding: 6px 6px 2px; scrollbar-width: thin; }
+.pq-group { display: flex; flex-direction: column; justify-content: space-between; padding: 0 6px; border-right: 1px solid var(--card-border); flex-shrink: 0; }
+.pq-group:last-child { border-right: 0; }
+.pq-group-title { text-align: center; font-size: 10.5px; color: var(--text-secondary); padding: 2px 0 3px; white-space: nowrap; }
+.pq-rb {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px;
+  min-width: 58px; max-width: 92px; padding: 5px 6px; border-radius: 8px; color: var(--text-primary);
+  font-size: 11.5px; line-height: 1.15; text-align: center;
+}
+.pq-rb:hover { background: var(--tag-bg); }
+.pq-rb-small { flex-direction: row; min-width: 0; max-width: none; gap: 5px; white-space: nowrap; }
+.pq-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 190px minmax(0, 1fr) 220px; }
+.pq-body-noq { grid-template-columns: minmax(0, 1fr) 220px; }
+@media (max-width: 900px) {
+  .pq-body, .pq-body-noq { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .pq-queries, .pq-settings { max-height: 200px; }
+  .pq-editor { height: auto !important; }
+  .pq-main { min-height: 420px; }
+}
+.pq-queries, .pq-settings { overflow-y: auto; background: var(--surface-high); scrollbar-width: thin; }
+.pq-queries { border-right: 1px solid var(--card-border); }
+.pq-settings { border-left: 1px solid var(--card-border); }
+.pq-pane-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; font-weight: 700; color: var(--text-primary); border-bottom: 1px solid var(--card-border); }
+.pq-query { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 8px; border-radius: 8px; text-align: left; color: var(--text-primary); }
+.pq-query:hover { background: var(--tag-bg); }
+.pq-query-active { background: var(--tag-bg); outline: 1px solid var(--accent); font-weight: 600; }
+.pq-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.pq-formula { display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-bottom: 1px solid var(--card-border); }
+.pq-fx { font-family: var(--font-mono); font-style: italic; font-weight: 700; color: var(--accent); padding: 2px 8px; border-radius: 6px; }
+.pq-fx:hover { background: var(--tag-bg); }
+.pq-formula-input { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; padding: 6px 8px; border-radius: 6px; background: var(--background); color: var(--text-primary); border: 1px solid var(--card-border); }
+.pq-formula-input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.pq-preview { flex: 1; min-height: 0; overflow: auto; position: relative; }
+.pq-status { display: flex; gap: 12px; padding: 4px 10px; font-size: 11px; color: var(--text-secondary); border-top: 1px solid var(--card-border); background: var(--surface-high); }
+.pq-detail { max-height: 40%; overflow: auto; padding: 8px 10px; border-top: 2px solid var(--card-border); background: var(--surface-high); }
+.pq-grid-wrap { overflow: auto; }
+.pq-grid-mini { max-height: 340px; border: 1px solid var(--card-border); border-radius: 10px; }
+.pq-grid { border-collapse: separate; border-spacing: 0; font-size: 12.5px; min-width: 100%; }
+.pq-grid th, .pq-grid td { border-right: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); }
+.pq-th { position: sticky; top: 0; z-index: 2; background: var(--surface-high); text-align: left; font-weight: 600; color: var(--text-primary); cursor: pointer; user-select: none; padding: 0; min-width: 110px; }
+.pq-th-sel { background: var(--tag-bg); box-shadow: inset 0 -2px 0 var(--accent); }
+.pq-th-inner { display: flex; align-items: center; gap: 4px; padding: 5px 6px 3px; }
+.pq-th-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pq-type-btn { display: inline-grid; place-items: center; min-width: 24px; height: 20px; border-radius: 4px; color: var(--accent); }
+button.pq-type-btn:hover { background: var(--tag-bg); }
+.pq-type-text { font-family: var(--font-mono); font-size: 10px; font-weight: 700; line-height: 1; }
+.pq-type-any { font-size: 7.5px; line-height: 0.95; text-align: center; }
+.pq-th-btn { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; color: var(--text-secondary); }
+.pq-th-btn:hover { background: var(--tag-bg); color: var(--accent); }
+.pq-quality { display: flex; height: 3px; margin: 0 6px 4px; border-radius: 2px; overflow: hidden; background: var(--surface-low); }
+.pq-rownum-h { position: sticky; top: 0; left: 0; z-index: 3; background: var(--surface-high); width: 36px; min-width: 36px; }
+.pq-rownum { position: sticky; left: 0; z-index: 1; background: var(--surface-high); color: var(--text-secondary); text-align: right; padding: 3px 6px; font-size: 11px; font-family: var(--font-mono); }
+.pq-td { padding: 3px 8px; white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; color: var(--text-primary); background: var(--card); }
+.pq-td-sel { background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.pq-td-active { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pq-num { text-align: right; font-variant-numeric: tabular-nums; }
+.pq-null { color: var(--text-secondary); font-style: italic; opacity: 0.8; }
+.pq-err { color: var(--bad); font-weight: 600; cursor: pointer; }
+.pq-link { color: var(--secondary); font-weight: 600; }
+.pq-link-btn { color: inherit; text-decoration: underline dotted; }
+.pq-rename-input { flex: 1; min-width: 0; font-size: 12.5px; padding: 1px 4px; border-radius: 4px; border: 1px solid var(--accent); background: var(--background); color: var(--text-primary); }
+.pq-step { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 7px; cursor: pointer; color: var(--text-primary); }
+.pq-step:hover { background: var(--tag-bg); }
+.pq-step-active { background: var(--tag-bg); outline: 1px solid var(--accent); font-weight: 600; }
+.pq-step-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; opacity: 0.7; }
+.pq-step-del { opacity: 0; color: var(--text-secondary); }
+.pq-step:hover .pq-step-del, .pq-step-active .pq-step-del { opacity: 1; }
+.pq-step-del:hover { color: var(--bad); }
+.pq-error { border: 1px solid var(--warn); background: var(--warn-bg); color: var(--text-primary); border-radius: 10px; padding: 10px 12px; }
+.pq-menu { background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; box-shadow: var(--card-shadow); padding: 4px; font-size: 13px; }
+.pq-menu-item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 10px; border-radius: 6px; color: var(--text-primary); white-space: nowrap; }
+.pq-menu-item:hover:not(:disabled) { background: var(--tag-bg); }
+.pq-menu-item:disabled { opacity: 0.45; cursor: default; }
+.pq-menu-icon { color: var(--accent); display: inline-flex; }
+.pq-menu-sep { height: 1px; background: var(--card-border); margin: 4px 6px; }
+.pq-submenu { position: absolute; left: 100%; top: -4px; min-width: 200px; }
+.pq-filter { position: fixed; z-index: 70; width: 270px; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; box-shadow: var(--card-shadow); padding: 4px 0; font-size: 13px; }
+.pq-check { display: flex; align-items: center; gap: 8px; padding: 3px 2px; font-size: 13px; color: var(--text-primary); cursor: pointer; }
+.pq-check input { accent-color: var(--accent); }
+.pq-input { width: 100%; min-height: 36px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--background); color: var(--text-primary); font-size: 13.5px; }
+.pq-input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.pq-input:disabled { opacity: 0.5; }
+.pq-btn { padding: 6px 14px; min-height: 34px; border-radius: 8px; border: 1px solid var(--card-border); color: var(--text-primary); font-weight: 600; font-size: 13px; background: var(--card); }
+.pq-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pq-btn-primary { padding: 6px 18px; min-height: 34px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 13px; }
+.pq-btn-primary:disabled { opacity: 0.45; }
+.pq-dialog-backdrop { position: fixed; inset: 0; z-index: 75; background: rgba(0, 0, 0, 0.45); display: grid; place-items: center; padding: 16px; }
+.pq-dialog { width: min(480px, 100%); max-height: calc(100vh - 32px); overflow: hidden; background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; box-shadow: var(--card-shadow-hover); }
+.pq-dialog-wide { width: min(820px, 100%); }
+.pq-toast { position: absolute; right: 12px; bottom: 34px; z-index: 20; max-width: min(460px, 90%); display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--card-border); background: var(--card); box-shadow: var(--card-shadow); color: var(--text-primary); font-size: 13px; }
+.pq-toast-bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--card)); }
+.pq-type-static { color: var(--accent); }

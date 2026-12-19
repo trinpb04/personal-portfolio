@@ -272,7 +272,7 @@ export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines =
     if (!e.ctrlKey && !e.metaKey && !e.altKey && s === t) {
       // close a pair automatically when the next character is not part of a word
       const nextCh = value[s] || '';
-      if ((e.key === '(' || (e.key === '[' && lang === 'dax')) && /^[\s),\]]?$/.test(nextCh)) {
+      if ((e.key === '(' || (e.key === '[' && (lang === 'dax' || lang === 'm'))) && /^[\s),\]]?$/.test(nextCh)) {
         e.preventDefault();
         const pair = e.key === '(' ? '()' : '[]';
         replace(s, s, pair, s + 1);

@@ -7,6 +7,7 @@ import { DAX_FUNCTIONS } from './dax/catalog';
 import { SQL_FUNCTIONS, SQL_KEYWORDS } from './sql/catalog';
 import daxSchema from '../tracks/dax/schema.json';
 import sqlSchema from '../tracks/sql/schema.json';
+import { FUNCTION_CATALOG as M_FUNCTIONS, CONSTANT_NAMES as M_CONSTANTS } from './pq/library.js';
 
 const MAX_ITEMS = 80;
 
@@ -192,8 +193,27 @@ function completeSql(text, cursor, force) {
   return { from: cursor - prefix.length, to: cursor, items: rank(items, prefix) };
 }
 
+/* ---------------- Power Query M ---------------- */
+
+const M_KEYWORDS = ['let', 'in', 'each', 'if', 'then', 'else', 'try', 'otherwise', 'and', 'or', 'not', 'null', 'true', 'false', 'type'];
+
+function completeM(text, cursor, force) {
+  const lineStart = text.lastIndexOf('\n', cursor - 1) + 1;
+  const before = codeBeforeCursor(text.slice(lineStart, cursor), '"', ['//']);
+  if (before == null || /\[[^\]]*$/.test(before)) return null;
+  const w = before.match(/(?:^|[^\w.#])([A-Za-z_#][\w.]*)$/);
+  const prefix = w ? w[1] : '';
+  if (!prefix && !force) return null;
+  const items = [
+    ...M_FUNCTIONS.map((f) => fnItem(f, true)),
+    ...M_CONSTANTS.map((c) => ({ label: c, insert: c, kind: 'kw', detail: 'Hằng số / kiểu', doc: '' })),
+    ...M_KEYWORDS.map((k) => ({ label: k, insert: k, kind: 'kw', detail: 'Từ khóa', doc: '' })),
+  ];
+  return { from: cursor - prefix.length, to: cursor, items: rank(items, prefix) };
+}
+
 export function complete(lang, text, cursor, force = false) {
-  const res = lang === 'dax' ? completeDax(text, cursor, force) : completeSql(text, cursor, force);
+  const res = lang === 'dax' ? completeDax(text, cursor, force) : lang === 'm' ? completeM(text, cursor, force) : completeSql(text, cursor, force);
   if (!res) return null;
   const typed = text.slice(res.from, cursor);
   // nothing to offer when the only match is exactly what is already typed

@@ -13,11 +13,14 @@ import { LESSONS as sqlLessons, COURSE_LEVELS as sqlLevels } from './sql/lessons
 import daxExercises from './dax/exercises.js';
 import daxSchema from './dax/schema.json';
 import { LESSONS as daxLessons, COURSE_LEVELS as daxLevels } from './dax/lessons.js';
+import pbiExercises from './powerbi/exercises.js';
+import { PARTS as pbiParts, LESSONS as pbiAllLessons, READY_LESSONS as pbiLessons } from './powerbi/lessons.js';
 
 // Lesson bodies are loaded on demand, one chunk per lesson.
 const airflowContent = import.meta.glob('./airflow/content/*.md', { query: '?raw', import: 'default' });
 const sqlLessonContent = import.meta.glob('./sql/lessons/*.md', { query: '?raw', import: 'default' });
 const daxLessonContent = import.meta.glob('./dax/lessons/*.md', { query: '?raw', import: 'default' });
+const pbiLessonContent = import.meta.glob('./powerbi/lessons/*.md', { query: '?raw', import: 'default' });
 
 function lessonLoader(globbed, dir) {
   return (slug) => {
@@ -75,6 +78,21 @@ export const TRACKS = [
     courseLevels: daxLevels,
     loadLesson: lessonLoader(daxLessonContent, 'dax'),
     engineNote: 'Trình giả lập DAX trên trình duyệt',
+  },
+  {
+    id: 'powerbi',
+    kind: 'practice',
+    status: 'active',
+    title: 'Power BI',
+    seriesTitle: 'Power BI ngoài DAX: Power Query, mô hình, báo cáo, Service',
+    taglineEn: 'Power BI beyond DAX, with an in-browser Power Query editor simulator.',
+    description: 'Từ tệp thô tới báo cáo được chia sẻ. Đợt đầu: Power Query trên trình mô phỏng có ribbon, Applied Steps và code M, luyện làm sạch các tệp CSV và Excel cố ý bẩn, chấm tự động theo bảng kết quả.',
+    exercises: pbiExercises,
+    lessons: pbiLessons,
+    allLessons: pbiAllLessons,
+    parts: pbiParts,
+    loadLesson: lessonLoader(pbiLessonContent, 'powerbi'),
+    engineNote: 'Trình mô phỏng Power Query trên trình duyệt',
   },
 ];
 

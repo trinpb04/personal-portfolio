@@ -7,9 +7,10 @@ import { href } from '../lib/router';
 import { formatDate } from '../lib/storage';
 import * as sqlStore from '../lib/sql/practiceStore';
 import * as daxStore from '../lib/dax/practiceStore';
+import * as pbiStore from '../lib/pbi/practiceStore';
 
 // Each practice track keeps its own progress store (same API).
-const STORES = { sql: sqlStore, dax: daxStore };
+const STORES = { sql: sqlStore, dax: daxStore, powerbi: pbiStore };
 
 function ActiveTrackCard({ track }) {
   const { entries, lessons, updatedAt } = useTrackLog(track);

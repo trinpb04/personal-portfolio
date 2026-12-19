@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useRoute, useScrollTopOnChange, initEditMode } from './lib/router';
 import { getTrack } from './tracks';
 import Hub from './pages/Hub';
@@ -16,10 +16,18 @@ import DaxPlaygroundPage from './pages/dax/DaxPlaygroundPage';
 import DaxLearnHomePage from './pages/dax/DaxLearnHomePage';
 import DaxLessonPage from './pages/dax/DaxLessonPage';
 
+// Power BI pages carry the Power Query simulator and the course files: load them on demand.
+const PbiPracticePage = lazy(() => import('./pages/pbi/PbiPracticePage'));
+const PbiExercisePage = lazy(() => import('./pages/pbi/PbiExercisePage'));
+const PbiPlaygroundPage = lazy(() => import('./pages/pbi/PbiPlaygroundPage'));
+const PbiLearnHomePage = lazy(() => import('./pages/pbi/PbiLearnHomePage'));
+const PbiLessonPage = lazy(() => import('./pages/pbi/PbiLessonPage'));
+
 // Page set of each practice track.
 const PRACTICE_PAGES = {
   sql: { Practice: PracticePage, Exercise: ExercisePage, Playground: PlaygroundPage, LearnHome: LearnHomePage, Lesson: SqlLessonPage },
   dax: { Practice: DaxPracticePage, Exercise: DaxExercisePage, Playground: DaxPlaygroundPage, LearnHome: DaxLearnHomePage, Lesson: DaxLessonPage },
+  powerbi: { Practice: PbiPracticePage, Exercise: PbiExercisePage, Playground: PbiPlaygroundPage, LearnHome: PbiLearnHomePage, Lesson: PbiLessonPage },
 };
 
 const EDIT = initEditMode();
@@ -48,7 +56,7 @@ export default function LearnApp() {
       title = l ? `${l.title} | Kiến thức ${name}` : `Kiến thức ${name} | Edward Nguyen`;
     } else if (page === 'playground') {
       view = <P.Playground track={track} />;
-      title = `Sân chơi ${name} | Edward Nguyen`;
+      title = `${track.id === 'powerbi' ? 'Trình mô phỏng' : 'Sân chơi'} ${name} | Edward Nguyen`;
     } else {
       view = <P.Exercise track={track} slug={page} />;
       const ex = track.exercises.find((e) => e.slug === page);
@@ -70,5 +78,9 @@ export default function LearnApp() {
     document.title = title;
   }, [title]);
 
-  return <div className="min-h-screen flex flex-col">{view}</div>;
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Suspense fallback={<p className="flex-1 grid place-items-center text-text-secondary">Đang tải...</p>}>{view}</Suspense>
+    </div>
+  );
 }

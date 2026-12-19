@@ -9,6 +9,7 @@ import { slugify, hastText } from '../lib/text';
 // Runnable SQL examples load the editor and engine client only when a lesson uses them.
 const SqlRunner = lazy(() => import('./sql/SqlRunner'));
 const DaxRunner = lazy(() => import('./dax/DaxRunner'));
+const MRunner = lazy(() => import('./pq/MRunner'));
 
 // Lesson markdown = GitHub-flavored markdown plus a few fenced "widgets":
 //   ```python / ```sql / ...      highlighted code with a copy button
@@ -16,6 +17,7 @@ const DaxRunner = lazy(() => import('./dax/DaxRunner'));
 //   ```quiz                        one multiple-choice question (JSON)
 //   ```sqlrun                      editable SQL example that runs in the browser (SQL track)
 //   ```daxrun                      editable DAX query or measure, runs in the DAX simulator
+//   ```pqrun                       editable Power Query M query, runs in the Power Query simulator
 //   ````solution                   collapsible worked solution (markdown inside;
 //                                  use 4 backticks so it can contain code fences)
 
@@ -90,6 +92,13 @@ const components = {
       return (
         <Suspense fallback={<CodeBlock code={text} lang="dax" />}>
           <DaxRunner body={text} />
+        </Suspense>
+      );
+    }
+    if (lang === 'pqrun') {
+      return (
+        <Suspense fallback={<CodeBlock code={text} lang="m" />}>
+          <MRunner body={text} />
         </Suspense>
       );
     }

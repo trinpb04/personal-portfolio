@@ -1,0 +1,512 @@
+{
+ "orders_2025_01.csv": {
+  "kind": "csv",
+  "text": "OrderID,OrderDate,CustomerID,ProductID,Channel,Quantity,UnitPrice,Discount,Status\n250001,02/01/2025,77,1,Web,1,149.000,5%,Hoàn tất\n250002,03/01/2025,9,30,Cửa hàng,1,129.000,0%,Hoàn tất\n250003,04/01/2025,8,7,Web,1,289.000,0%,Hoàn tất\n250003,04/01/2025,8,8,Web ,1,169.000,0%,Hoàn tất\n250003,04/01/2025,8,4,Web,2,529.000,5%,Hoàn tất\n250004,04/01/2025,84,27,App,1,99.000,0%,Hoàn tất\n250005,04/01/2025,139,14,App,1,349.000,0%,Hoàn tất\n250005,04/01/2025,139,31,App,1,349.000,0%,Hoàn tất\n250005,04/01/2025,139,31,App,1,349.000,0%,Hoàn tất\n250006,04/01/2025,32,26,Cửa hàng,1,279.000,0%,Hoàn tất\n250006,04/01/2025,32,1,Cửa hàng,3,149.000,0%,Hoàn tất\n250006,04/01/2025,32,13,Cửa hàng,3,99.000,10%,Hoàn tất\n250007,05/01/2025,18,10, App,1,129.000,0%,Hoàn tất\n250007,05/01/2025,18,12,App,1,89.000,5%,Hoàn tất\n250008,05/01/2025,92,13,App,3,99.000,10%,Trả hàng\n250009,06/01/2025,57,28,Cửa hàng,1,590.000,5%,Hoàn tất\n250009,06/01/2025,57,6,Cửa hàng,1,359.000,10%,Hoàn tất\n250010,08/01/2025,41,27,Cửa hàng,1,99.000,0%,Hoàn tất\n250011,08/01/2025,32,30,App,3,129.000,0%,Hoàn tất\n,,,,,,,,\n250012,09/01/2025,35,3,Web,1,459.000,0%,Hoàn tất\n250013,10/01/2025,131,10,Cửa hàng  ,1,129.000,0%,Hoàn tất\n250013,10/01/2025,131,8,Cửa hàng,1,169.000,0%,Hoàn tất\n250013,10/01/2025,131,6,Cửa hàng,1,359.000,0%,Hoàn tất\n250014,11/01/2025,37,14,Web,1,349.000,0%,Hoàn tất\n250015,12/01/2025,87,25,Web,2,249.000,10%,Hoàn tất\n250015,12/01/2025,87,26,Web,1,279.000,0%,Hoàn tất\n250015,12/01/2025,87,31,Web,2,349.000,0%,Hoàn tất\n250016,13/01/2025,56,19,App,2,1.590.000,0%,Trả hàng\n250017,13/01/2025,39,15,App,1 cái,459.000,0%,Hoàn tất\n250017,13/01/2025,39,14,App,1,349.000,20%,Hoàn tất\n250017,13/01/2025,39,14,App,1,349.000,20%,Hoàn tất\n250018,13/01/2025,13,24,App,2,790.000,5%,Hoàn tất\n250019,14/01/2025,131,7,Web,3,289.000,0%,Hoàn tất\n250019,14/01/2025,131,1,Web,1,149.000,5%,Hoàn tất\n250019,14/01/2025,131,12,Web,2,89.000,10%,Hoàn tất\n250020,15/01/2025,37,12,Web,1,89.000,5%,Hoàn tất\n250021,15/01/2025,32,13,Cửa hàng,1,99.000,0%,Hoàn tất\n250021,15/01/2025,32,1,Cửa hàng,2,149.000,0%,Hoàn tất\n250022,17/01/2025,47,4,App,2,529.000,0%,Hoàn tất\n250022,17/01/2025,47,7,App,1,289.000,0%,Hoàn tất\n250023,17/01/2025,9,7,App,2,289.000,0%,Hoàn tất\n250024,18/01/2025,56,30,Web,1,129.000,0%,Hoàn tất\n250025,18/01/2025,82,25,Web,1,249.000,0%,Hoàn tất\n250026,18/01/2025,51,13,Web,1,99.000,0%,Hoàn tất\n250027,18/01/2025,66,20,Web,2,1.190.000,0%,Hoàn tất\n250028,19/01/2025,36,1,App,2,149.000,0%,Hoàn tất\n250029,20/01/2025,131,4,App,1,529.000,5%,Hoàn tất\n250029,20/01/2025,131,27,App,1,99.000,0%,Hoàn tất\n250030,21/01/2025,5,7,Cửa hàng,1,289.000,0%,Hoàn tất\n250030,21/01/2025,5,10,Cửa hàng,2,129.000,0%,Hoàn tất\n250030,21/01/2025,5,2,Cửa hàng,1,329.000,0%,Hoàn tất\n250031,22/01/2025,37,15,App,2,459.000,0%,Hoàn tất\n250031,22/01/2025,37,10,App,1,129.000,0%,Hoàn tất\n250032,22/01/2025,57,6,Web,1,359.000,0%,Hoàn tất\n250032,22/01/2025,57,1,Web,2,149.000,10%,Hoàn tất\n250032,22/01/2025,57,22,Web,2,459.000,0%,Hoàn tất\n250033,23/01/2025,68,26,App,1,279.000,10%,Hoàn tất\n250034,23/01/2025,51,20,App,2,1.190.000,10%,Trả hàng\n250034,23/01/2025,51,4,App,3,529.000,5%,Trả hàng\n250035,24/01/2025,48,16,Cửa hàng,2,119.000,0%,Hoàn tất\n250036,25/01/2025,21,22,Web,3,459.000,0%,Hoàn tất\n250037,26/01/2025,56,20,Cửa hàng,1,1.190.000,0%,Hoàn tất\n250037,26/01/2025,56,16,Cửa hàng,2,119.000,0%,Hoàn tất\n250038,27/01/2025,104,6,Web,1,359.000,0%,Hoàn tất\n250039,28/01/2025,84,1,Web,1,149.000,10%,Hoàn tất\n250040,30/01/2025,77,1,App,1,149.000,0%,Hoàn tất\n250040,30/01/2025,77,7,App,2,289.000,0%,Hoàn tất\n250041,30/01/2025,68,13,Web,2,99.000,10%,Hoàn tất\n250042,30/01/2025,40,1,App,1,149.000,5%,Hoàn tất\n250043,30/01/2025,108,27,Web,1,99.000,0%,Hoàn tất\n250044,31/01/2025,57,25,Web,1,249.000,0%,Hoàn tất\n250045,31/01/2025,32,6,Cửa hàng,1,359.000,5%,Hoàn tất\n",
+  "description": "Đơn hàng tháng 1/2025 xuất từ hệ thống bán hàng. Ngày kiểu Việt Nam (dd/mm/yyyy), tiền có dấu chấm ngăn cách nghìn, giảm giá dạng 5%. Có dòng trùng, dòng trống và vài ô bẩn."
+ },
+ "orders_2025_02.csv": {
+  "kind": "csv",
+  "text": "OrderID,OrderDate,CustomerID,ProductID,Channel,Quantity,UnitPrice,Discount,Status\n250046,01/02/2025,51,26,App,1,279.000,0%,Hoàn tất\n250046,01/02/2025,51,13,App,2,99.000,10%,Hoàn tất\n250046,01/02/2025,51,22,App,2,459.000,10%,Hoàn tất\n250047,02/02/2025,37,20,Web,1,1.190.000,0%,Hoàn tất\n250048,03/02/2025,22,7,App,1,289.000,0%,Trả hàng\n250048,03/02/2025,22,4,App,2,529.000,0%,Trả hàng\n250049,03/02/2025,22,29,App,1,159.000,0%,Hoàn tất\n250050,06/02/2025,125,1,App,1,149.000,0%,Hoàn tất\n250051,07/02/2025,77,22,App,1,459.000,0%,Hoàn tất\n250052,07/02/2025,108,31,App,1,349.000,0%,Hoàn tất\n250053,08/02/2025,34,28,Web,2,590.000,5%,Hoàn tất\n250054,09/02/2025,107,3,Web,1,459.000,0%,Hoàn tất\n250055,09/02/2025,138,28,App,2,590.000,0%,Hoàn tất\n250056,09/02/2025,14,14,Web,1,349.000,0%,Hoàn tất\n250057,12/02/2025,129,13,Web,1,99.000,0%,Hoàn tất\n250057,12/02/2025,129,10,Web,2,129.000,5%,Hoàn tất\n250057,12/02/2025,129,12,Web,1,89.000,0%,Hoàn tất\n250058,12/02/2025,21,32,Web,1,419.000,0%,Hoàn tất\n250059,14/02/2025,133,12,App,2,89.000,0%,Hoàn tất\n250060,14/02/2025,71,25,Web,1,249.000,0%,Hoàn tất\n250061,18/02/2025,69,23,Web,3,329.000,0%,Hoàn tất\n250062,18/02/2025,38,28,Web,1,590.000,0%,Hoàn tất\n250063,19/02/2025,56,13,App,1,99.000,0%,Hoàn tất\n250064,20/02/2025,104,10,Cửa hàng,1,129.000,0%,Hoàn tất\n250064,20/02/2025,104,30,Cửa hàng,1,129.000,0%,Hoàn tất\n250065,20/02/2025,45,15,App,1,459.000,0%,Hoàn tất\n250066,21/02/2025,69,24,Web,1,790.000,0%,Hoàn tất\n250067,22/02/2025,120,16,Web,1,119.000,10%,Hoàn tất\n250068,23/02/2025,35,3,App,1,459.000,0%,Hoàn tất\n250068,23/02/2025,35,30,App,1,129.000,0%,Hoàn tất\n250069,24/02/2025,137,25,Cửa hàng,1,249.000,0%,Hoàn tất\n250069,24/02/2025,137,8,Cửa hàng,1,169.000,0%,Hoàn tất\n250070,25/02/2025,95,8,Web,1,169.000,0%,Hoàn tất\n250071,25/02/2025,16,10,Cửa hàng,3,129.000,0%,Hoàn tất\n250072,27/02/2025,93,11,App,1,1.250.000,0%,Hoàn tất\n250072,27/02/2025,93,26,App,2,279.000,0%,Hoàn tất\n250073,27/02/2025,35,30,App,1,129.000,0%,Hoàn tất\n250073,27/02/2025,35,8,App,1,169.000,0%,Hoàn tất\n250074,28/02/2025,9,2,Web,2,329.000,0%,Hoàn tất\n",
+  "description": "Đơn hàng tháng 2/2025, cùng cấu trúc với tháng 1 nhưng sạch hơn."
+ },
+ "returns.csv": {
+  "kind": "csv",
+  "text": "OrderID,ReturnDate,Reason\n250008,2025-01-12,Sai kích cỡ\n250016,2025-01-19,Đổi ý\n250034,2025-02-02,Không đúng mô tả\n250048,2025-02-10,Không đúng mô tả\n",
+  "description": "Các đơn bị trả hàng trong tháng 1 và 2/2025 (mỗi đơn một dòng)."
+ },
+ "customers.csv": {
+  "kind": "csv",
+  "text": "CustomerID,FullName,City,Phone,Segment,SignupDate\n1,Bùi Quốc Châu,hải phòng ,0923630593,VIP,2023-07-25\n2,vũ quốc huy,TP.HCM,0971343948,Thường,2023-12-08\n3,Phan Đức Uyên, huế,0974979459,Thường,2023-07-08\n4,ngô bảo mai,Nha Trang,0938809492,Thường,2023-05-07\n5,Dương Khánh Hoa,Nha Trang,0991178080,Thường,2023-06-02\n6,Trần Thu Hoa,Hà Nội,0956004290,Thường,2023-08-27\n7,Lý Thị Bình,TP.HCM,0996106198,Thường,2023-08-08\n8,đặng văn hùng, TP.HCM,0912211293,Thường,2023-05-18\n9,  Bùi Ngọc Hoa,TP.HCM,0939492761,VIP,2023-07-09\n10,Ngô Ngọc Hạnh,Huế,0966893268,Thường,2023-06-23\n11,Bùi Minh Linh,Tp.HCM ,0922499657,Thường,2023-05-27\n12,  Nguyễn Văn Hà,Nha Trang,0940293189,Thường,2023-11-01\n13,lê hoàng trí,TP.HCM,0942499569,Thường,2023-10-08\n14,nguyễn minh nam,TP.HCM,0925293217,Thường,2023-10-08\n15,Nguyễn Ngọc Trang,Huế,0941387529,Thường,2023-06-17\n16,Phan Thị Trí,Hà Nội,0936645770,Thường,2023-10-18\n17,vũ quốc thảo,Hà Nội,0978238746,Thường,2023-12-17\n18,PHAN KHÁNH VY,TP.HCM,0977473404,Thường,2023-07-19\n19,Phạm Ngọc Sơn,Hà Nội,0915504260,Thường,2023-06-28\n20,  Phạm Thu Hoa,TP.HCM,0988159889,Thường,2023-11-16\n21,hồ khánh khoa,Hải Phòng,0923283275,Thường,2023-07-06\n22,LÝ THANH NHI,Cần Thơ,0983387647,Thường,2023-08-13\n23,Nguyễn Thu Nhi,Đà Nẵng,0912510438,Thường,2023-05-12\n24,  Phạm Đức Ngân,TP.HCM,0935446394,Thường,2023-11-28\n25,Hoàng Văn Phúc,TP.HCM,0910804757,Thường,2023-12-25\n26,Phạm Hoàng Khoa,Huế,0957775133,Thường,2023-07-21\n27,bùi thu hiếu,TP.HCM,0930862927,Thường,2023-09-01\n28,Ngô Quốc Hùng,Hà Nội ,0912761393,Thường,2023-09-07\n29,Lý Gia Yến ,Hà Nội,0960648064,Thường,2023-05-01\n30,Bùi Quốc Hiếu,TP.HCM,0920532097,Thường,2023-09-01\n31,hồ thị sơn,Hà Nội,0985946907,Thường,2023-11-02\n32,Nguyễn Gia Trang,TP.HCM,0919425269,VIP,2023-09-30\n33,  Hoàng Đức Vy,Hà Nội,0948222062,Thường,2023-11-12\n34,NGÔ MINH CHÂU,TP.HCM,0952740576,Thường,2023-07-14\n35,Nguyễn Thị Thảo,Hà Nội,0996417661,Thường,2023-08-04\n36,PHAN KHÁNH TÂM, TP.HCM,0963318880,Thường,2023-12-04\n37,Đỗ Ngọc Dũng,Huế,0965627788,VIP,2023-07-08\n38,Phan Thu Nam,Hà Nội ,0950849630,VIP,2023-08-27\n39,HỒ NGỌC GIANG,tp.hcm,0936673328,Thường,2023-06-17\n40,Bùi Thu Phát,tp.hcm,0966979038,Thường,2023-10-05\n41,Phạm Văn Quân,TP.HCM,0924914361,Thường,2023-09-24\n42,Phạm Văn Hùng,Hà Nội,0939737503,Thường,2023-12-17\n43,Phan Minh Long,CẦN THƠ,0957027687,VIP,2023-10-25\n44,Phan Hoàng Tâm,Hà Nội,0977492978,Thường,2023-07-28\n45,Đỗ Thanh Phúc ,Tp.HCM ,0912860160,Thường,2023-12-04\n46,Nguyễn Thu Phúc,Hà Nội,0935888559,Thường,2023-05-30\n47,Ngô Quốc Hà,Hà Nội,0990687801,Thường,2023-09-26\n48,Bùi Hoàng Phát,Hà Nội,0928356476,Thường,2023-12-09\n49,Đỗ Bảo Quân,Huế,0931041044,Thường,2023-06-07\n50,Ngô Gia Nhi,Hải Phòng,0942754398,Thường,2023-11-03\n51,Hồ Văn Thảo,Nha Trang,0981261224,VIP,2023-11-05\n52,Nguyễn Hoàng Hoa,TP.HCM,0938268284,Thường,2023-10-24\n53,nguyễn quốc giang,Cần Thơ,0992791329,VIP,2023-12-12\n54,Trần Minh Lan, đà nẵng,0972370918,Thường,2023-05-09\n55,trần ngọc dũng,Hà Nội,0948864165,Thường,2023-05-21\n56,  Đặng Đức Long,nha trang,0986229547,Thường,2024-01-08\n57,Huỳnh Thu Mai,TP.HCM,0994355695,Thường,2024-12-07\n58,Lý Ngọc Sơn,Hà Nội,0917080278,Thường,2024-08-30\n59,Phạm Ngọc An, TP.HCM,0939768274,Thường,2025-08-23\n60,hoàng thị yến,Đà Nẵng,0929621904,Thường,2024-11-22\n61,Huỳnh Bảo Hải,Hà Nội ,0927794792,VIP,2025-05-12\n62,Vũ Thanh Giang,TP.HCM,0954844398,Thường,2024-12-13\n63,Lê Ngọc Nhi, TP.HCM,0993310150,Thường,2025-10-20\n64,Hồ Thanh Uyên,Hà Nội,0915766690,VIP,2024-03-21\n65,Hoàng Thanh Phát,Hà Nội,0914672982,Thường,2024-02-17\n66,Dương Văn Châu,hà nội,0932920100,Thường,2024-03-20\n67,Hồ Quốc Nhi,Hà Nội ,0973412121,Thường,2025-09-29\n68,hồ đức hạnh,TP.HCM,0977560990,Thường,2024-03-11\n69,dương thu quỳnh,TP.HCM,0994390771,Thường,2024-12-25\n70,Trần Bảo Yến,Hà Nội,0937147683,Thường,2025-06-28\n71,VÕ KHÁNH CHÂU,HÀ NỘI,0916720217,Thường,2024-01-02\n72,NGUYỄN KHÁNH PHÚC,TP.HCM,0910206606,Thường,2024-05-10\n73,Đặng Văn An,CẦN THƠ,0954175354,Thường,2024-11-17\n74,Nguyễn Văn Giang,TP.HCM,0926676319,Thường,2024-01-21\n75,vũ quốc hiếu,TP.HCM,0929804090,Thường,2024-11-07\n76,võ thanh bình,Cần Thơ,0911424339,Thường,2024-06-15\n77,HUỲNH KHÁNH HẢI,Cần Thơ,0992618507,Thường,2024-08-25\n78,  Dương Quốc Quân,Tp.HCM ,0940658709,Thường,2025-09-13\n79,PHAN NGỌC HUY,Hải Phòng,0922758283,Thường,2024-05-28\n80,VŨ THỊ HẠNH,CẦN THƠ,0952907583,Thường,2025-05-04\n81,LÊ HOÀNG QUÂN,tp.hcm,0918140037,Thường,2024-11-09\n82,Nguyễn Minh Long,HÀ NỘI,0926758379,Thường,2024-01-20\n83,  Huỳnh Thanh Quỳnh,Hà Nội,0996918963,Thường,2025-06-16\n84,Võ Thị Hoa,TP.HCM,0914168440,Thường,2024-06-19\n85,Hoàng Thu Thảo,TP.HCM,0953122843,Thường,2024-07-20\n86,Hoàng Quốc Hùng,TP.HCM,0972089149,Thường,2024-02-20\n87,Dương Minh Uyên,TP.HCM,0947902809,Thường,2024-07-21\n88,vũ văn châu, đà nẵng,0913922682,Thường,2025-04-28\n89,HỒ GIA QUỲNH,Đà Nẵng,0977153436,Thường,2024-01-30\n90,  Hồ Thanh Huy,HÀ NỘI,0951809539,Thường,2025-08-20\n91,Đỗ Thanh Sơn, đà nẵng,0945433372,Thường,2025-11-10\n92,Võ Thanh Yến,Hải Phòng,0976887903,Thường,2024-01-21\n93,Võ Thanh Châu,hà nội,0987263750,Thường,2024-08-22\n94,Nguyễn Ngọc Ngân,Huế,0984966129,Thường,2024-03-21\n95,lý thu mai,Hà Nội,0948947343,Thường,2024-02-26\n96,Hồ Bảo Hoa,CẦN THƠ,0974697348,Thường,2024-09-03\n97,Hoàng Thu Lan,nha trang,0937155589,Thường,2025-01-18\n98,VŨ HOÀNG HÙNG,hải phòng ,0930499582,Thường,2025-07-05\n99,HOÀNG QUỐC NAM,TP.HCM,0962106144,Thường,2024-08-14\n100,Đỗ Khánh Hà,hà nội,0920641532,Thường,2024-03-25\n101,Lê Thanh Mai,TP.HCM,0944598786,Thường,2025-09-17\n102,Đỗ Quốc Dũng,TP.HCM,0987801590,Thường,2025-11-05\n103,Đỗ Văn Lan,Nha Trang,0968541840,Thường,2025-10-26\n104,  Đỗ Thanh Tú,Hải Phòng,0938740804,Thường,2024-04-19\n105,lê ngọc nam,TP.HCM,0952198069,Thường,2025-02-21\n106,Hoàng Thanh Quân,HÀ NỘI,0941599216,VIP,2025-03-02\n107,lý văn nhi,TP.HCM,0978044469,Thường,2024-10-26\n108,HUỲNH KHÁNH LAN,Nha Trang,0992133244,Thường,2024-01-10\n109,Đỗ Gia Hải,hà nội,0912744199,Thường,2025-01-21\n110,Huỳnh Thanh Hoa,TP.HCM,0984656062,Thường,2025-08-23\n111,phan ngọc hải,HÀ NỘI,0917976736,Thường,2025-10-01\n112,võ thanh hùng,TP.HCM,0971135063,Thường,2024-11-21\n113,Trần Thị Khoa,Hải Phòng,0956505718,Thường,2025-10-16\n114,Huỳnh Minh Tú , huế,0931985596,VIP,2024-02-17\n115,Đỗ Quốc Sơn,tp.hcm,0936975483,VIP,2025-03-02\n116,Đặng Thu Châu,Tp.HCM ,0969171356,Thường,2025-06-14\n117,  Huỳnh Đức Thảo,TP.HCM,0981620988,Thường,2025-11-07\n118,  Trần Ngọc Khoa,Nha Trang,0953035121,Thường,2024-07-08\n119,Dương Thị Hạnh,CẦN THƠ,0920221082,Thường,2024-08-20\n120,Ngô Thị Trí,Tp.HCM ,0936053933,VIP,2024-02-12\n121,Ngô Gia Uyên,tp.hcm,0916403150,Thường,2025-06-23\n122,Trần Hoàng Tú,Hà Nội ,0998919354,Thường,2025-02-09\n123,Bùi Đức Hạnh,nha trang,0981728346,VIP,2024-12-24\n124,Đỗ Gia Nam,Huế,0991778656,Thường,2025-04-22\n125,Phạm Đức Uyên,Nha Trang,0984956182,Thường,2024-08-02\n126,VÕ GIA KHOA,tp.hcm,0937987467,Thường,2024-06-12\n127,Hoàng Khánh Nam,TP.HCM,0989078040,Thường,2025-05-01\n128,Phạm Khánh Trang ,Tp.HCM ,0948523886,Thường,2024-07-19\n129,trần thanh phúc,Hà Nội,0939171046,Thường,2024-02-16\n130,Huỳnh Thu Trí,Hải Phòng,0996717239,Thường,2024-11-03\n131,Nguyễn Ngọc Sơn,TP.HCM,0957545707,Thường,2024-08-19\n132,Hoàng Văn Linh,Hà Nội,0992211011,Thường,2025-10-05\n133,Huỳnh Khánh Mai,Hà Nội,0989265717,Thường,2025-01-07\n134,Võ Ngọc Dũng ,TP.HCM,0936043627,Thường,2024-12-11\n135,Phạm Văn Giang,Đà Nẵng,0990264883,Thường,2024-11-23\n136,Bùi Thị Trí,hải phòng ,0991075497,Thường,2025-03-25\n137,VÕ NGỌC HUY,TP.HCM,0965628829,Thường,2024-03-20\n138,  Ngô Ngọc Trang,TP.HCM,0997038385,Thường,2024-03-01\n139,Trần Đức Châu,hải phòng ,0926222387,Thường,2024-02-22\n140,Hoàng Ngọc Nam , TP.HCM,0934019905,VIP,2025-06-17\n",
+  "description": "Danh sách khách hàng (140 người). Tên và thành phố được nhập tay nên lẫn chữ hoa thường, thừa khoảng trắng. Số điện thoại bắt đầu bằng số 0."
+ },
+ "regions.csv": {
+  "kind": "csv",
+  "text": "City,Region\nTP.HCM,Miền Nam\nCần Thơ,Miền Nam\nHà Nội,Miền Bắc\nHải Phòng,Miền Bắc\nĐà Nẵng,Miền Trung\nHuế,Miền Trung\nNha Trang,Miền Trung\n",
+  "description": "Bảng tra cứu thành phố thuộc miền nào."
+ },
+ "products.xlsx": {
+  "kind": "xlsx",
+  "description": "Danh mục sản phẩm trong Excel, sheet Products. Ngành hàng và nhóm hàng bị gộp chung một cột \"Category - Subcategory\".",
+  "sheets": [
+   {
+    "name": "Products",
+    "rows": [
+     [
+      "ProductID",
+      "ProductName",
+      "Category - Subcategory",
+      "ListPrice",
+      "UnitCost",
+      "Active",
+      "LaunchDate"
+     ],
+     [
+      1,
+      "Áo thun cotton basic",
+      "Thời trang - Thời trang nam",
+      149000,
+      87000,
+      "Có",
+      "@d:2023-03-10"
+     ],
+     [
+      2,
+      "Áo sơ mi oxford",
+      "Thời trang - Thời trang nam",
+      329000,
+      220000,
+      "Có",
+      "@d:2023-08-07"
+     ],
+     [
+      3,
+      "Quần jean slim",
+      "Thời trang - Thời trang nam",
+      459000,
+      262000,
+      "Có",
+      "@d:2025-01-04"
+     ],
+     [
+      4,
+      "Áo khoác gió",
+      "Thời trang - Thời trang nam",
+      529000,
+      334000,
+      "Không",
+      "@d:2023-09-06"
+     ],
+     [
+      5,
+      "Váy liền thân hoa nhí",
+      "Thời trang - Thời trang nữ",
+      399000,
+      258000,
+      "Có",
+      "@d:2025-04-04"
+     ],
+     [
+      6,
+      "Áo len cổ lọ",
+      "Thời trang - Thời trang nữ",
+      359000,
+      226000,
+      "Có",
+      "@d:2023-12-04"
+     ],
+     [
+      7,
+      "Chân váy xếp ly",
+      "Thời trang - Thời trang nữ",
+      289000,
+      150000,
+      "Có",
+      "@d:2024-02-16"
+     ],
+     [
+      8,
+      "Áo thun nữ croptop",
+      "Thời trang - Thời trang nữ",
+      169000,
+      89000,
+      "Có",
+      "@d:2023-08-11"
+     ],
+     [
+      9,
+      "Giày sneaker trắng",
+      "Thời trang - Giày dép",
+      690000,
+      426000,
+      "Có",
+      "@d:2025-05-04"
+     ],
+     [
+      10,
+      "Dép quai ngang",
+      "Thời trang - Giày dép",
+      129000,
+      90000,
+      "Có",
+      "@d:2023-09-09"
+     ],
+     [
+      11,
+      "Giày tây da bò",
+      "Thời trang - Giày dép",
+      1250000,
+      726000,
+      "Có",
+      "@d:2024-07-30"
+     ],
+     [
+      12,
+      "Ốp lưng silicon",
+      "Điện tử - Điện thoại & phụ kiện",
+      89000,
+      49000,
+      "Có",
+      "@d:2023-04-12"
+     ],
+     [
+      13,
+      "Cáp sạc USB-C 1m",
+      "Điện tử - Điện thoại & phụ kiện",
+      99000,
+      66000,
+      "Có",
+      "@d:2023-08-22"
+     ],
+     [
+      14,
+      "Sạc nhanh 33W",
+      "Điện tử - Điện thoại & phụ kiện",
+      349000,
+      224000,
+      "Có",
+      "@d:2024-10-05"
+     ],
+     [
+      15,
+      "Pin dự phòng 10000mAh",
+      "Điện tử - Điện thoại & phụ kiện",
+      459000,
+      283000,
+      "Có",
+      "@d:2023-10-21"
+     ],
+     [
+      16,
+      "Giá đỡ điện thoại",
+      "Điện tử - Điện thoại & phụ kiện",
+      119000,
+      78000,
+      "Có",
+      "@d:2024-01-27"
+     ],
+     [
+      17,
+      "Tai nghe bluetooth",
+      "Điện tử - Âm thanh",
+      890000,
+      516000,
+      "Có",
+      "@d:2025-04-25"
+     ],
+     [
+      18,
+      "Loa bluetooth mini",
+      "Điện tử - Âm thanh",
+      650000,
+      358000,
+      "Có",
+      "@d:2025-03-16"
+     ],
+     [
+      19,
+      "Tai nghe chụp tai",
+      "Điện tử - Âm thanh",
+      1590000,
+      860000,
+      "Có",
+      "@d:2023-10-08"
+     ],
+     [
+      20,
+      "Micro thu âm USB",
+      "Điện tử - Âm thanh",
+      1190000,
+      701000,
+      "Không",
+      "@d:2024-03-26"
+     ],
+     [
+      21,
+      "Nồi chiên không dầu 5L",
+      "Nhà cửa - Nhà bếp",
+      1690000,
+      879000,
+      "Có",
+      "@d:2025-06-14"
+     ],
+     [
+      22,
+      "Bộ dao inox 5 món",
+      "Nhà cửa - Nhà bếp",
+      459000,
+      264000,
+      "Có",
+      "@d:2024-10-16"
+     ],
+     [
+      23,
+      "Chảo chống dính 26cm",
+      "Nhà cửa - Nhà bếp",
+      329000,
+      165000,
+      "Có",
+      "@d:2025-01-28"
+     ],
+     [
+      24,
+      "Máy xay sinh tố",
+      "Nhà cửa - Nhà bếp",
+      790000,
+      524000,
+      "Có",
+      "@d:2024-08-06"
+     ],
+     [
+      25,
+      "Bình giữ nhiệt 500ml",
+      "Nhà cửa - Nhà bếp",
+      249000,
+      140000,
+      "Có",
+      "@d:2023-12-28"
+     ],
+     [
+      26,
+      "Đèn ngủ gỗ",
+      "Nhà cửa - Trang trí",
+      279000,
+      150000,
+      "Có",
+      "@d:2023-12-26"
+     ],
+     [
+      27,
+      "Khung ảnh để bàn",
+      "Nhà cửa - Trang trí",
+      99000,
+      61000,
+      "Có",
+      "@d:2023-11-29"
+     ],
+     [
+      28,
+      "Thảm trải sàn",
+      "Nhà cửa - Trang trí",
+      590000,
+      363000,
+      "Có",
+      "@d:2024-01-08"
+     ],
+     [
+      29,
+      "Cây giả để bàn",
+      "Nhà cửa - Trang trí",
+      159000,
+      105000,
+      "Có",
+      "@d:2023-10-12"
+     ],
+     [
+      30,
+      "Nến thơm",
+      "Nhà cửa - Trang trí",
+      129000,
+      69000,
+      "Có",
+      "@d:2023-07-11"
+     ],
+     [
+      31,
+      "Đồng hồ treo tường",
+      "Nhà cửa - Trang trí",
+      349000,
+      223000,
+      "Không",
+      "@d:2024-08-15"
+     ],
+     [
+      32,
+      "Kệ gỗ treo tường",
+      "Nhà cửa - Trang trí",
+      419000,
+      285000,
+      "Có",
+      "@d:2023-06-07"
+     ]
+    ]
+   },
+   {
+    "name": "Ghi chú",
+    "rows": [
+     [
+      "Danh mục cập nhật ngày 31/12/2025"
+     ],
+     [
+      "Giá tính bằng VND"
+     ]
+    ]
+   }
+  ]
+ },
+ "targets_2025.xlsx": {
+  "kind": "xlsx",
+  "description": "Chỉ tiêu doanh thu 2025 do phòng kinh doanh lập: mỗi ngành hàng một dòng, mỗi tháng một cột.",
+  "sheets": [
+   {
+    "name": "Targets",
+    "rows": [
+     [
+      "Category",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
+     ],
+     [
+      "Thời trang",
+      14000000,
+      6000000,
+      7000000,
+      10000000,
+      10000000,
+      12000000,
+      8000000,
+      12000000,
+      17000000,
+      14000000,
+      20000000,
+      25000000
+     ],
+     [
+      "Điện tử",
+      14000000,
+      3000000,
+      10000000,
+      10000000,
+      9000000,
+      5000000,
+      5000000,
+      10000000,
+      10000000,
+      15000000,
+      12000000,
+      16000000
+     ],
+     [
+      "Nhà cửa",
+      9000000,
+      9000000,
+      7000000,
+      6000000,
+      6000000,
+      7000000,
+      5000000,
+      5000000,
+      8000000,
+      14000000,
+      15000000,
+      17000000
+     ]
+    ]
+   }
+  ]
+ },
+ "store_report.xlsx": {
+  "kind": "xlsx",
+  "description": "Báo cáo doanh thu năm 2025 theo cửa hàng, định dạng để in: có dòng tiêu đề, ô Miền chỉ ghi ở dòng đầu mỗi nhóm, có dòng tổng phụ.",
+  "sheets": [
+   {
+    "name": "Báo cáo",
+    "rows": [
+     [
+      "BÁO CÁO DOANH THU THEO CỬA HÀNG NĂM 2025",
+      null,
+      null,
+      null
+     ],
+     [
+      null,
+      null,
+      null,
+      null
+     ],
+     [
+      "Miền",
+      "Cửa hàng",
+      "Doanh thu",
+      "Số đơn"
+     ],
+     [
+      "Miền Bắc",
+      "Hà Nội",
+      94341200,
+      142
+     ],
+     [
+      null,
+      "Hải Phòng",
+      22403900,
+      37
+     ],
+     [
+      "Tổng Miền Bắc",
+      null,
+      116745100,
+      179
+     ],
+     [
+      "Miền Trung",
+      "Đà Nẵng",
+      3873750,
+      9
+     ],
+     [
+      null,
+      "Huế",
+      18256300,
+      31
+     ],
+     [
+      null,
+      "Nha Trang",
+      49524050,
+      55
+     ],
+     [
+      "Tổng Miền Trung",
+      null,
+      71654100,
+      95
+     ],
+     [
+      "Miền Nam",
+      "TP.HCM",
+      155991300,
+      217
+     ],
+     [
+      null,
+      "Cần Thơ",
+      21547100,
+      33
+     ],
+     [
+      "Tổng Miền Nam",
+      null,
+      177538400,
+      250
+     ],
+     [
+      "TỔNG CỘNG",
+      null,
+      365937600,
+      524
+     ]
+    ]
+   }
+  ]
+ }
+}

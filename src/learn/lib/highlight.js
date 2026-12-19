@@ -35,9 +35,30 @@ hljs.registerLanguage('dax', () => ({
   ],
 }));
 
-const ALIASES = { py: 'python', sh: 'bash', shell: 'bash', console: 'bash', yml: 'yaml', toml: 'ini', cfg: 'ini', docker: 'dockerfile' };
+// Power Query M: keywords, #"quoted names", Table.SelectRows-style library calls, [Field] access.
+hljs.registerLanguage('m', () => ({
+  name: 'Power Query M',
+  case_insensitive: false,
+  keywords: {
+    keyword: 'let in if then else each try otherwise error and or not as is type meta section shared',
+    literal: 'true false null',
+    type: 'text number date logical any table list record function nullable',
+  },
+  contains: [
+    hljs.COMMENT('//', '$'),
+    hljs.C_BLOCK_COMMENT_MODE,
+    { scope: 'title', begin: /#"/, end: '"', contains: [{ begin: '""' }] },
+    { scope: 'string', begin: '"', end: '"', contains: [{ begin: '""' }] },
+    { scope: 'built_in', begin: /#(?:date|datetime|table|duration)\b/ },
+    { scope: 'built_in', begin: /\b[A-Z][A-Za-z0-9]*\.[A-Z][A-Za-z0-9.]*/ },
+    { scope: 'variable', begin: /\[(?!\[)/, end: /\]/ },
+    hljs.C_NUMBER_MODE,
+  ],
+}));
 
-export const LANG_LABELS = { python: 'Python', bash: 'Terminal', sql: 'SQL', yaml: 'YAML', json: 'JSON', ini: 'Config', dockerfile: 'Dockerfile', dax: 'DAX', text: 'Text' };
+const ALIASES = { py: 'python', sh: 'bash', shell: 'bash', console: 'bash', yml: 'yaml', toml: 'ini', cfg: 'ini', docker: 'dockerfile', powerquery: 'm', pq: 'm', mcode: 'm' };
+
+export const LANG_LABELS = { python: 'Python', bash: 'Terminal', sql: 'SQL', yaml: 'YAML', json: 'JSON', ini: 'Config', dockerfile: 'Dockerfile', dax: 'DAX', m: 'Power Query M', text: 'Text' };
 
 export function normalizeLang(lang) {
   const l = (lang || '').toLowerCase();
