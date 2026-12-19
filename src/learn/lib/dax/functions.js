@@ -85,6 +85,46 @@ function percentileInc(vals, k) {
   return nb[lo] + (nb[hi] - nb[lo]) * (pos - lo);
 }
 
+function percentileExc(vals, k) {
+  const nb = nonBlank(vals).map(toNumber).sort((a, b) => a - b);
+  if (!nb.length) return null;
+  const n = nb.length;
+  if (k <= 0 || k >= 1 || k < 1 / (n + 1) || k > n / (n + 1)) throw new DaxError(`PERCENTILE.EXC cần k nằm giữa 1/(n+1) và n/(n+1); ở đây n = ${n}.`);
+  const pos = k * (n + 1) - 1;
+  const lo = Math.floor(pos);
+  const hi = Math.min(n - 1, Math.ceil(pos));
+  return nb[lo] + (nb[hi] - nb[lo]) * (pos - lo);
+}
+function geomean(vals) {
+  const nb = nonBlank(vals).map(toNumber);
+  if (!nb.length) return null;
+  if (nb.some((x) => x <= 0)) throw new DaxError('GEOMEAN chỉ nhận số dương.');
+  return Math.exp(nb.reduce((a, x) => a + Math.log(x), 0) / nb.length);
+}
+// standard normal CDF (Abramowitz-Stegun 7.1.26 erf, error < 1.5e-7) and its inverse (Acklam)
+function normCdf(z) {
+  const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+  const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(z * z) / 2);
+  return z >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+}
+const normPdf = (z) => Math.exp(-(z * z) / 2) / Math.sqrt(2 * Math.PI);
+function normInv(p) {
+  if (!(p > 0 && p < 1)) throw new DaxError('NORM.INV cần xác suất nằm giữa 0 và 1.');
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  const lo = 0.02425;
+  if (p < lo) {
+    const q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  if (p > 1 - lo) return -normInv(1 - p);
+  const q = p - 0.5;
+  const r = q * q;
+  return ((((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q) / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+
 function toDate(v) {
   if (v === null) return null;
   if (v instanceof DDate) return v;
@@ -151,6 +191,8 @@ def('STDEV.P STDEV.S VAR.P VAR.S', {
   },
 });
 def('PERCENTILE.INC', { agg: true, impl: (e, a, ctx) => percentileInc(colValues(e, e.resolveColumn(a[0], ctx, 'PERCENTILE.INC'), ctx), toNumber(S(e, a[1], ctx))) });
+def('PERCENTILE.EXC', { agg: true, impl: (e, a, ctx) => percentileExc(colValues(e, e.resolveColumn(a[0], ctx, 'PERCENTILE.EXC'), ctx), toNumber(S(e, a[1], ctx))) });
+def('GEOMEAN', { agg: true, impl: (e, a, ctx) => geomean(colValues(e, e.resolveColumn(a[0], ctx, 'GEOMEAN'), ctx)) });
 
 // ======================= iterators =======================
 def('SUMX', { agg: true, impl: (e, a, ctx) => (need(a, 2, 2, 'SUMX'), sum(iterValues(e, a[0], a[1], ctx))) });
@@ -167,6 +209,9 @@ def('STDEVX.P STDEVX.S', {
   },
 });
 def('PERCENTILEX.INC', { agg: true, impl: (e, a, ctx) => percentileInc(iterValues(e, a[0], a[1], ctx), toNumber(S(e, a[2], ctx))) });
+def('PERCENTILEX.EXC', { agg: true, impl: (e, a, ctx) => percentileExc(iterValues(e, a[0], a[1], ctx), toNumber(S(e, a[2], ctx))) });
+def('VARX.P VARX.S', { agg: true, impl: (e, a, ctx, node) => variance(iterValues(e, a[0], a[1], ctx), node.name.endsWith('.S')) });
+def('GEOMEANX', { agg: true, impl: (e, a, ctx) => geomean(iterValues(e, a[0], a[1], ctx)) });
 def('PRODUCTX', {
   agg: true,
   impl: (e, a, ctx) => {
@@ -356,6 +401,43 @@ num1('CEILING', (x, s = 1) => Math.ceil(x / s) * s);
 num1('FLOOR', (x, s = 1) => Math.floor(x / s) * s);
 num1('MROUND', (x, s) => Math.round(x / s) * s);
 def('PI', { impl: () => Math.PI });
+
+// ======================= statistical distributions =======================
+const numArg = (e, a, i, ctx, name) => {
+  const v = S(e, a[i], ctx);
+  if (v === null) throw new DaxError(`${name}: tham số thứ ${i + 1} đang trống.`);
+  return toNumber(v);
+};
+const positiveSd = (sd, name) => {
+  if (!(sd > 0)) throw new DaxError(`${name}: độ lệch chuẩn phải lớn hơn 0.`);
+  return sd;
+};
+def('NORM.S.DIST', {
+  impl: (e, a, ctx) => {
+    need(a, 2, 2, 'NORM.S.DIST');
+    const z = numArg(e, a, 0, ctx, 'NORM.S.DIST');
+    return S(e, a[1], ctx) ? normCdf(z) : normPdf(z);
+  },
+});
+def('NORM.DIST', {
+  impl: (e, a, ctx) => {
+    need(a, 4, 4, 'NORM.DIST');
+    const [x, mu] = [numArg(e, a, 0, ctx, 'NORM.DIST'), numArg(e, a, 1, ctx, 'NORM.DIST')];
+    const sd = positiveSd(numArg(e, a, 2, ctx, 'NORM.DIST'), 'NORM.DIST');
+    const z = (x - mu) / sd;
+    return S(e, a[3], ctx) ? normCdf(z) : normPdf(z) / sd;
+  },
+});
+def('NORM.S.INV', { impl: (e, a, ctx) => (need(a, 1, 1, 'NORM.S.INV'), normInv(numArg(e, a, 0, ctx, 'NORM.S.INV'))) });
+def('NORM.INV', {
+  impl: (e, a, ctx) => {
+    need(a, 3, 3, 'NORM.INV');
+    const p = numArg(e, a, 0, ctx, 'NORM.INV');
+    const mu = numArg(e, a, 1, ctx, 'NORM.INV');
+    const sd = positiveSd(numArg(e, a, 2, ctx, 'NORM.INV'), 'NORM.INV');
+    return mu + sd * normInv(p);
+  },
+});
 def('DIVIDE', {
   impl: (e, a, ctx) => {
     need(a, 2, 3, 'DIVIDE');

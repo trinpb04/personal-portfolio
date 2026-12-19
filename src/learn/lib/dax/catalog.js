@@ -19,6 +19,8 @@ STDEV.S|STDEV.S(<column>)|Độ lệch chuẩn của mẫu.
 VAR.P|VAR.P(<column>)|Phương sai của tổng thể.
 VAR.S|VAR.S(<column>)|Phương sai của mẫu.
 PERCENTILE.INC|PERCENTILE.INC(<column>, <k>)|Phân vị thứ k (0 đến 1) của một cột.
+PERCENTILE.EXC|PERCENTILE.EXC(<column>, <k>)|Phân vị thứ k, không tính hai đầu (k nằm giữa 1/(n+1) và n/(n+1)).
+GEOMEAN|GEOMEAN(<column>)|Trung bình nhân của một cột số dương.
 SUMX|SUMX(<table>, <expression>)|Tính biểu thức trên từng dòng của bảng rồi cộng lại.
 AVERAGEX|AVERAGEX(<table>, <expression>)|Tính biểu thức trên từng dòng rồi lấy trung bình.
 MEDIANX|MEDIANX(<table>, <expression>)|Tính biểu thức trên từng dòng rồi lấy trung vị.
@@ -29,6 +31,10 @@ COUNTAX|COUNTAX(<table>, <expression>)|Đếm số dòng mà biểu thức khôn
 STDEVX.P|STDEVX.P(<table>, <expression>)|Độ lệch chuẩn tổng thể của biểu thức qua các dòng.
 STDEVX.S|STDEVX.S(<table>, <expression>)|Độ lệch chuẩn mẫu của biểu thức qua các dòng.
 PERCENTILEX.INC|PERCENTILEX.INC(<table>, <expression>, <k>)|Phân vị thứ k của biểu thức qua các dòng.
+PERCENTILEX.EXC|PERCENTILEX.EXC(<table>, <expression>, <k>)|Phân vị thứ k (không tính hai đầu) của biểu thức qua các dòng.
+VARX.P|VARX.P(<table>, <expression>)|Phương sai tổng thể của biểu thức qua các dòng.
+VARX.S|VARX.S(<table>, <expression>)|Phương sai mẫu của biểu thức qua các dòng.
+GEOMEANX|GEOMEANX(<table>, <expression>)|Trung bình nhân của biểu thức qua các dòng.
 PRODUCTX|PRODUCTX(<table>, <expression>)|Nhân biểu thức của mọi dòng với nhau.
 CONCATENATEX|CONCATENATEX(<table>, <expression>[, <delimiter>[, <orderBy>[, ASC|DESC]]])|Nối chuỗi biểu thức của các dòng.
 IF|IF(<condition>, <then>[, <else>])|Trả về then khi điều kiện đúng, ngược lại else (mặc định BLANK).
@@ -73,6 +79,10 @@ POWER|POWER(<number>, <power>)|Lũy thừa.
 MOD|MOD(<number>, <divisor>)|Số dư của phép chia.
 QUOTIENT|QUOTIENT(<numerator>, <denominator>)|Phần nguyên của phép chia.
 CEILING|CEILING(<number>, <significance>)|Làm tròn lên tới bội số gần nhất.
+NORM.DIST|NORM.DIST(<x>, <mean>, <standard_dev>, <cumulative>)|Phân phối chuẩn: TRUE ra xác suất tích lũy, FALSE ra mật độ.
+NORM.S.DIST|NORM.S.DIST(<z>, <cumulative>)|Phân phối chuẩn tắc (trung bình 0, độ lệch chuẩn 1).
+NORM.INV|NORM.INV(<probability>, <mean>, <standard_dev>)|Giá trị x ứng với xác suất tích lũy của phân phối chuẩn.
+NORM.S.INV|NORM.S.INV(<probability>)|Giá trị z ứng với xác suất tích lũy của phân phối chuẩn tắc.
 FLOOR|FLOOR(<number>, <significance>)|Làm tròn xuống tới bội số gần nhất.
 MROUND|MROUND(<number>, <multiple>)|Làm tròn tới bội số gần nhất.
 PI|PI()|Số pi.

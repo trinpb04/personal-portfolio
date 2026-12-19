@@ -94,6 +94,13 @@ export const LESSONS = [
     practice: ['avg-order-value', 'median-order-value', 'big-orders', 'avg-daily-sales', 'lifetime-spend-column', 'first-order-column'],
   },
   {
+    slug: 'statistics',
+    level: 'intermediate',
+    title: 'Hàm thống kê: trung vị, phân vị, độ lệch chuẩn, ngoại lai',
+    summary: 'MEDIAN, PERCENTILE, STDEV, VAR và bản X; phân phối lệch, IQR, z-score, NORM.DIST.',
+    practice: ['stats-median-price', 'median-order-value', 'stats-order-stdev', 'stats-cv', 'stats-p90', 'stats-summary-query', 'stats-iqr-outliers', 'stats-zscore-month'],
+  },
+  {
     slug: 'time-intelligence',
     level: 'intermediate',
     title: 'Time intelligence: YTD, cùng kỳ, tháng trước',

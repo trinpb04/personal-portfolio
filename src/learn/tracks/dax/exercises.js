@@ -7,6 +7,7 @@
 // check / checkTotal: SQLite queries over the same data used by tools/verify-dax.mjs.
 // wrong: plausible wrong answers that must NOT pass.
 import hard from './exercises-hard.js';
+import stats from './exercises-stats.js';
 
 const exercises = [
   // =====================================================================================
@@ -347,7 +348,7 @@ ORDER BY [ListPrice] DESC`,
   },
 ];
 
-export default [...exercises, ...hard];
+export default [...exercises, ...hard, ...stats];
 
 export const LEVELS = [
   { id: 'easy', label: 'Dễ' },
