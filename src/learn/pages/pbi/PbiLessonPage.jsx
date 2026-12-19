@@ -228,7 +228,7 @@ export default function PbiLessonPage({ track, slug }) {
           <div className="mt-5 rounded-2xl border border-card-border bg-card p-4 flex items-start gap-3 text-sm text-text-secondary">
             <Cpu size={17} className="text-accent shrink-0 mt-0.5" />
             <span>
-              Ô <b className="text-text-primary">Chạy thử Power Query</b> chạy code M bằng trình mô phỏng tự viết ngay trên trình duyệt, với các tệp thô của khóa. Bấm <b className="text-text-primary">Mở trong trình mô phỏng</b> để làm tiếp bằng giao diện ribbon như Power BI Desktop.
+              Ô <b className="text-text-primary">Chạy thử Power Query</b> chạy code M ngay trên trình duyệt với các tệp thô của khóa; sơ đồ <b className="text-text-primary">Model view</b> cho kéo thả tạo quan hệ, thử role và xem visual tính lại. Bấm <b className="text-text-primary">Mở trong trình mô phỏng</b> để làm tiếp trên màn hình lớn.
             </span>
           </div>
 
@@ -279,7 +279,7 @@ export default function PbiLessonPage({ track, slug }) {
             ) : (
               <a href={href('powerbi')} className="rounded-2xl border border-card-border bg-card p-4 hover:border-accent sm:text-right">
                 <span className="text-xs text-text-secondary inline-flex items-center gap-1">Hết khóa <ArrowRight size={13} /></span>
-                <span className="block font-semibold text-text-primary mt-1">Thử sức với kho bài luyện Power Query</span>
+                <span className="block font-semibold text-text-primary mt-1">Thử sức với kho bài luyện Power BI</span>
               </a>
             )}
           </nav>
@@ -319,7 +319,7 @@ export default function PbiLessonPage({ track, slug }) {
         </aside>
       </div>
       <Footer>
-        <p>Nội dung và dữ liệu do mình tự soạn, tham khảo tài liệu Power BI, Power Query trên Microsoft Learn và đề cương PL-300. Ví dụ chạy bằng trình mô phỏng Power Query trên trình duyệt, không phải engine thật của Power BI.</p>
+        <p>Nội dung và dữ liệu do mình tự soạn, tham khảo tài liệu Power BI, Power Query trên Microsoft Learn và đề cương PL-300. Ví dụ chạy bằng trình mô phỏng Power Query và DAX trên trình duyệt, không phải engine thật của Power BI.</p>
       </Footer>
     </>
   );

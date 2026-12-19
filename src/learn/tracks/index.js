@@ -85,14 +85,14 @@ export const TRACKS = [
     status: 'active',
     title: 'Power BI',
     seriesTitle: 'Power BI ngoài DAX: Power Query, mô hình, báo cáo, Service',
-    taglineEn: 'Power BI beyond DAX, with an in-browser Power Query editor simulator.',
-    description: 'Từ tệp thô tới báo cáo được chia sẻ. Đợt đầu: Power Query trên trình mô phỏng có ribbon, Applied Steps và code M, luyện làm sạch các tệp CSV và Excel cố ý bẩn, chấm tự động theo bảng kết quả.',
+    taglineEn: 'Power BI beyond DAX, with in-browser Power Query and Model view simulators.',
+    description: 'Từ tệp thô tới báo cáo được chia sẻ. Đã có: Power Query trên trình mô phỏng có ribbon, Applied Steps và code M; mô hình dữ liệu trên Model view kéo thả (quan hệ, bảng Date, tối ưu) và row-level security với View as. Chấm tự động.',
     exercises: pbiExercises,
     lessons: pbiLessons,
     allLessons: pbiAllLessons,
     parts: pbiParts,
     loadLesson: lessonLoader(pbiLessonContent, 'powerbi'),
-    engineNote: 'Trình mô phỏng Power Query trên trình duyệt',
+    engineNote: 'Trình mô phỏng Power Query và Model view trên trình duyệt',
   },
 ];
 

@@ -7,8 +7,8 @@
 export const PARTS = [
   { id: 'intro', label: 'Mở đầu', ready: true, goal: 'Power BI gồm những gì, một dự án đi qua những bước nào và vai trò của Power Query.' },
   { id: 'pq', label: 'Power Query', ready: true, goal: 'Lấy dữ liệu và làm sạch bằng trình mô phỏng Power Query: kiểu dữ liệu, lọc, tách cột, unpivot, merge, group by và ngôn ngữ M.' },
-  { id: 'model', label: 'Mô hình dữ liệu', ready: false, goal: 'Star schema, quan hệ, bảng Date và tối ưu mô hình, luyện trên Model view kéo thả.' },
-  { id: 'security', label: 'Bảo mật', ready: false, goal: 'Row-level security tĩnh và động, kiểm tra bằng View as role.' },
+  { id: 'model', label: 'Mô hình dữ liệu', ready: true, goal: 'Star schema, quan hệ, bảng Date và tối ưu mô hình, luyện trên Model view kéo thả.' },
+  { id: 'security', label: 'Bảo mật', ready: true, goal: 'Row-level security tĩnh và động, kiểm tra bằng View as role.' },
   { id: 'report', label: 'Báo cáo', ready: false, goal: 'Chọn visual, bố cục, tương tác, định dạng có điều kiện và phân tích thống kê ngay trên báo cáo.' },
   { id: 'service', label: 'Power BI Service', ready: false, goal: 'Publish, workspace, app, chia sẻ, refresh và gateway.' },
 ];
@@ -80,11 +80,11 @@ export const LESSONS = [
     practice: ['fix-broken-query', 'reference-active', 'sales-pipeline'],
   },
   // ---------------------------------------------------------------- sắp có
-  { slug: 'star-schema', part: 'model', title: 'Star schema: bảng fact và dimension', summary: 'Vì sao Power BI hợp với mô hình sao, chia bảng phẳng thành fact và dimension.', practice: [] },
-  { slug: 'relationships', part: 'model', title: 'Quan hệ: cardinality và hướng lọc', summary: 'Một nhiều, một một, nhiều nhiều; lọc một chiều và hai chiều; quan hệ active và inactive.', practice: [] },
-  { slug: 'date-table', part: 'model', title: 'Bảng Date', summary: 'Tạo bảng lịch, Mark as date table, Sort by column và hierarchy.', practice: [] },
-  { slug: 'model-optimize', part: 'model', title: 'Tối ưu mô hình và chế độ lưu trữ', summary: 'Giảm cột, giảm cardinality; Import, DirectQuery và Composite.', practice: [] },
-  { slug: 'rls', part: 'security', title: 'Row-level security', summary: 'Role tĩnh, role động với USERPRINCIPALNAME, kiểm tra bằng View as role.', practice: [] },
+  { slug: 'star-schema', part: 'model', title: 'Star schema: bảng fact và dimension', summary: 'Vì sao Power BI hợp với mô hình sao, chia bảng phẳng thành fact và dimension.', practice: ['model-connect-star', 'model-snapshot-facts'] },
+  { slug: 'relationships', part: 'model', title: 'Quan hệ: cardinality và hướng lọc', summary: 'Một nhiều, một một, nhiều nhiều; lọc một chiều và hai chiều; quan hệ active và inactive.', practice: ['model-missing-rel', 'model-wrong-key', 'model-role-playing-date', 'model-bidirectional', 'model-ambiguous-path'] },
+  { slug: 'date-table', part: 'model', title: 'Bảng Date', summary: 'Tạo bảng lịch, Mark as date table, Sort by column và hierarchy.', practice: ['date-calendar-table', 'date-dynamic-calendar', 'date-sort-by-column', 'date-mark-and-relate'] },
+  { slug: 'model-optimize', part: 'model', title: 'Tối ưu mô hình và chế độ lưu trữ', summary: 'Giảm cột, giảm cardinality; Import, DirectQuery và Composite.', practice: ['model-hide-fields'] },
+  { slug: 'rls', part: 'security', title: 'Row-level security', summary: 'Role tĩnh, role động với USERPRINCIPALNAME, kiểm tra bằng View as role.', practice: ['rls-static-region', 'rls-online-channel', 'rls-two-tables', 'rls-dynamic', 'rls-manager-sees-all'] },
   { slug: 'choose-visual', part: 'report', title: 'Chọn visual cho câu hỏi', summary: 'So sánh, xu hướng, cơ cấu, phân bố, quan hệ: mỗi loại câu hỏi hợp với visual nào.', practice: [] },
   { slug: 'report-design', part: 'report', title: 'Bố cục, theme và accessibility', summary: 'Sắp xếp trang báo cáo, theme, màu, alt text và thứ tự tab.', practice: [] },
   { slug: 'interactions', part: 'report', title: 'Tương tác: slicer, cross-filter, drill, tooltip, bookmark', summary: 'Cách các visual lọc lẫn nhau và cách điều khiển chuyện đó.', practice: [] },

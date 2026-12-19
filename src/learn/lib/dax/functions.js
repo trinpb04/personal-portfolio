@@ -366,7 +366,7 @@ def('CONTAINS', {
     return tv.rows.some((r) => pairs.every(([i, v]) => compare(r[i], v) === 0));
   },
 });
-def('USERPRINCIPALNAME USERNAME', { impl: () => 'hocvien@vidu.vn' });
+def('USERPRINCIPALNAME USERNAME', { impl: (e) => e.model.user });
 
 // ======================= math =======================
 const num1 = (name, f) =>

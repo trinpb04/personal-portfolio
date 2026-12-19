@@ -94,6 +94,8 @@ export class Model {
     for (const m of json.measures || []) this.addMeasure(m);
     this.dateCol = json.dateTable ? this.colRef(`'${json.dateTable.table}'[${json.dateTable.column}]`) : null;
     this.today = json.today ? DDate.parse(json.today) : DDate.fromYMD(2025, 12, 31);
+    // signed-in user for USERPRINCIPALNAME() (row-level security tests)
+    this.user = json.user || 'hocvien@vidu.vn';
   }
   addMeasure(m) {
     const entry = { name: m.name, table: m.table, expression: m.expression, description: m.description || '', format: m.format || '', ast: parseExpression(m.expression) };

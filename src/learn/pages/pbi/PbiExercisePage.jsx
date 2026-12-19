@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Send, RotateCcw, Lightbulb, Eye, CheckCircle2, XCircle, BookOpen, FileText, Table2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Send, RotateCcw, Lightbulb, Eye, BookOpen, FileText, Table2 } from 'lucide-react';
 import { Header, Footer } from '../../components/ui';
 import Markdown from '../../components/Markdown';
 import CodeBlock from '../../components/CodeBlock';
@@ -11,42 +11,8 @@ import { grade, runResult } from '../../lib/pq/grade';
 import { usePractice, practiceActions, statusOf, loadCode, saveCode } from '../../lib/pbi/practiceStore';
 import { href } from '../../lib/router';
 import { LevelBadge, PracticeStatusIcon, SkillTag } from '../sql/shared';
-import { PbiTabs, FilesPanel } from './shared';
-
-function Verdict({ verdict, next }) {
-  if (!verdict) return null;
-  const ok = verdict.ok;
-  return (
-    <div className="rounded-xl border p-4" style={{ borderColor: ok ? 'var(--ok)' : 'var(--bad)', background: ok ? 'var(--ok-bg)' : 'var(--bad-bg)' }} role="status">
-      <p className="font-bold flex items-center gap-2" style={{ color: ok ? 'var(--ok)' : 'var(--bad)' }}>
-        {ok ? <CheckCircle2 size={19} /> : <XCircle size={19} />} {ok ? 'Chính xác!' : 'Chưa đúng'}
-      </p>
-      <p className="text-sm text-text-primary mt-1">{verdict.message}</p>
-      {!ok && <p className="text-xs text-text-secondary mt-2">So với tab "Kết quả mong đợi" ở trên. Query được chấm phải tên đúng như đề.</p>}
-      {ok && next && (
-        <a href={href('powerbi', next.slug)} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
-          Bài tiếp theo: {next.title} <ArrowRight size={15} />
-        </a>
-      )}
-    </div>
-  );
-}
-
-function Tab({ active, onClick, children }) {
-  return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={active}
-      onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-3 min-h-10 text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap ${
-        active ? 'border-accent text-text-primary' : 'border-transparent text-text-secondary hover:text-text-primary'
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
+import { PbiTabs, FilesPanel, Verdict, Tab } from './shared';
+import PbiModelExercise from './PbiModelExercise';
 
 export default function PbiExercisePage({ track, slug }) {
   const exercises = track.exercises;
@@ -63,6 +29,7 @@ export default function PbiExercisePage({ track, slug }) {
       </>
     );
   }
+  if (ex.kind && ex.kind !== 'pq') return <PbiModelExercise key={ex.slug} track={track} ex={ex} idx={idx} />;
   return <Exercise key={ex.slug} track={track} ex={ex} idx={idx} />;
 }
 
@@ -216,7 +183,7 @@ function Exercise({ track, ex, idx }) {
             </button>
             <span className="text-xs text-text-secondary ml-auto">Các bước được lưu tự động trên trình duyệt này.</span>
           </div>
-          <Verdict verdict={verdict} next={verdict?.ok ? next : null} />
+          <Verdict verdict={verdict} next={verdict?.ok ? next : null} note='So với tab "Kết quả mong đợi" ở trên. Query được chấm phải tên đúng như đề.' />
           <PqEditor
             key={editorKey}
             queries={queries}

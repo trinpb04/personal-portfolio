@@ -6,6 +6,8 @@
 // Fields: slug, title, level (easy|medium|hard|nightmare), lesson, skills, prompt (markdown),
 // start, solution, target, ordered, checkTypes, ignoreColumnOrder, hints, explain.
 
+import modelExercises from './exercises-model.js';
+
 export const LEVELS = [
   { id: 'easy', label: 'Dễ' },
   { id: 'medium', label: 'Trung bình' },
@@ -735,4 +737,5 @@ in
   },
 ];
 
-export default exercises;
+// Power Query exercises first, then data model and security (kind 'model' | 'rls' | 'table').
+export default [...exercises, ...modelExercises];

@@ -1,4 +1,4 @@
-import { BookOpen, Dumbbell, TerminalSquare, FileSpreadsheet, FileText } from 'lucide-react';
+import { BookOpen, Dumbbell, TerminalSquare, FileSpreadsheet, FileText, CheckCircle2, XCircle, ArrowRight } from 'lucide-react';
 import { href } from '../../lib/router';
 import { FILES } from '../../tracks/powerbi/files';
 
@@ -49,5 +49,40 @@ export function FilesPanel({ only }) {
         );
       })}
     </ul>
+  );
+}
+
+export function Verdict({ verdict, next, note }) {
+  if (!verdict) return null;
+  const ok = verdict.ok;
+  return (
+    <div className="rounded-xl border p-4" style={{ borderColor: ok ? 'var(--ok)' : 'var(--bad)', background: ok ? 'var(--ok-bg)' : 'var(--bad-bg)' }} role="status">
+      <p className="font-bold flex items-center gap-2" style={{ color: ok ? 'var(--ok)' : 'var(--bad)' }}>
+        {ok ? <CheckCircle2 size={19} /> : <XCircle size={19} />} {ok ? 'Chính xác!' : 'Chưa đúng'}
+      </p>
+      <p className="text-sm text-text-primary mt-1">{verdict.message}</p>
+      {!ok && note && <p className="text-xs text-text-secondary mt-2">{note}</p>}
+      {ok && next && (
+        <a href={href('powerbi', next.slug)} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+          Bài tiếp theo: {next.title} <ArrowRight size={15} />
+        </a>
+      )}
+    </div>
+  );
+}
+
+export function Tab({ active, onClick, children }) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={active}
+      onClick={onClick}
+      className={`inline-flex items-center gap-1.5 px-3 min-h-10 text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap ${
+        active ? 'border-accent text-text-primary' : 'border-transparent text-text-secondary hover:text-text-primary'
+      }`}
+    >
+      {children}
+    </button>
   );
 }

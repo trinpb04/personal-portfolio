@@ -10,6 +10,7 @@ import { slugify, hastText } from '../lib/text';
 const SqlRunner = lazy(() => import('./sql/SqlRunner'));
 const DaxRunner = lazy(() => import('./dax/DaxRunner'));
 const MRunner = lazy(() => import('./pq/MRunner'));
+const ModelRunner = lazy(() => import('./pbi/ModelRunner'));
 
 // Lesson markdown = GitHub-flavored markdown plus a few fenced "widgets":
 //   ```python / ```sql / ...      highlighted code with a copy button
@@ -18,6 +19,7 @@ const MRunner = lazy(() => import('./pq/MRunner'));
 //   ```sqlrun                      editable SQL example that runs in the browser (SQL track)
 //   ```daxrun                      editable DAX query or measure, runs in the DAX simulator
 //   ```pqrun                       editable Power Query M query, runs in the Power Query simulator
+//   ```pbimodel                    interactive Power BI Model view (JSON config, see lib/pbi/handoff.js)
 //   ````solution                   collapsible worked solution (markdown inside;
 //                                  use 4 backticks so it can contain code fences)
 
@@ -99,6 +101,13 @@ const components = {
       return (
         <Suspense fallback={<CodeBlock code={text} lang="m" />}>
           <MRunner body={text} />
+        </Suspense>
+      );
+    }
+    if (lang === 'pbimodel') {
+      return (
+        <Suspense fallback={<p className="text-sm text-text-secondary my-5">Đang tải mô hình...</p>}>
+          <ModelRunner body={text} />
         </Suspense>
       );
     }

@@ -11,3 +11,12 @@ export function parsePqRun(body) {
 
 // sessionStorage key used by "Mở trong trình mô phỏng" to pass queries to the playground.
 export const PLAYGROUND_HANDOFF = 'learn:pbi:handoff';
+
+// sessionStorage key used by a lesson's ```pbimodel block to open its model in the playground.
+export const MODEL_HANDOFF = 'learn:pbi:model-handoff';
+
+// ```pbimodel body: JSON { start: makeState spec, visuals: [...], roles: bool, height, tables: [names shown] }
+export function parsePbiModel(body) {
+  const cfg = JSON.parse(body);
+  return { start: cfg.start || {}, visuals: cfg.visuals || [], roles: !!cfg.roles, height: cfg.height || 560, tables: cfg.tables || undefined };
+}

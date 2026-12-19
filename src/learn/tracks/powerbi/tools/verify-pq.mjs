@@ -13,6 +13,10 @@ const { Workspace, errorText } = await import(lib('pq/query.js'));
 const { grade } = await import(lib('pq/grade.js'));
 const { startQueries, solutionQueries } = await import(lib('pbi/exercise.js'));
 const exercises = (await import(pathToFileURL(path.join(root, 'exercises.js')).href)).default;
+const M = await import(lib('pbi/model.js'));
+const daxJson = JSON.parse(readFileSync(path.resolve(root, '../dax/model.json'), 'utf8'));
+const base = M.augmentBase(daxJson);
+const isPq = (ex) => !ex.kind || ex.kind === 'pq';
 
 const raw = JSON.parse(readFileSync(path.join(root, 'files.json'), 'utf8'));
 const decode = (v) => (typeof v === 'string' && v.startsWith('@d:') ? MDate.fromISO(v.slice(3)) : v);
@@ -31,6 +35,11 @@ const slugs = new Set();
 for (const ex of exercises) {
   if (slugs.has(ex.slug)) fail(`trùng slug ${ex.slug}`);
   slugs.add(ex.slug);
+  for (const t of [ex.title, ex.prompt, ex.explain, ...(ex.hints || [])]) if (EMDASH.test(t || '')) fail(`${ex.slug}: có em dash`);
+  if (!isPq(ex)) {
+    verifyModelExercise(ex);
+    continue;
+  }
   let start;
   let sol;
   try {
@@ -52,9 +61,67 @@ for (const ex of exercises) {
   if (g.ok) fail(`${ex.slug}: trạng thái ban đầu đã đúng sẵn`);
   const self = grade(sol, files, ex, sol);
   if (!self.ok) fail(`${ex.slug}: lời giải không qua chấm: ${self.message}`);
-  for (const t of [ex.title, ex.prompt, ex.explain, ...(ex.hints || [])]) if (EMDASH.test(t || '')) fail(`${ex.slug}: có em dash`);
   console.log(`✓ ${ex.slug.padEnd(24)} ${r.value.rows.length} dòng × ${r.value.columns.length} cột · ban đầu: ${g.verdict}`);
   if (show === ex.slug || show === 'all') console.log(fmt(r.value, 40));
+}
+
+function verifyModelExercise(ex) {
+  try {
+    if (!ex.title || !ex.prompt || !ex.explain || !ex.hints?.length) fail(`${ex.slug}: thiếu title/prompt/explain/hints`);
+    if (ex.kind === 'table') {
+      const model = M.buildModel(base, M.fullState(base));
+      const want = M.runCalcTable(model, ex.solution);
+      if (want.name !== ex.tableName) fail(`${ex.slug}: tên bảng lời giải ${want.name} khác ${ex.tableName}`);
+      const self = M.gradeTable(want, want, { ordered: ex.ordered });
+      if (!self.ok) fail(`${ex.slug}: lời giải không qua chấm`);
+      const start = M.runCalcTable(model, ex.start);
+      if (M.gradeTable(start, want, { ordered: ex.ordered }).ok) fail(`${ex.slug}: code ban đầu đã đúng sẵn`);
+      for (const w of ex.wrong || []) if (M.gradeTable(M.runCalcTable(model, w), want).ok) fail(`${ex.slug}: đáp án sai vẫn qua: ${w}`);
+      console.log(`✓ ${ex.slug.padEnd(24)} bảng ${want.rows.length} dòng × ${want.columns.length} cột (${want.columns.join(', ')})`);
+      if (show === ex.slug || show === 'all') console.log(want.rows.slice(0, 5).map((r) => r.join(' | ')).join('\n'));
+      return;
+    }
+    const start = M.makeState(base, ex.kind === 'rls' ? {} : ex.start);
+    const sol = M.makeState(base, ex.kind === 'rls' ? ex.solution : ex.solution);
+    if (ex.kind === 'model') {
+      if (!ex.check?.length) fail(`${ex.slug}: thiếu check`);
+      const amb = M.findAmbiguity(sol.rels);
+      if (amb) fail(`${ex.slug}: lời giải nhập nhằng: ${amb.message}`);
+      for (const r of sol.rels) {
+        const a = M.analyzeRel(base, r.from, r.to);
+        if (!a.ok || a.from !== r.from || a.to !== r.to) fail(`${ex.slug}: quan hệ lời giải ${r.from} → ${r.to} không hợp lệ hoặc ngược chiều`);
+      }
+      const self = M.gradeModel(base, sol, sol, ex.check);
+      if (!self.ok) fail(`${ex.slug}: lời giải không qua chấm: ${self.message}`);
+      const g = M.gradeModel(base, start, sol, ex.check);
+      if (g.ok) fail(`${ex.slug}: trạng thái ban đầu đã đúng sẵn`);
+      const outs = (ex.visuals || []).map((v) => {
+        const want = M.runVisual(M.buildModel(base, sol), v).matrix.rows;
+        let got;
+        try {
+          got = M.runVisual(M.buildModel(base, start), v).matrix.rows;
+        } catch {
+          return 'lỗi';
+        }
+        return JSON.stringify(want) === JSON.stringify(got) ? 'giống' : 'khác';
+      });
+      console.log(`✓ ${ex.slug.padEnd(24)} ban đầu: ${g.message} · visual ban đầu so với đáp án: ${outs.join(', ') || '(không có)'}`);
+    } else if (ex.kind === 'rls') {
+      if (!ex.role || !ex.users?.length) fail(`${ex.slug}: thiếu role/users`);
+      const self = M.gradeRls(base, sol, sol, ex.role, ex.users);
+      if (!self.ok) fail(`${ex.slug}: lời giải không qua chấm: ${self.message}`);
+      if (M.gradeRls(base, start, sol, ex.role, ex.users).ok) fail(`${ex.slug}: trạng thái ban đầu đã đúng sẵn`);
+      for (const w of ex.wrong || []) {
+        const st = { ...sol, roles: [{ name: ex.role, filters: w }] };
+        if (M.gradeRls(base, st, sol, ex.role, ex.users).ok) fail(`${ex.slug}: đáp án sai vẫn qua: ${JSON.stringify(w)}`);
+      }
+      const counts = ex.users.map((u) => `${u.split('@')[0]}:${M.securityFilter(base, sol, ex.role, u).counts.Sales[0]}`);
+      for (const v of ex.visuals || []) M.runVisual(M.viewModel(base, sol, ex.role, ex.users[0]), v);
+      console.log(`✓ ${ex.slug.padEnd(24)} dòng Sales thấy được: ${counts.join(' ')}`);
+    } else fail(`${ex.slug}: kind lạ ${ex.kind}`);
+  } catch (e) {
+    fail(`${ex.slug}: ${e.message}`);
+  }
 }
 
 // lessons
@@ -82,6 +149,19 @@ for (const f of files_) {
     const r = new Workspace(qs, files).result(qs[qs.length - 1].name);
     if (r.error) fail(`${f} pqrun #${n}: ${errorText(r.error)}`);
   }
+  let mn = 0;
+  for (const m of md.matchAll(/```pbimodel\n([\s\S]*?)```/g)) {
+    mn++;
+    try {
+      const cfg = JSON.parse(m[1]);
+      const st = M.makeState(base, cfg.start || {});
+      for (const v of cfg.visuals || []) M.runVisual(M.buildModel(base, st), v);
+      for (const r of st.roles) for (const u of M.STAFF_EMAILS) M.securityFilter(base, st, r.name, u);
+      if (M.findAmbiguity(st.rels)) fail(`${f} pbimodel #${mn}: mô hình nhập nhằng`);
+    } catch (e) {
+      fail(`${f} pbimodel #${mn}: ${e.message}`);
+    }
+  }
   let qn = 0;
   for (const m of md.matchAll(/```quiz\n([\s\S]*?)```/g)) {
     qn++;
@@ -92,7 +172,9 @@ for (const f of files_) {
       fail(`${f} quiz #${qn}: JSON lỗi ${e.message}`);
     }
   }
-  console.log(`✓ ${f.padEnd(24)} ${n} pqrun · ${qn} quiz`);
+  console.log(`✓ ${f.padEnd(24)} ${n} pqrun · ${mn} pbimodel · ${qn} quiz`);
 }
+const { LESSONS } = await import(pathToFileURL(path.join(root, 'lessons.js')).href);
+for (const l of LESSONS) for (const p of l.practice) if (!slugs.has(p)) fail(`bài học ${l.slug}: không có bài luyện ${p}`);
 console.log(bad ? `\n${bad} lỗi` : '\nTất cả ổn.');
 process.exit(bad ? 1 : 0);
