@@ -14,6 +14,7 @@ const { grade } = await import(lib('pq/grade.js'));
 const { startQueries, solutionQueries } = await import(lib('pbi/exercise.js'));
 const exercises = (await import(pathToFileURL(path.join(root, 'exercises.js')).href)).default;
 const M = await import(lib('pbi/model.js'));
+const R = await import(lib('pbi/report.js'));
 const daxJson = JSON.parse(readFileSync(path.resolve(root, '../dax/model.json'), 'utf8'));
 const base = M.augmentBase(daxJson);
 const isPq = (ex) => !ex.kind || ex.kind === 'pq';
@@ -36,6 +37,10 @@ for (const ex of exercises) {
   if (slugs.has(ex.slug)) fail(`trùng slug ${ex.slug}`);
   slugs.add(ex.slug);
   for (const t of [ex.title, ex.prompt, ex.explain, ...(ex.hints || [])]) if (EMDASH.test(t || '')) fail(`${ex.slug}: có em dash`);
+  if (ex.kind === 'report') {
+    verifyReportExercise(ex);
+    continue;
+  }
   if (!isPq(ex)) {
     verifyModelExercise(ex);
     continue;
@@ -63,6 +68,43 @@ for (const ex of exercises) {
   if (!self.ok) fail(`${ex.slug}: lời giải không qua chấm: ${self.message}`);
   console.log(`✓ ${ex.slug.padEnd(24)} ${r.value.rows.length} dòng × ${r.value.columns.length} cột · ban đầu: ${g.verdict}`);
   if (show === ex.slug || show === 'all') console.log(fmt(r.value, 40));
+}
+
+// report exercises: every solution visual computes, the solution passes, the start fails,
+// and leaving out each graded feature fails.
+function verifyReportExercise(ex) {
+  try {
+    if (!ex.title || !ex.prompt || !ex.explain || !ex.hints?.length) fail(`${ex.slug}: thiếu title/prompt/explain/hints`);
+    const sol = R.makeReport(ex.solution);
+    const start = R.makeReport(ex.start);
+    for (const v of sol.visuals) {
+      const res = R.computeVisual(base, sol, v);
+      if (res.kind === 'empty') fail(`${ex.slug}: visual ${v.id} của lời giải thiếu field`);
+      if (res.kind !== 'slicer' && R.gridOf(res).length === 0) fail(`${ex.slug}: visual ${v.id} của lời giải không có dữ liệu`);
+    }
+    const self = R.gradeReport(base, sol, sol, ex.expect);
+    if (!self.ok) fail(`${ex.slug}: lời giải không qua chấm: ${self.message}`);
+    const st = R.gradeReport(base, start, sol, ex.expect);
+    if (st.ok) fail(`${ex.slug}: trạng thái ban đầu đã đúng sẵn`);
+    const strip = { analytics: { analytics: [] }, cf: { cf: [] }, altText: { altText: '' }, title: { title: '' }, labels: { labels: false }, tooltips: { fields: null }, ordered: { sort: { by: 0, desc: true } }, axis: {} };
+    const wrong = [];
+    for (const e of ex.expect.visuals || []) {
+      for (const [k, patch] of Object.entries(strip)) {
+        if (!e[k]) continue;
+        const broken = { ...sol, visuals: sol.visuals.map((v) => (v.id !== e.visual ? v : k === 'tooltips' ? { ...v, fields: { ...v.fields, tooltips: [] } } : k === 'axis' ? { ...v, fields: { ...v.fields, axis: v.fields.axis.slice(0, 1) } } : k === 'ordered' ? { ...v, sort: v.sort?.by === 'axis' ? { by: 'axis', desc: !v.sort.desc } : { by: 'axis', desc: true } } : { ...v, ...patch })) };
+        const g = R.gradeReport(base, broken, sol, ex.expect);
+        if (g.ok) fail(`${ex.slug}: bỏ ${k} vẫn được chấm đúng`);
+        else wrong.push(k);
+      }
+    }
+    if (ex.expect.theme) {
+      if (R.gradeReport(base, { ...sol, theme: 'default' }, sol, ex.expect).ok) fail(`${ex.slug}: sai theme vẫn đúng`);
+      else wrong.push('theme');
+    }
+    console.log(`✓ ${ex.slug.padEnd(24)} ${sol.visuals.length} visual · ban đầu: ${st.message.slice(0, 60)}${wrong.length ? ` · thiếu ${wrong.join('/')} bị bắt` : ''}`);
+  } catch (e) {
+    fail(`${ex.slug}: ${e.message}`);
+  }
 }
 
 function verifyModelExercise(ex) {
@@ -162,6 +204,20 @@ for (const f of files_) {
       fail(`${f} pbimodel #${mn}: ${e.message}`);
     }
   }
+  let rn = 0;
+  for (const m of md.matchAll(/```pbireport\n([\s\S]*?)```/g)) {
+    rn++;
+    try {
+      const cfg = JSON.parse(m[1]);
+      const rep = R.makeReport(cfg.start || {});
+      for (const v of rep.visuals) {
+        const res = R.computeVisual(base, rep, v);
+        if (res.kind === 'empty' && !cfg.allowEmpty) fail(`${f} pbireport #${rn}: visual ${v.id} thiếu field`);
+      }
+    } catch (e) {
+      fail(`${f} pbireport #${rn}: ${e.message}`);
+    }
+  }
   let qn = 0;
   for (const m of md.matchAll(/```quiz\n([\s\S]*?)```/g)) {
     qn++;
@@ -172,7 +228,7 @@ for (const f of files_) {
       fail(`${f} quiz #${qn}: JSON lỗi ${e.message}`);
     }
   }
-  console.log(`✓ ${f.padEnd(24)} ${n} pqrun · ${mn} pbimodel · ${qn} quiz`);
+  console.log(`✓ ${f.padEnd(24)} ${n} pqrun · ${mn} pbimodel · ${rn} pbireport · ${qn} quiz`);
 }
 const { LESSONS } = await import(pathToFileURL(path.join(root, 'lessons.js')).href);
 for (const l of LESSONS) for (const p of l.practice) if (!slugs.has(p)) fail(`bài học ${l.slug}: không có bài luyện ${p}`);

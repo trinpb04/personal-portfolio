@@ -228,7 +228,7 @@ export default function PbiLessonPage({ track, slug }) {
           <div className="mt-5 rounded-2xl border border-card-border bg-card p-4 flex items-start gap-3 text-sm text-text-secondary">
             <Cpu size={17} className="text-accent shrink-0 mt-0.5" />
             <span>
-              Ô <b className="text-text-primary">Chạy thử Power Query</b> chạy code M ngay trên trình duyệt với các tệp thô của khóa; sơ đồ <b className="text-text-primary">Model view</b> cho kéo thả tạo quan hệ, thử role và xem visual tính lại. Bấm <b className="text-text-primary">Mở trong trình mô phỏng</b> để làm tiếp trên màn hình lớn.
+              Ô <b className="text-text-primary">Chạy thử Power Query</b> chạy code M ngay trên trình duyệt với các tệp thô của khóa; sơ đồ <b className="text-text-primary">Model view</b> cho kéo thả tạo quan hệ và thử role; <b className="text-text-primary">trang báo cáo</b> cho bấm lọc chéo, đổi visual, kéo field. Bấm <b className="text-text-primary">Mở trong trình mô phỏng</b> để làm tiếp trên màn hình lớn.
             </span>
           </div>
 

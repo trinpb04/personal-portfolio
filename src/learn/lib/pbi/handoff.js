@@ -20,3 +20,12 @@ export function parsePbiModel(body) {
   const cfg = JSON.parse(body);
   return { start: cfg.start || {}, visuals: cfg.visuals || [], roles: !!cfg.roles, height: cfg.height || 560, tables: cfg.tables || undefined };
 }
+
+// sessionStorage key used by a lesson's ```pbireport block to open its report in the playground.
+export const REPORT_HANDOFF = 'learn:pbi:report-handoff';
+
+// ```pbireport body: JSON { start: makeReport spec, readOnly }
+export function parsePbiReport(body) {
+  const cfg = JSON.parse(body);
+  return { start: cfg.start || {}, readOnly: !!cfg.readOnly };
+}

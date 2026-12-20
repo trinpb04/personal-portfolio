@@ -34,7 +34,7 @@ export default function PbiLearnHomePage({ track }) {
               Từ tệp thô tới báo cáo được chia sẻ: lấy và làm sạch dữ liệu bằng Power Query, dựng mô hình, bảo mật, trình bày và vận hành trên Power BI Service. Phần DAX nằm ở <a className="text-accent hover:underline" href={href('dax', 'learn')}>khóa DAX</a> riêng.
             </p>
             <p className="mt-3 text-text-secondary max-w-3xl">
-              Mọi thao tác làm trên trình mô phỏng chạy ngay trong trình duyệt, không cần cài gì: Power Query với ribbon, Applied Steps và code M; Model view kéo thả quan hệ, Sort by column, Mark as date table, role và View as.
+              Mọi thao tác làm trên trình mô phỏng chạy ngay trong trình duyệt, không cần cài gì: Power Query với ribbon, Applied Steps và code M; Model view kéo thả quan hệ, Sort by column, Mark as date table, role và View as; trang báo cáo với visual, slicer, lọc chéo, drill, định dạng có điều kiện và Analytics pane.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={href('powerbi', 'learn', nextLesson.slug)} className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 min-h-11 font-semibold text-[var(--background)] hover:opacity-90">

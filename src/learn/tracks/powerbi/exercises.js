@@ -7,6 +7,7 @@
 // start, solution, target, ordered, checkTypes, ignoreColumnOrder, hints, explain.
 
 import modelExercises from './exercises-model.js';
+import reportExercises from './exercises-report.js';
 
 export const LEVELS = [
   { id: 'easy', label: 'Dễ' },
@@ -738,4 +739,4 @@ in
 ];
 
 // Power Query exercises first, then data model and security (kind 'model' | 'rls' | 'table').
-export default [...exercises, ...modelExercises];
+export default [...exercises, ...modelExercises, ...reportExercises];

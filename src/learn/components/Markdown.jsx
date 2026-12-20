@@ -11,6 +11,7 @@ const SqlRunner = lazy(() => import('./sql/SqlRunner'));
 const DaxRunner = lazy(() => import('./dax/DaxRunner'));
 const MRunner = lazy(() => import('./pq/MRunner'));
 const ModelRunner = lazy(() => import('./pbi/ModelRunner'));
+const ReportRunner = lazy(() => import('./pbi/ReportRunner'));
 
 // Lesson markdown = GitHub-flavored markdown plus a few fenced "widgets":
 //   ```python / ```sql / ...      highlighted code with a copy button
@@ -20,6 +21,7 @@ const ModelRunner = lazy(() => import('./pbi/ModelRunner'));
 //   ```daxrun                      editable DAX query or measure, runs in the DAX simulator
 //   ```pqrun                       editable Power Query M query, runs in the Power Query simulator
 //   ```pbimodel                    interactive Power BI Model view (JSON config, see lib/pbi/handoff.js)
+//   ```pbireport                   interactive Power BI report page (JSON config, see lib/pbi/handoff.js)
 //   ````solution                   collapsible worked solution (markdown inside;
 //                                  use 4 backticks so it can contain code fences)
 
@@ -108,6 +110,13 @@ const components = {
       return (
         <Suspense fallback={<p className="text-sm text-text-secondary my-5">Đang tải mô hình...</p>}>
           <ModelRunner body={text} />
+        </Suspense>
+      );
+    }
+    if (lang === 'pbireport') {
+      return (
+        <Suspense fallback={<p className="text-sm text-text-secondary my-5">Đang tải báo cáo...</p>}>
+          <ReportRunner body={text} />
         </Suspense>
       );
     }

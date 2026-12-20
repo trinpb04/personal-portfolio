@@ -76,10 +76,10 @@ export default function PbiPracticePage({ track }) {
       <main className="flex-1">
         <section className="max-w-[1400px] mx-auto px-4 sm:px-6 pt-12 pb-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] items-start">
           <div>
-            <p className="text-xs font-mono font-bold uppercase tracking-widest text-accent mb-3">Power Query · mô hình · RLS · {exercises.length} bài chấm tự động</p>
+            <p className="text-xs font-mono font-bold uppercase tracking-widest text-accent mb-3">Power Query · mô hình · RLS · báo cáo · {exercises.length} bài chấm tự động</p>
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-text-primary leading-[1.05]">Luyện tập Power BI</h1>
             <p className="mt-4 text-lg text-text-primary max-w-3xl">
-              Làm sạch các tệp thô của một cửa hàng bán lẻ bằng trình mô phỏng Power Query, rồi dựng mô hình trong Model view: quan hệ, hướng lọc, bảng Date, ẩn cột và row-level security. Bấm Nộp bài là chấm ngay, bám theo phần Prepare the data và Model the data của PL-300.
+              Làm sạch các tệp thô của một cửa hàng bán lẻ bằng trình mô phỏng Power Query, dựng mô hình trong Model view (quan hệ, bảng Date, row-level security) và làm báo cáo trên trang báo cáo mini: chọn visual, định dạng, tương tác, thống kê. Bấm Nộp bài là chấm ngay, bám theo đề cương PL-300.
             </p>
             <ul className="mt-5 grid gap-2 sm:grid-cols-2 text-sm text-text-secondary max-w-3xl">
               <li className="flex gap-2"><Cpu size={16} className="text-accent shrink-0 mt-0.5" /> Thao tác bằng ribbon, Applied Steps và thanh công thức như Power BI Desktop, mọi bước sinh ra code M thật.</li>

@@ -13,6 +13,7 @@ import { href } from '../../lib/router';
 import { LevelBadge, PracticeStatusIcon, SkillTag } from '../sql/shared';
 import { PbiTabs, FilesPanel, Verdict, Tab } from './shared';
 import PbiModelExercise from './PbiModelExercise';
+import PbiReportExercise from './PbiReportExercise';
 
 export default function PbiExercisePage({ track, slug }) {
   const exercises = track.exercises;
@@ -29,6 +30,7 @@ export default function PbiExercisePage({ track, slug }) {
       </>
     );
   }
+  if (ex.kind === 'report') return <PbiReportExercise key={ex.slug} track={track} ex={ex} idx={idx} />;
   if (ex.kind && ex.kind !== 'pq') return <PbiModelExercise key={ex.slug} track={track} ex={ex} idx={idx} />;
   return <Exercise key={ex.slug} track={track} ex={ex} idx={idx} />;
 }

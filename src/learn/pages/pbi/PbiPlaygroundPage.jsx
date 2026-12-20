@@ -1,11 +1,13 @@
 import { Suspense, use, useRef, useState } from 'react';
-import { RotateCcw, Info, Filter, Network } from 'lucide-react';
+import { RotateCcw, Info, Filter, Network, ChartColumn } from 'lucide-react';
 import { Header, Footer } from '../../components/ui';
 import PqEditor from '../../components/pq/PqEditor';
 import ModelLab from '../../components/pbi/ModelLab';
+import ReportLab from '../../components/pbi/ReportLab';
 import { loadModelBase } from '../../lib/pbi/base';
 import { fullState } from '../../lib/pbi/model';
-import { PLAYGROUND_HANDOFF, MODEL_HANDOFF } from '../../lib/pbi/handoff';
+import { makeReport, validReport } from '../../lib/pbi/report';
+import { PLAYGROUND_HANDOFF, MODEL_HANDOFF, REPORT_HANDOFF } from '../../lib/pbi/handoff';
 import { FILES } from '../../tracks/powerbi/files';
 import { newSourceQuery } from '../../lib/pq/editor';
 import { uniqueQueryName } from '../../lib/pq/query';
@@ -96,13 +98,77 @@ function ModelPlayground() {
   );
 }
 
+// Report playground: a starter page, or the report a lesson handed over.
+const STARTER_REPORT = {
+  visuals: [
+    { type: 'slicer', x: 10, y: 10, w: 180, h: 160, fields: { field: ['Customer[Region]'] } },
+    { type: 'card', x: 10, y: 180, w: 180, h: 110, fields: { values: ['[Total Sales]'] } },
+    { type: 'column', x: 200, y: 10, w: 370, h: 280, fields: { axis: ['Date[Year]', 'Date[Quarter]', 'Date[Month]'], values: ['[Total Sales]'] }, sort: { by: 'axis', desc: false } },
+    { type: 'pie', x: 580, y: 10, w: 370, h: 280, fields: { axis: ['Product[Category]'], values: ['[Total Sales]'] } },
+    { type: 'table', x: 10, y: 300, w: 560, h: 230, fields: { columns: ['Product[Subcategory]', '[Total Sales]', '[Order Count]'] } },
+    { type: 'scatter', x: 580, y: 300, w: 370, h: 230, fields: { details: ['Product[ProductName]'], x: ['[Total Quantity]'], y: ['[Total Sales]'], legend: ['Product[Category]'] } },
+  ],
+};
+function reportInitial() {
+  try {
+    const raw = sessionStorage.getItem(REPORT_HANDOFF);
+    if (raw) {
+      sessionStorage.removeItem(REPORT_HANDOFF);
+      const handed = JSON.parse(raw);
+      if (validReport(handed)) {
+        saveCode('playground-report', handed);
+        return handed;
+      }
+    }
+  } catch {
+    // ignore a broken handoff
+  }
+  const saved = loadCode('playground-report');
+  return validReport(saved) ? saved : makeReport(STARTER_REPORT);
+}
+
+function ReportPlayground() {
+  const base = use(loadModelBase());
+  const [report, setReport] = useState(reportInitial);
+  const [key, setKey] = useState(0);
+  const timer = useRef(null);
+  const onChange = (r) => {
+    setReport(r);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => saveCode('playground-report', r), 400);
+  };
+  const reset = () => {
+    if (!window.confirm('Đưa trang báo cáo về bản mẫu ban đầu?')) return;
+    setReport(makeReport(STARTER_REPORT));
+    saveCode('playground-report', null);
+    setKey((k) => k + 1);
+  };
+  return (
+    <>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <p className="text-text-secondary max-w-3xl">
+          Bấm vào một cột, một điểm hay một dòng để lọc chéo các visual khác; chọn giá trị trong slicer. Chọn một visual để đổi loại, kéo field từ khung Data vào các ô, định dạng và thêm đường trong Analytics. Kéo thanh tiêu đề để di chuyển, góc dưới phải để đổi kích thước.
+        </p>
+        <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-accent px-2 min-h-10">
+          <RotateCcw size={14} /> Bắt đầu lại
+        </button>
+      </div>
+      <ReportLab key={key} base={base} report={report} onChange={onChange} />
+      <aside className="rounded-2xl border border-card-border bg-card p-5 text-sm text-text-secondary space-y-2">
+        <p className="flex items-center gap-2 font-semibold text-text-primary"><Info size={16} className="text-accent" /> Khác với bản thật</p>
+        <p>Báo cáo chạy trên mô hình đầy đủ của khóa DAX bằng trình mô phỏng DAX. Chỉ có một trang và một nhóm visual cơ bản; bấm vào visual nguồn sẽ lọc (cross-filter) chứ không làm nổi bật (cross-highlight) như mặc định của vài loại biểu đồ trong Power BI. Box and whisker là visual lấy từ AppSource, không có sẵn trong Power BI.</p>
+      </aside>
+    </>
+  );
+}
+
 export default function PbiPlaygroundPage() {
   const [init] = useState(initial);
   const [queries, setQueries] = useState(init.queries);
   const [key, setKey] = useState(0);
-  const [mode, setMode] = useState(() => (sessionStorage.getItem(MODEL_HANDOFF) ? 'model' : 'pq'));
-  // both modes stay mounted once opened, so switching never loses unsaved edits
-  const [modelOpened, setModelOpened] = useState(mode === 'model');
+  const [mode, setMode] = useState(() => (sessionStorage.getItem(REPORT_HANDOFF) ? 'report' : sessionStorage.getItem(MODEL_HANDOFF) ? 'model' : 'pq'));
+  // every mode stays mounted once opened, so switching never loses unsaved edits
+  const [opened, setOpened] = useState(() => new Set([mode]));
   const timer = useRef(null);
 
   const onChange = (qs) => {
@@ -129,6 +195,7 @@ export default function PbiPlaygroundPage() {
           {[
             ['pq', 'Power Query', Filter],
             ['model', 'Mô hình & RLS', Network],
+            ['report', 'Báo cáo', ChartColumn],
           ].map(([id, label, Icon]) => (
             <button
               key={id}
@@ -137,7 +204,7 @@ export default function PbiPlaygroundPage() {
               aria-selected={mode === id}
               onClick={() => {
                 setMode(id);
-                if (id === 'model') setModelOpened(true);
+                setOpened((o) => (o.has(id) ? o : new Set([...o, id])));
               }}
               className={`inline-flex items-center gap-2 px-4 min-h-10 rounded-lg text-sm font-semibold ${mode === id ? 'bg-accent text-[var(--background)]' : 'text-text-secondary hover:text-text-primary'}`}
             >
@@ -145,10 +212,17 @@ export default function PbiPlaygroundPage() {
             </button>
           ))}
         </div>
-        {modelOpened && (
+        {opened.has('model') && (
           <div hidden={mode !== 'model'} className="space-y-5">
             <Suspense fallback={<p className="text-text-secondary">Đang tải mô hình...</p>}>
               <ModelPlayground />
+            </Suspense>
+          </div>
+        )}
+        {opened.has('report') && (
+          <div hidden={mode !== 'report'} className="space-y-5">
+            <Suspense fallback={<p className="text-text-secondary">Đang tải báo cáo...</p>}>
+              <ReportPlayground />
             </Suspense>
           </div>
         )}
