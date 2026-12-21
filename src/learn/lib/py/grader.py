@@ -146,6 +146,13 @@ def compare(exp, act, spec, label="result"):
             raise Mismatch(f"{label} cần là một {kind}, đang là {type(act).__name__}.")
         e = _frame(exp, spec)
         a = _frame(act, spec, keep_name=isinstance(exp, pd.DataFrame))
+        if isinstance(exp, pd.Series) and isinstance(act, pd.Series) and list(e.columns) != list(a.columns):
+            # two Series that differ only in what their index is called: keep both indexes and
+            # match them by position, so value_counts() and groupby(...).size() grade the same
+            keep = {**spec, "check_index": True}
+            e2, a2 = _frame(exp, keep), _frame(act, keep)
+            if len(e2.columns) == len(a2.columns):
+                e, a = e2, a2.set_axis(list(e2.columns), axis=1)
         if isinstance(exp, pd.Series) and isinstance(act, pd.DataFrame):
             # a Series result may also come as a table: the index columns plus one value column
             rest = [c for c in a.columns if c not in e.columns]

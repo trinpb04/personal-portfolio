@@ -12,6 +12,7 @@ export const DATA_FILES = [
   { name: 'raw/customers.csv', description: 'Khách hàng nhập tay: tên và thành phố lẫn hoa thường, thừa khoảng trắng; số điện thoại bắt đầu bằng 0.' },
   { name: 'raw/returns.csv', description: 'Các đơn bị trả hàng tháng 1 và 2/2025.' },
   { name: 'raw/regions.csv', description: 'Bảng tra thành phố thuộc miền nào.' },
+  { name: 'raw/feedback.csv', description: 'Phiếu đánh giá của khách năm 2025: điểm 1 tới 5, số ngày giao, có giới thiệu không, bình luận. Có ô bỏ trống, dòng xuất trùng và đơn được đánh giá hai lần.' },
 ];
 
 export const DATA_PATH = 'py-data/';

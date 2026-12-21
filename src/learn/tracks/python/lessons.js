@@ -7,8 +7,8 @@
 export const PARTS = [
   { id: 'basics', label: 'Nền tảng Python', ready: true, goal: 'Notebook và cell, kiểu dữ liệu, chuỗi, list, dict, vòng lặp, hàm và cách đọc lỗi: đủ Python để làm việc với dữ liệu.' },
   { id: 'pandas', label: 'pandas cơ bản', ready: true, goal: 'Đọc CSV thành DataFrame, chọn cột, lọc dòng, sắp xếp và tạo cột mới.' },
-  { id: 'clean', label: 'Làm sạch dữ liệu', ready: false, goal: 'Kiểu dữ liệu, ngày giờ, giá trị thiếu, dòng trùng và chuỗi nhập tay.' },
-  { id: 'transform', label: 'Gộp và biến đổi', ready: false, goal: 'groupby, merge, pivot, melt và phân tích theo thời gian.' },
+  { id: 'clean', label: 'Làm sạch dữ liệu', ready: true, goal: 'Kiểu dữ liệu, ngày giờ, giá trị thiếu, dòng trùng và chuỗi nhập tay.' },
+  { id: 'transform', label: 'Gộp và biến đổi', ready: true, goal: 'groupby, merge, pivot, melt và phân tích theo thời gian.' },
   { id: 'stats', label: 'Thống kê', ready: false, goal: 'Phân bố, ngoại lai, tương quan và kiểm định giả thuyết nhập môn.' },
   { id: 'viz', label: 'Trực quan', ready: false, goal: 'matplotlib, seaborn và biểu đồ để kể chuyện.' },
   { id: 'project', label: 'Dự án', ready: false, goal: 'Phân tích RFM và cohort từ đầu tới cuối; Python với SQL và môi trường làm việc thật.' },
@@ -67,14 +67,14 @@ export const LESSONS = [
     practice: ['pd-top-price', 'pd-sort-two', 'pd-margin', 'pd-order-size', 'pd-price-band'],
   },
   // ---------------------------------------------------------------- Làm sạch
-  { slug: 'dtypes-dates', part: 'clean', title: 'Kiểu dữ liệu và ngày giờ', summary: 'astype, to_numeric, to_datetime với dayfirst và format, thuộc tính .dt.', practice: [] },
-  { slug: 'missing-duplicates', part: 'clean', title: 'Giá trị thiếu và dòng trùng', summary: 'isna, fillna, dropna, duplicated, drop_duplicates và khi nào nên dùng cách nào.', practice: [] },
-  { slug: 'text-clean', part: 'clean', title: 'Làm sạch chữ với .str', summary: 'strip, title, replace, split, contains, extract để chuẩn hóa tên, thành phố, mã.', practice: [] },
+  { slug: 'dtypes-dates', part: 'clean', title: 'Kiểu dữ liệu và ngày giờ', summary: 'astype, to_numeric, to_datetime với dayfirst và format, thuộc tính .dt.', practice: ['pd-to-numeric-qty', 'pd-parse-vn-date', 'pd-clean-money', 'pd-ship-days', 'pd-weekend-q4', 'pd-evening-feedback'] },
+  { slug: 'missing-duplicates', part: 'clean', title: 'Giá trị thiếu và dòng trùng', summary: 'isna, fillna, dropna, duplicated, drop_duplicates và khi nào nên dùng cách nào.', practice: ['pd-missing-count', 'pd-drop-no-rating', 'pd-fill-answers', 'pd-dedupe-exact', 'pd-latest-feedback', 'pd-fill-by-channel'] },
+  { slug: 'text-clean', part: 'clean', title: 'Làm sạch chữ với .str', summary: 'strip, title, replace, split, contains, extract để chuẩn hóa tên, thành phố, mã.', practice: ['pd-clean-names', 'pd-city-normalize', 'pd-phone-prefix', 'pd-slow-comments', 'pd-family-names', 'pd-extract-size'] },
   // ---------------------------------------------------------------- Gộp và biến đổi
-  { slug: 'groupby-agg', part: 'transform', title: 'groupby và agg', summary: 'Tổng hợp theo nhóm, nhiều hàm một lúc, đặt tên cột kết quả, transform.', practice: [] },
-  { slug: 'merge-concat', part: 'transform', title: 'merge và concat', summary: 'Các kiểu join, validate, indicator; nối bảng theo dòng.', practice: [] },
-  { slug: 'pivot-melt', part: 'transform', title: 'pivot_table, melt và crosstab', summary: 'Bảng ngang, bảng dọc và đếm chéo.', practice: [] },
-  { slug: 'time-series', part: 'transform', title: 'Phân tích theo thời gian', summary: 'resample, rolling, shift, pct_change; tăng trưởng so tháng trước và cùng kỳ.', practice: [] },
+  { slug: 'groupby-agg', part: 'transform', title: 'groupby và agg', summary: 'Tổng hợp theo nhóm, nhiều hàm một lúc, đặt tên cột kết quả, transform.', practice: ['pd-rev-by-category', 'pd-orders-by-channel', 'pd-channel-summary', 'pd-completed-by-year', 'pd-category-share', 'pd-loyal-customers', 'pd-top-product-per-category'] },
+  { slug: 'merge-concat', part: 'transform', title: 'merge và concat', summary: 'Các kiểu join, validate, indicator; nối bảng theo dòng.', practice: ['pd-merge-product-name', 'pd-rev-by-region', 'pd-inactive-customers', 'pd-returned-lines', 'pd-concat-months'] },
+  { slug: 'pivot-melt', part: 'transform', title: 'pivot_table, melt và crosstab', summary: 'Bảng ngang, bảng dọc và đếm chéo.', practice: ['pd-pivot-cat-channel', 'pd-pivot-years', 'pd-crosstab-share', 'pd-melt-targets', 'pd-orders-region-channel'] },
+  { slug: 'time-series', part: 'transform', title: 'Phân tích theo thời gian', summary: 'resample, rolling, shift, pct_change; tăng trưởng so tháng trước và cùng kỳ.', practice: ['pd-monthly-revenue', 'pd-mom-growth', 'pd-yoy-2025', 'pd-rolling-ytd', 'pd-daily-average', 'pd-target-hit'] },
   // ---------------------------------------------------------------- Thống kê
   { slug: 'describe-outliers', part: 'stats', title: 'Phân bố và ngoại lai', summary: 'describe, quantile, IQR và z-score.', practice: [] },
   { slug: 'correlation', part: 'stats', title: 'Tương quan', summary: 'corr, scatter và vì sao tương quan không phải nhân quả.', practice: [] },
