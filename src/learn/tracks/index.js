@@ -15,12 +15,15 @@ import daxSchema from './dax/schema.json';
 import { LESSONS as daxLessons, COURSE_LEVELS as daxLevels } from './dax/lessons.js';
 import pbiExercises from './powerbi/exercises.js';
 import { PARTS as pbiParts, LESSONS as pbiAllLessons, READY_LESSONS as pbiLessons } from './powerbi/lessons.js';
+import pyExercises from './python/exercises.js';
+import { PARTS as pyParts, LESSONS as pyAllLessons, READY_LESSONS as pyLessons } from './python/lessons.js';
 
 // Lesson bodies are loaded on demand, one chunk per lesson.
 const airflowContent = import.meta.glob('./airflow/content/*.md', { query: '?raw', import: 'default' });
 const sqlLessonContent = import.meta.glob('./sql/lessons/*.md', { query: '?raw', import: 'default' });
 const daxLessonContent = import.meta.glob('./dax/lessons/*.md', { query: '?raw', import: 'default' });
 const pbiLessonContent = import.meta.glob('./powerbi/lessons/*.md', { query: '?raw', import: 'default' });
+const pyLessonContent = import.meta.glob('./python/lessons/*.md', { query: '?raw', import: 'default' });
 
 function lessonLoader(globbed, dir) {
   return (slug) => {
@@ -93,6 +96,21 @@ export const TRACKS = [
     parts: pbiParts,
     loadLesson: lessonLoader(pbiLessonContent, 'powerbi'),
     engineNote: 'Trình mô phỏng Power Query, Model view và báo cáo trên trình duyệt',
+  },
+  {
+    id: 'python',
+    kind: 'practice',
+    status: 'active',
+    title: 'Python',
+    seriesTitle: 'Python cho Data Analyst: notebook chạy ngay trên trình duyệt',
+    taglineEn: 'Python and pandas for data analysts, in notebooks that run in the browser with Pyodide.',
+    description: 'Mỗi bài là một notebook như Jupyter: cell code chạy ngay trên trình duyệt (Pyodide), tải được .ipynb hoặc mở trong Colab. Từ nền tảng Python tới pandas, làm sạch, gộp bảng, thống kê và trực quan, luyện với bộ dữ liệu bán lẻ và chấm tự động.',
+    exercises: pyExercises,
+    lessons: pyLessons,
+    allLessons: pyAllLessons,
+    parts: pyParts,
+    loadLesson: lessonLoader(pyLessonContent, 'python'),
+    engineNote: 'Python 3.14 và pandas 3 chạy trên trình duyệt (Pyodide)',
   },
 ];
 

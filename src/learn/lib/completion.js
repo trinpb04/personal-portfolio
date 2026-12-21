@@ -8,6 +8,7 @@ import { SQL_FUNCTIONS, SQL_KEYWORDS } from './sql/catalog';
 import daxSchema from '../tracks/dax/schema.json';
 import sqlSchema from '../tracks/sql/schema.json';
 import { FUNCTION_CATALOG as M_FUNCTIONS, CONSTANT_NAMES as M_CONSTANTS } from './pq/library.js';
+import { PY_KEYWORDS, PY_BUILTINS, PY_MODULES, PD_FUNCS, NP_FUNCS, FRAME_METHODS, STR_METHODS, DT_ATTRS } from './py/catalog.js';
 
 const MAX_ITEMS = 80;
 
@@ -212,8 +213,82 @@ function completeM(text, cursor, force) {
   return { from: cursor - prefix.length, to: cursor, items: rank(items, prefix) };
 }
 
-export function complete(lang, text, cursor, force = false) {
-  const res = lang === 'dax' ? completeDax(text, cursor, force) : lang === 'm' ? completeM(text, cursor, force) : completeSql(text, cursor, force);
+/* ---------------- Python ---------------- */
+// context (optional, from the running notebook): { names: { var: typeName }, columns: { df: [col, ...] } }
+
+const pyItem = ([name, sig, doc], kind = 'fn') => {
+  const call = sig.includes('(') && !/^\w+\.\w+$/.test(sig) && kind === 'fn';
+  return call
+    ? { label: name, insert: `${name}()`, caret: name.length + 1, kind, detail: sig, doc: doc || '', fn: true }
+    : { label: name, insert: name, kind: 'kw', detail: sig, doc: doc || '' };
+};
+
+function pyVars(text, context) {
+  const vars = new Map();
+  for (const [k, t] of Object.entries(context?.names || {})) vars.set(k, t);
+  for (const m of text.matchAll(/^\s*([A-Za-z_]\w*)\s*(?:,\s*[A-Za-z_]\w*\s*)*=(?!=)/gm)) if (!vars.has(m[1])) vars.set(m[1], 'biến');
+  for (const m of text.matchAll(/\b(?:def|for|import|as)\s+([A-Za-z_]\w*)/g)) if (!vars.has(m[1])) vars.set(m[1], 'tên');
+  return vars;
+}
+
+function completePy(text, cursor, force, context) {
+  const lineStart = text.lastIndexOf('\n', cursor - 1) + 1;
+  const line = text.slice(lineStart, cursor);
+  // df["Col  or  df['Col : column names of that DataFrame
+  const col = line.match(/([A-Za-z_]\w*)\s*\[\s*(["'])([^"']*)$/);
+  if (col) {
+    const cols = context?.columns?.[col[1]];
+    if (!cols?.length) return null;
+    const q = col[2];
+    const after = text.slice(cursor);
+    const to = cursor + (after[0] === q ? 1 : 0) + (after[0] === q && after[1] === ']' ? 1 : 0);
+    const items = cols.map((c) => ({ label: c, insert: `${c}${q}]`, kind: 'col', detail: `cột của ${col[1]}`, doc: '' }));
+    return { from: cursor - col[3].length, to, items: rank(items, col[3]) };
+  }
+  const before = codeBeforeCursor(line, '"', ['#']);
+  if (before == null || /'[^']*$/.test(before)) return null;
+  const dot = before.match(/([A-Za-z_][\w]*(?:\[[^\]]*\])?(?:\.[A-Za-z_]\w*)*)\.(\w*)$/);
+  if (dot) {
+    const obj = dot[1];
+    const prefix = dot[2];
+    const head = obj.split(/[.[]/)[0];
+    let items;
+    if (/\.str$/.test(obj)) items = STR_METHODS.map((m) => pyItem(m));
+    else if (/\.dt$/.test(obj)) items = DT_ATTRS.map((m) => pyItem(m));
+    else if (obj === 'pd') items = PD_FUNCS.map((m) => pyItem(m));
+    else if (obj === 'np') items = NP_FUNCS.map((m) => pyItem(m));
+    else if (obj === 'plt') items = ['figure', 'subplots', 'plot', 'bar', 'barh', 'hist', 'scatter', 'title', 'xlabel', 'ylabel', 'legend', 'show', 'tight_layout', 'xticks'].map((n) => pyItem([n, `plt.${n}()`, '']));
+    else {
+      items = FRAME_METHODS.map((m) => pyItem(m));
+      const cols = context?.columns?.[head];
+      if (cols && obj === head) items = [...cols.filter((c) => /^[A-Za-z_]\w*$/.test(c)).map((c) => ({ label: c, insert: c, kind: 'col', group: 0, detail: `cột của ${head}`, doc: '' })), ...items];
+    }
+    return { from: cursor - prefix.length, to: cursor, items: rank(items, prefix) };
+  }
+  if (/^\s*(?:import|from)\s+\w*$/.test(before)) {
+    const prefix = before.match(/(\w*)$/)[1];
+    return { from: cursor - prefix.length, to: cursor, items: rank(PY_MODULES.map((m) => ({ label: m, insert: m, kind: 'table', detail: 'Thư viện', doc: '' })), prefix) };
+  }
+  const w = before.match(/(?:^|[^\w.])([A-Za-z_]\w*)$/);
+  const prefix = w ? w[1] : '';
+  if (!prefix && !force) return null;
+  if (/\b(?:def|class|as)\s+\w*$/.test(before)) return null; // naming something new
+  const from = cursor - prefix.length;
+  const vars = pyVars(text.slice(0, from) + text.slice(cursor), context);
+  const items = [
+    ...[...vars].map(([k, t]) => ({ label: k, insert: k, kind: 'var', group: 0, detail: t, doc: '' })),
+    ...PY_BUILTINS.map((b) => pyItem(b)),
+    ...PY_KEYWORDS.map((k) => ({ label: k, insert: k, kind: 'kw', detail: 'Từ khóa', doc: '' })),
+  ];
+  return { from, to: cursor, items: rank(items, prefix) };
+}
+
+export function complete(lang, text, cursor, force = false, context = null) {
+  const res =
+    lang === 'dax' ? completeDax(text, cursor, force)
+      : lang === 'm' ? completeM(text, cursor, force)
+        : lang === 'python' ? completePy(text, cursor, force, context)
+          : completeSql(text, cursor, force);
   if (!res) return null;
   const typed = text.slice(res.from, cursor);
   // nothing to offer when the only match is exactly what is already typed

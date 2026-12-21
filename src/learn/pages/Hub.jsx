@@ -8,9 +8,10 @@ import { formatDate } from '../lib/storage';
 import * as sqlStore from '../lib/sql/practiceStore';
 import * as daxStore from '../lib/dax/practiceStore';
 import * as pbiStore from '../lib/pbi/practiceStore';
+import * as pyStore from '../lib/py/practiceStore';
 
 // Each practice track keeps its own progress store (same API).
-const STORES = { sql: sqlStore, dax: daxStore, powerbi: pbiStore };
+const STORES = { sql: sqlStore, dax: daxStore, powerbi: pbiStore, python: pyStore };
 
 function ActiveTrackCard({ track }) {
   const { entries, lessons, updatedAt } = useTrackLog(track);

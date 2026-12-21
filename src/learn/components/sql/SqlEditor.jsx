@@ -60,7 +60,7 @@ function indentGuides(value) {
   return runs;
 }
 
-export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines = 10, label = 'Truy vấn SQL', lang = 'sql' }) {
+export default function SqlEditor({ value, onChange, onRun, onSubmit, onShiftEnter, minLines = 10, label = 'Truy vấn SQL', lang = 'sql', context = null, readOnly = false }) {
   const ta = useRef(null);
   const pre = useRef(null);
   const gutter = useRef(null);
@@ -133,7 +133,7 @@ export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines =
   };
 
   const openAc = (text, pos, force = false) => {
-    const res = complete(lang, text, pos, force);
+    const res = complete(lang, text, pos, force, context);
     setAc(res ? { ...res, sel: 0, box: caretBox(text, res.from) } : null);
   };
 
@@ -164,7 +164,7 @@ export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines =
       ? type.startsWith('insert') && !NO_TRIGGER.has(type)
       : next.length > value.length;
     const deleted = type ? type.startsWith('delete') : next.length < value.length;
-    if (typed && /[\w.[']/.test(next[pos - 1] || '')) {
+    if (typed && (lang === 'python' ? /[\w.'"]/ : /[\w.[']/).test(next[pos - 1] || '')) {
       openAc(next, pos);
     } else if (deleted && ac) {
       openAc(next, pos);
@@ -223,6 +223,11 @@ export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines =
       if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown', 'Enter'].includes(e.key)) setAc(null);
     }
 
+    if (e.shiftKey && !e.ctrlKey && !e.metaKey && e.key === 'Enter' && onShiftEnter) {
+      e.preventDefault();
+      onShiftEnter();
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
       if (e.shiftKey) onSubmit?.();
@@ -272,11 +277,11 @@ export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines =
     if (!e.ctrlKey && !e.metaKey && !e.altKey && s === t) {
       // close a pair automatically when the next character is not part of a word
       const nextCh = value[s] || '';
-      if ((e.key === '(' || (e.key === '[' && (lang === 'dax' || lang === 'm'))) && /^[\s),\]]?$/.test(nextCh)) {
+      if ((e.key === '(' || (e.key === '[' && (lang === 'dax' || lang === 'm' || lang === 'python'))) && /^[\s),\]]?$/.test(nextCh)) {
         e.preventDefault();
         const pair = e.key === '(' ? '()' : '[]';
         replace(s, s, pair, s + 1);
-        if (e.key === '[') {
+        if (e.key === '[' && lang !== 'python') {
           const text = value.slice(0, s) + pair + value.slice(s);
           openAc(text, s + 1, true);
         } else setAc(null);
@@ -297,8 +302,9 @@ export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines =
     if (e.key === 'Enter' && !e.shiftKey) {
       const lineStart = value.lastIndexOf('\n', s - 1) + 1;
       const indent = value.slice(lineStart, s).match(/^\s*/)[0];
-      const prev = value.slice(lineStart, s).trimEnd().slice(-1);
-      const opens = prev === '(' || prev === '{';
+      const head = value.slice(lineStart, s);
+      const prev = (lang === 'python' ? head.replace(/#.*$/, '') : head).trimEnd().slice(-1);
+      const opens = prev === '(' || prev === '{' || (lang === 'python' && (prev === ':' || prev === '['));
       const closes = /^\s*[)}]/.test(value.slice(t));
       if (opens && closes) {
         // CALCULATE(|) -> block with the cursor on an indented middle line
@@ -411,6 +417,7 @@ export default function SqlEditor({ value, onChange, onRun, onSubmit, minLines =
           setCurLine(-1);
         }}
         onMouseDown={() => setAc(null)}
+        readOnly={readOnly}
         spellCheck={false}
         autoCapitalize="off"
         autoComplete="off"

@@ -1,0 +1,141 @@
+CustomerKey,CustomerName,City,Region,Segment,SignupDate
+1,Bùi Quốc Châu,Hải Phòng,Miền Bắc,VIP,2023-07-25
+2,Vũ Quốc Huy,TP.HCM,Miền Nam,Thường,2023-12-08
+3,Phan Đức Uyên,Huế,Miền Trung,Thường,2023-07-08
+4,Ngô Bảo Mai,Nha Trang,Miền Trung,Thường,2023-05-07
+5,Dương Khánh Hoa,Nha Trang,Miền Trung,Thường,2023-06-02
+6,Trần Thu Hoa,Hà Nội,Miền Bắc,Thường,2023-08-27
+7,Lý Thị Bình,TP.HCM,Miền Nam,Thường,2023-08-08
+8,Đặng Văn Hùng,TP.HCM,Miền Nam,Thường,2023-05-18
+9,Bùi Ngọc Hoa,TP.HCM,Miền Nam,VIP,2023-07-09
+10,Ngô Ngọc Hạnh,Huế,Miền Trung,Thường,2023-06-23
+11,Bùi Minh Linh,TP.HCM,Miền Nam,Thường,2023-05-27
+12,Nguyễn Văn Hà,Nha Trang,Miền Trung,Thường,2023-11-01
+13,Lê Hoàng Trí,TP.HCM,Miền Nam,Thường,2023-10-08
+14,Nguyễn Minh Nam,TP.HCM,Miền Nam,Thường,2023-10-08
+15,Nguyễn Ngọc Trang,Huế,Miền Trung,Thường,2023-06-17
+16,Phan Thị Trí,Hà Nội,Miền Bắc,Thường,2023-10-18
+17,Vũ Quốc Thảo,Hà Nội,Miền Bắc,Thường,2023-12-17
+18,Phan Khánh Vy,TP.HCM,Miền Nam,Thường,2023-07-19
+19,Phạm Ngọc Sơn,Hà Nội,Miền Bắc,Thường,2023-06-28
+20,Phạm Thu Hoa,TP.HCM,Miền Nam,Thường,2023-11-16
+21,Hồ Khánh Khoa,Hải Phòng,Miền Bắc,Thường,2023-07-06
+22,Lý Thanh Nhi,Cần Thơ,Miền Nam,Thường,2023-08-13
+23,Nguyễn Thu Nhi,Đà Nẵng,Miền Trung,Thường,2023-05-12
+24,Phạm Đức Ngân,TP.HCM,Miền Nam,Thường,2023-11-28
+25,Hoàng Văn Phúc,TP.HCM,Miền Nam,Thường,2023-12-25
+26,Phạm Hoàng Khoa,Huế,Miền Trung,Thường,2023-07-21
+27,Bùi Thu Hiếu,TP.HCM,Miền Nam,Thường,2023-09-01
+28,Ngô Quốc Hùng,Hà Nội,Miền Bắc,Thường,2023-09-07
+29,Lý Gia Yến,Hà Nội,Miền Bắc,Thường,2023-05-01
+30,Bùi Quốc Hiếu,TP.HCM,Miền Nam,Thường,2023-09-01
+31,Hồ Thị Sơn,Hà Nội,Miền Bắc,Thường,2023-11-02
+32,Nguyễn Gia Trang,TP.HCM,Miền Nam,VIP,2023-09-30
+33,Hoàng Đức Vy,Hà Nội,Miền Bắc,Thường,2023-11-12
+34,Ngô Minh Châu,TP.HCM,Miền Nam,Thường,2023-07-14
+35,Nguyễn Thị Thảo,Hà Nội,Miền Bắc,Thường,2023-08-04
+36,Phan Khánh Tâm,TP.HCM,Miền Nam,Thường,2023-12-04
+37,Đỗ Ngọc Dũng,Huế,Miền Trung,VIP,2023-07-08
+38,Phan Thu Nam,Hà Nội,Miền Bắc,VIP,2023-08-27
+39,Hồ Ngọc Giang,TP.HCM,Miền Nam,Thường,2023-06-17
+40,Bùi Thu Phát,TP.HCM,Miền Nam,Thường,2023-10-05
+41,Phạm Văn Quân,TP.HCM,Miền Nam,Thường,2023-09-24
+42,Phạm Văn Hùng,Hà Nội,Miền Bắc,Thường,2023-12-17
+43,Phan Minh Long,Cần Thơ,Miền Nam,VIP,2023-10-25
+44,Phan Hoàng Tâm,Hà Nội,Miền Bắc,Thường,2023-07-28
+45,Đỗ Thanh Phúc,TP.HCM,Miền Nam,Thường,2023-12-04
+46,Nguyễn Thu Phúc,Hà Nội,Miền Bắc,Thường,2023-05-30
+47,Ngô Quốc Hà,Hà Nội,Miền Bắc,Thường,2023-09-26
+48,Bùi Hoàng Phát,Hà Nội,Miền Bắc,Thường,2023-12-09
+49,Đỗ Bảo Quân,Huế,Miền Trung,Thường,2023-06-07
+50,Ngô Gia Nhi,Hải Phòng,Miền Bắc,Thường,2023-11-03
+51,Hồ Văn Thảo,Nha Trang,Miền Trung,VIP,2023-11-05
+52,Nguyễn Hoàng Hoa,TP.HCM,Miền Nam,Thường,2023-10-24
+53,Nguyễn Quốc Giang,Cần Thơ,Miền Nam,VIP,2023-12-12
+54,Trần Minh Lan,Đà Nẵng,Miền Trung,Thường,2023-05-09
+55,Trần Ngọc Dũng,Hà Nội,Miền Bắc,Thường,2023-05-21
+56,Đặng Đức Long,Nha Trang,Miền Trung,Thường,2024-01-08
+57,Huỳnh Thu Mai,TP.HCM,Miền Nam,Thường,2024-12-07
+58,Lý Ngọc Sơn,Hà Nội,Miền Bắc,Thường,2024-08-30
+59,Phạm Ngọc An,TP.HCM,Miền Nam,Thường,2025-08-23
+60,Hoàng Thị Yến,Đà Nẵng,Miền Trung,Thường,2024-11-22
+61,Huỳnh Bảo Hải,Hà Nội,Miền Bắc,VIP,2025-05-12
+62,Vũ Thanh Giang,TP.HCM,Miền Nam,Thường,2024-12-13
+63,Lê Ngọc Nhi,TP.HCM,Miền Nam,Thường,2025-10-20
+64,Hồ Thanh Uyên,Hà Nội,Miền Bắc,VIP,2024-03-21
+65,Hoàng Thanh Phát,Hà Nội,Miền Bắc,Thường,2024-02-17
+66,Dương Văn Châu,Hà Nội,Miền Bắc,Thường,2024-03-20
+67,Hồ Quốc Nhi,Hà Nội,Miền Bắc,Thường,2025-09-29
+68,Hồ Đức Hạnh,TP.HCM,Miền Nam,Thường,2024-03-11
+69,Dương Thu Quỳnh,TP.HCM,Miền Nam,Thường,2024-12-25
+70,Trần Bảo Yến,Hà Nội,Miền Bắc,Thường,2025-06-28
+71,Võ Khánh Châu,Hà Nội,Miền Bắc,Thường,2024-01-02
+72,Nguyễn Khánh Phúc,TP.HCM,Miền Nam,Thường,2024-05-10
+73,Đặng Văn An,Cần Thơ,Miền Nam,Thường,2024-11-17
+74,Nguyễn Văn Giang,TP.HCM,Miền Nam,Thường,2024-01-21
+75,Vũ Quốc Hiếu,TP.HCM,Miền Nam,Thường,2024-11-07
+76,Võ Thanh Bình,Cần Thơ,Miền Nam,Thường,2024-06-15
+77,Huỳnh Khánh Hải,Cần Thơ,Miền Nam,Thường,2024-08-25
+78,Dương Quốc Quân,TP.HCM,Miền Nam,Thường,2025-09-13
+79,Phan Ngọc Huy,Hải Phòng,Miền Bắc,Thường,2024-05-28
+80,Vũ Thị Hạnh,Cần Thơ,Miền Nam,Thường,2025-05-04
+81,Lê Hoàng Quân,TP.HCM,Miền Nam,Thường,2024-11-09
+82,Nguyễn Minh Long,Hà Nội,Miền Bắc,Thường,2024-01-20
+83,Huỳnh Thanh Quỳnh,Hà Nội,Miền Bắc,Thường,2025-06-16
+84,Võ Thị Hoa,TP.HCM,Miền Nam,Thường,2024-06-19
+85,Hoàng Thu Thảo,TP.HCM,Miền Nam,Thường,2024-07-20
+86,Hoàng Quốc Hùng,TP.HCM,Miền Nam,Thường,2024-02-20
+87,Dương Minh Uyên,TP.HCM,Miền Nam,Thường,2024-07-21
+88,Vũ Văn Châu,Đà Nẵng,Miền Trung,Thường,2025-04-28
+89,Hồ Gia Quỳnh,Đà Nẵng,Miền Trung,Thường,2024-01-30
+90,Hồ Thanh Huy,Hà Nội,Miền Bắc,Thường,2025-08-20
+91,Đỗ Thanh Sơn,Đà Nẵng,Miền Trung,Thường,2025-11-10
+92,Võ Thanh Yến,Hải Phòng,Miền Bắc,Thường,2024-01-21
+93,Võ Thanh Châu,Hà Nội,Miền Bắc,Thường,2024-08-22
+94,Nguyễn Ngọc Ngân,Huế,Miền Trung,Thường,2024-03-21
+95,Lý Thu Mai,Hà Nội,Miền Bắc,Thường,2024-02-26
+96,Hồ Bảo Hoa,Cần Thơ,Miền Nam,Thường,2024-09-03
+97,Hoàng Thu Lan,Nha Trang,Miền Trung,Thường,2025-01-18
+98,Vũ Hoàng Hùng,Hải Phòng,Miền Bắc,Thường,2025-07-05
+99,Hoàng Quốc Nam,TP.HCM,Miền Nam,Thường,2024-08-14
+100,Đỗ Khánh Hà,Hà Nội,Miền Bắc,Thường,2024-03-25
+101,Lê Thanh Mai,TP.HCM,Miền Nam,Thường,2025-09-17
+102,Đỗ Quốc Dũng,TP.HCM,Miền Nam,Thường,2025-11-05
+103,Đỗ Văn Lan,Nha Trang,Miền Trung,Thường,2025-10-26
+104,Đỗ Thanh Tú,Hải Phòng,Miền Bắc,Thường,2024-04-19
+105,Lê Ngọc Nam,TP.HCM,Miền Nam,Thường,2025-02-21
+106,Hoàng Thanh Quân,Hà Nội,Miền Bắc,VIP,2025-03-02
+107,Lý Văn Nhi,TP.HCM,Miền Nam,Thường,2024-10-26
+108,Huỳnh Khánh Lan,Nha Trang,Miền Trung,Thường,2024-01-10
+109,Đỗ Gia Hải,Hà Nội,Miền Bắc,Thường,2025-01-21
+110,Huỳnh Thanh Hoa,TP.HCM,Miền Nam,Thường,2025-08-23
+111,Phan Ngọc Hải,Hà Nội,Miền Bắc,Thường,2025-10-01
+112,Võ Thanh Hùng,TP.HCM,Miền Nam,Thường,2024-11-21
+113,Trần Thị Khoa,Hải Phòng,Miền Bắc,Thường,2025-10-16
+114,Huỳnh Minh Tú,Huế,Miền Trung,VIP,2024-02-17
+115,Đỗ Quốc Sơn,TP.HCM,Miền Nam,VIP,2025-03-02
+116,Đặng Thu Châu,TP.HCM,Miền Nam,Thường,2025-06-14
+117,Huỳnh Đức Thảo,TP.HCM,Miền Nam,Thường,2025-11-07
+118,Trần Ngọc Khoa,Nha Trang,Miền Trung,Thường,2024-07-08
+119,Dương Thị Hạnh,Cần Thơ,Miền Nam,Thường,2024-08-20
+120,Ngô Thị Trí,TP.HCM,Miền Nam,VIP,2024-02-12
+121,Ngô Gia Uyên,TP.HCM,Miền Nam,Thường,2025-06-23
+122,Trần Hoàng Tú,Hà Nội,Miền Bắc,Thường,2025-02-09
+123,Bùi Đức Hạnh,Nha Trang,Miền Trung,VIP,2024-12-24
+124,Đỗ Gia Nam,Huế,Miền Trung,Thường,2025-04-22
+125,Phạm Đức Uyên,Nha Trang,Miền Trung,Thường,2024-08-02
+126,Võ Gia Khoa,TP.HCM,Miền Nam,Thường,2024-06-12
+127,Hoàng Khánh Nam,TP.HCM,Miền Nam,Thường,2025-05-01
+128,Phạm Khánh Trang,TP.HCM,Miền Nam,Thường,2024-07-19
+129,Trần Thanh Phúc,Hà Nội,Miền Bắc,Thường,2024-02-16
+130,Huỳnh Thu Trí,Hải Phòng,Miền Bắc,Thường,2024-11-03
+131,Nguyễn Ngọc Sơn,TP.HCM,Miền Nam,Thường,2024-08-19
+132,Hoàng Văn Linh,Hà Nội,Miền Bắc,Thường,2025-10-05
+133,Huỳnh Khánh Mai,Hà Nội,Miền Bắc,Thường,2025-01-07
+134,Võ Ngọc Dũng,TP.HCM,Miền Nam,Thường,2024-12-11
+135,Phạm Văn Giang,Đà Nẵng,Miền Trung,Thường,2024-11-23
+136,Bùi Thị Trí,Hải Phòng,Miền Bắc,Thường,2025-03-25
+137,Võ Ngọc Huy,TP.HCM,Miền Nam,Thường,2024-03-20
+138,Ngô Ngọc Trang,TP.HCM,Miền Nam,Thường,2024-03-01
+139,Trần Đức Châu,Hải Phòng,Miền Bắc,Thường,2024-02-22
+140,Hoàng Ngọc Nam,TP.HCM,Miền Nam,VIP,2025-06-17

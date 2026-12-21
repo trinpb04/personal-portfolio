@@ -43,7 +43,11 @@ export function formatDate(iso) {
 }
 
 export function downloadJSON(filename, data) {
-  const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+  downloadText(filename, JSON.stringify(data, null, 2) + '\n', 'application/json');
+}
+
+export function downloadText(filename, text, type = 'text/plain') {
+  const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

@@ -688,3 +688,84 @@ button.pm-tool:hover { background: var(--tag-bg); color: var(--accent); }
 .prose-lesson .rl-lab th, .prose-lesson .rl-lab td { border: none; border-bottom: 1px solid #f1f5f9; padding: 3px 6px; }
 .prose-lesson .rl-lab { font-size: 13px; line-height: 1.45; }
 @media (max-width: 640px) { .rl-panes { grid-template-columns: 1fr; } .rl-pane + .rl-pane { border-left: none; border-top: 1px solid var(--card-border); } }
+
+/* ---------------- Python notebook (lessons, exercises, playground) ---------------- */
+.py-cell { position: relative; }
+.py-cell .sql-editor { min-height: 0; }
+.py-cell-note { font-size: 12px; color: var(--warn); margin: 0 0 4px 44px; }
+.py-cell-row { display: flex; gap: 8px; align-items: flex-start; }
+.py-cell-gutter { width: 36px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 6px; }
+.py-run {
+  width: 32px; height: 32px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent); color: var(--background); transition: opacity .15s;
+}
+.py-run:hover { opacity: .85; }
+.py-run:disabled { opacity: .6; cursor: progress; }
+.py-count { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--text-secondary); white-space: pre; }
+.py-cell.is-running .py-cell-main .code-block { border-color: var(--accent); }
+.py-cell-main { flex: 1; min-width: 0; }
+.py-restore { margin-top: 4px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-secondary); min-height: 28px; }
+.py-restore:hover { color: var(--accent); }
+.py-cell-out { margin-left: 44px; }
+.py-cell-out:empty { display: none; }
+.py-out { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.py-stream, .py-text {
+  margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-low); color: var(--text-primary);
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.55; white-space: pre; overflow-x: auto;
+}
+.py-stderr { color: var(--warn); background: var(--warn-bg); }
+.py-html { overflow-x: auto; max-height: 520px; overflow-y: auto; border-radius: 10px; border: 1px solid var(--card-border); }
+.py-html table.dataframe { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.py-html table.dataframe th,
+.py-html table.dataframe td { padding: 5px 10px; border-bottom: 1px solid var(--card-border); text-align: right; white-space: nowrap; }
+.py-html table.dataframe thead th { position: sticky; top: 0; background: var(--surface-high); font-weight: 600; z-index: 1; }
+.py-html table.dataframe tbody th { font-weight: 600; color: var(--text-secondary); background: var(--surface-low); }
+.py-html table.dataframe tbody tr:hover td { background: var(--surface-low); }
+.py-html p { padding: 6px 10px; margin: 0; font-size: 12px; color: var(--text-secondary); }
+.py-img { max-width: 100%; height: auto; border-radius: 10px; background: #fff; border: 1px solid var(--card-border); }
+
+.py-error { margin-top: 8px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--bad) 35%, transparent); background: var(--bad-bg); padding: 10px 12px; }
+.py-error-title { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--bad); font-size: 14px; }
+.py-error-line { font-weight: 500; font-size: 12px; color: var(--text-secondary); }
+.py-error pre { margin: 6px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; white-space: pre; overflow-x: auto; color: var(--text-primary); }
+.py-error-msg { margin-top: 4px; font-size: 13px; color: var(--text-primary); }
+.py-error-hint { margin-top: 8px; display: flex; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--text-primary); }
+.py-error-hint svg { color: var(--warn); flex: none; margin-top: 3px; }
+.py-fix {
+  margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--accent);
+  border: 1px solid var(--card-border); border-radius: 8px; padding: 4px 10px; min-height: 32px; background: var(--card);
+}
+.py-fix:hover { border-color: var(--accent); }
+
+.py-kernel-bar {
+  position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 8px 10px; border-radius: 14px; border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(6px);
+}
+.py-status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-secondary); min-width: 0; }
+.py-bar-btn {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--text-primary);
+  border: 1px solid var(--card-border); border-radius: 8px; padding: 4px 10px; min-height: 32px; background: var(--card); text-decoration: none;
+}
+.py-bar-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.py-bar-btn:disabled { opacity: .5; cursor: default; }
+
+.py-setup { border-radius: 14px; border: 1px dashed var(--card-border); padding: 8px; }
+.py-setup-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-primary); margin: 0 0 8px 4px; }
+.py-setup-state { font-weight: 400; color: var(--text-secondary); font-size: 12px; }
+
+.py-nb-cell { position: relative; padding-top: 2px; }
+.py-nb-tools { display: flex; justify-content: flex-end; align-items: center; gap: 2px; margin-bottom: 2px; opacity: .55; transition: opacity .15s; }
+.py-nb-cell:hover .py-nb-tools, .py-nb-cell:focus-within .py-nb-tools { opacity: 1; }
+.py-nb-tools button { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: var(--text-secondary); }
+.py-nb-tools button:hover:not(:disabled) { color: var(--accent); background: var(--surface-low); }
+.py-nb-tools button:disabled { opacity: .35; }
+.py-nb-kind { margin-right: auto; margin-left: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--text-secondary); }
+.py-nb-add { display: flex; justify-content: center; gap: 8px; height: 26px; opacity: 0; transition: opacity .15s; }
+.py-nb-cell:hover .py-nb-add, .py-nb-add:focus-within { opacity: 1; }
+.py-nb-add button { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-secondary); border: 1px solid var(--card-border); border-radius: 999px; padding: 0 10px; background: var(--card); }
+.py-nb-add button:hover { color: var(--accent); border-color: var(--accent); }
+.py-md-view, .py-md-edit { margin-left: 44px; }
+.py-md-view { padding: 4px 4px; border-radius: 10px; cursor: text; }
+.py-md-view:hover { background: var(--surface-low); }
+@media (hover: none) { .py-nb-add, .py-nb-tools { opacity: 1; } }

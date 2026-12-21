@@ -1,0 +1,33 @@
+ProductKey,ProductName,Subcategory,Category,ListPrice,UnitCost,IsActive,LaunchDate
+1,Áo thun cotton basic,Thời trang nam,Thời trang,149000,87000,True,2023-03-10
+2,Áo sơ mi oxford,Thời trang nam,Thời trang,329000,220000,True,2023-08-07
+3,Quần jean slim,Thời trang nam,Thời trang,459000,262000,True,2025-01-04
+4,Áo khoác gió,Thời trang nam,Thời trang,529000,334000,False,2023-09-06
+5,Váy liền thân hoa nhí,Thời trang nữ,Thời trang,399000,258000,True,2025-04-04
+6,Áo len cổ lọ,Thời trang nữ,Thời trang,359000,226000,True,2023-12-04
+7,Chân váy xếp ly,Thời trang nữ,Thời trang,289000,150000,True,2024-02-16
+8,Áo thun nữ croptop,Thời trang nữ,Thời trang,169000,89000,True,2023-08-11
+9,Giày sneaker trắng,Giày dép,Thời trang,690000,426000,True,2025-05-04
+10,Dép quai ngang,Giày dép,Thời trang,129000,90000,True,2023-09-09
+11,Giày tây da bò,Giày dép,Thời trang,1250000,726000,True,2024-07-30
+12,Ốp lưng silicon,Điện thoại & phụ kiện,Điện tử,89000,49000,True,2023-04-12
+13,Cáp sạc USB-C 1m,Điện thoại & phụ kiện,Điện tử,99000,66000,True,2023-08-22
+14,Sạc nhanh 33W,Điện thoại & phụ kiện,Điện tử,349000,224000,True,2024-10-05
+15,Pin dự phòng 10000mAh,Điện thoại & phụ kiện,Điện tử,459000,283000,True,2023-10-21
+16,Giá đỡ điện thoại,Điện thoại & phụ kiện,Điện tử,119000,78000,True,2024-01-27
+17,Tai nghe bluetooth,Âm thanh,Điện tử,890000,516000,True,2025-04-25
+18,Loa bluetooth mini,Âm thanh,Điện tử,650000,358000,True,2025-03-16
+19,Tai nghe chụp tai,Âm thanh,Điện tử,1590000,860000,True,2023-10-08
+20,Micro thu âm USB,Âm thanh,Điện tử,1190000,701000,False,2024-03-26
+21,Nồi chiên không dầu 5L,Nhà bếp,Nhà cửa,1690000,879000,True,2025-06-14
+22,Bộ dao inox 5 món,Nhà bếp,Nhà cửa,459000,264000,True,2024-10-16
+23,Chảo chống dính 26cm,Nhà bếp,Nhà cửa,329000,165000,True,2025-01-28
+24,Máy xay sinh tố,Nhà bếp,Nhà cửa,790000,524000,True,2024-08-06
+25,Bình giữ nhiệt 500ml,Nhà bếp,Nhà cửa,249000,140000,True,2023-12-28
+26,Đèn ngủ gỗ,Trang trí,Nhà cửa,279000,150000,True,2023-12-26
+27,Khung ảnh để bàn,Trang trí,Nhà cửa,99000,61000,True,2023-11-29
+28,Thảm trải sàn,Trang trí,Nhà cửa,590000,363000,True,2024-01-08
+29,Cây giả để bàn,Trang trí,Nhà cửa,159000,105000,True,2023-10-12
+30,Nến thơm,Trang trí,Nhà cửa,129000,69000,True,2023-07-11
+31,Đồng hồ treo tường,Trang trí,Nhà cửa,349000,223000,False,2024-08-15
+32,Kệ gỗ treo tường,Trang trí,Nhà cửa,419000,285000,True,2023-06-07
