@@ -9,9 +9,9 @@ export const PARTS = [
   { id: 'pandas', label: 'pandas cơ bản', ready: true, goal: 'Đọc CSV thành DataFrame, chọn cột, lọc dòng, sắp xếp và tạo cột mới.' },
   { id: 'clean', label: 'Làm sạch dữ liệu', ready: true, goal: 'Kiểu dữ liệu, ngày giờ, giá trị thiếu, dòng trùng và chuỗi nhập tay.' },
   { id: 'transform', label: 'Gộp và biến đổi', ready: true, goal: 'groupby, merge, pivot, melt và phân tích theo thời gian.' },
-  { id: 'stats', label: 'Thống kê', ready: false, goal: 'Phân bố, ngoại lai, tương quan và kiểm định giả thuyết nhập môn.' },
-  { id: 'viz', label: 'Trực quan', ready: false, goal: 'matplotlib, seaborn và biểu đồ để kể chuyện.' },
-  { id: 'project', label: 'Dự án', ready: false, goal: 'Phân tích RFM và cohort từ đầu tới cuối; Python với SQL và môi trường làm việc thật.' },
+  { id: 'stats', label: 'Thống kê', ready: true, goal: 'Phân bố, ngoại lai, tương quan và kiểm định giả thuyết nhập môn.' },
+  { id: 'viz', label: 'Trực quan', ready: true, goal: 'matplotlib, seaborn và biểu đồ để kể chuyện.' },
+  { id: 'project', label: 'Dự án', ready: true, goal: 'Phân tích RFM và cohort từ đầu tới cuối; Python với SQL và môi trường làm việc thật.' },
 ];
 
 export const LESSONS = [
@@ -76,16 +76,16 @@ export const LESSONS = [
   { slug: 'pivot-melt', part: 'transform', title: 'pivot_table, melt và crosstab', summary: 'Bảng ngang, bảng dọc và đếm chéo.', practice: ['pd-pivot-cat-channel', 'pd-pivot-years', 'pd-crosstab-share', 'pd-melt-targets', 'pd-orders-region-channel'] },
   { slug: 'time-series', part: 'transform', title: 'Phân tích theo thời gian', summary: 'resample, rolling, shift, pct_change; tăng trưởng so tháng trước và cùng kỳ.', practice: ['pd-monthly-revenue', 'pd-mom-growth', 'pd-yoy-2025', 'pd-rolling-ytd', 'pd-daily-average', 'pd-target-hit'] },
   // ---------------------------------------------------------------- Thống kê
-  { slug: 'describe-outliers', part: 'stats', title: 'Phân bố và ngoại lai', summary: 'describe, quantile, IQR và z-score.', practice: [] },
-  { slug: 'correlation', part: 'stats', title: 'Tương quan', summary: 'corr, scatter và vì sao tương quan không phải nhân quả.', practice: [] },
-  { slug: 'hypothesis-tests', part: 'stats', title: 'Kiểm định giả thuyết nhập môn', summary: 't-test, chi-square với scipy và cách đọc một A/B test.', practice: [] },
+  { slug: 'describe-outliers', part: 'stats', title: 'Phân bố và ngoại lai', summary: 'describe, quantile, IQR và z-score.', practice: ['st-median-value', 'st-top-decile', 'st-iqr-outliers', 'st-zscore', 'st-mean-vs-median', 'st-capped-mean'] },
+  { slug: 'correlation', part: 'stats', title: 'Tương quan', summary: 'corr, scatter và vì sao tương quan không phải nhân quả.', practice: ['st-corr-pearson', 'st-corr-spearman', 'st-corr-matrix', 'st-corr-online', 'st-corr-by-channel', 'st-corr-changes'] },
+  { slug: 'hypothesis-tests', part: 'stats', title: 'Kiểm định giả thuyết nhập môn', summary: 't-test, chi-square với scipy và cách đọc một A/B test.', practice: ['st-ab-rates', 'st-ab-chi2', 'st-ab-ci', 'st-ab-welch', 'st-ab-mobile', 'st-recommend-chi2'] },
   // ---------------------------------------------------------------- Trực quan
-  { slug: 'matplotlib', part: 'viz', title: 'matplotlib cơ bản', summary: 'figure, axes và các loại biểu đồ chính.', practice: [] },
-  { slug: 'seaborn', part: 'viz', title: 'seaborn', summary: 'histogram, box, scatter, heatmap với vài dòng code.', practice: [] },
-  { slug: 'storytelling', part: 'viz', title: 'Biểu đồ để kể chuyện', summary: 'Tiêu đề nói ý chính, chú thích, bỏ chi tiết thừa.', practice: [] },
+  { slug: 'matplotlib', part: 'viz', title: 'matplotlib cơ bản', summary: 'figure, axes và các loại biểu đồ chính.', practice: ['viz-line-monthly', 'viz-barh-sorted', 'viz-hist-bins', 'viz-two-panels', 'viz-lines-legend'] },
+  { slug: 'seaborn', part: 'viz', title: 'seaborn', summary: 'histogram, box, scatter, heatmap với vài dòng code.', practice: ['sns-box-channel', 'sns-bar-sum', 'sns-count-hue', 'sns-heatmap-annot', 'sns-line-channels'] },
+  { slug: 'storytelling', part: 'viz', title: 'Biểu đồ để kể chuyện', summary: 'Tiêu đề nói ý chính, chú thích, bỏ chi tiết thừa.', practice: ['viz-story-highlight', 'viz-story-labels', 'viz-story-spines', 'viz-story-zero', 'viz-story-annotate'] },
   // ---------------------------------------------------------------- Dự án
-  { slug: 'rfm-cohort', part: 'project', title: 'Dự án: RFM và cohort', summary: 'Phân khúc khách hàng và giữ chân khách theo tháng, từ đọc tệp tới kết luận.', practice: [] },
-  { slug: 'sql-and-tools', part: 'project', title: 'Python với SQL và môi trường thật', summary: 'sqlite3 và read_sql, xuất CSV và Excel, Jupyter, VS Code, Colab, venv và pip.', practice: [] },
+  { slug: 'rfm-cohort', part: 'project', title: 'Dự án: RFM và cohort', summary: 'Phân khúc khách hàng và giữ chân khách theo tháng, từ đọc tệp tới kết luận.', practice: ['rfm-table', 'rfm-r-score', 'rfm-champions', 'rfm-segment-share', 'rfm-cohort-size', 'rfm-retention'] },
+  { slug: 'sql-and-tools', part: 'project', title: 'Python với SQL và môi trường thật', summary: 'sqlite3 và read_sql, xuất CSV và Excel, Jupyter, VS Code, Colab, venv và pip.', practice: ['sql-revenue-channel', 'sql-join-category', 'sql-params-customer', 'sql-top-customers', 'sql-monthly', 'py-export-csv'] },
 ];
 
 const readyParts = new Set(PARTS.filter((p) => p.ready).map((p) => p.id));

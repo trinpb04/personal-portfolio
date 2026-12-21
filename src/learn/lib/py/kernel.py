@@ -64,12 +64,14 @@ class _Session:
         plt = sys.modules.get("matplotlib.pyplot")
         if plt is None:
             return
-        for num in plt.get_fignums():
-            fig = plt.figure(num)
-            buf = io.BytesIO()
-            fig.savefig(buf, format="png", dpi=100, bbox_inches="tight")
-            self.outputs.append({"type": "image", "png": base64.b64encode(buf.getvalue()).decode("ascii")})
-        plt.close("all")
+        try:
+            for num in plt.get_fignums():
+                fig = plt.figure(num)
+                buf = io.BytesIO()
+                fig.savefig(buf, format="png", dpi=100, bbox_inches="tight")
+                self.outputs.append({"type": "image", "png": base64.b64encode(buf.getvalue()).decode("ascii")})
+        finally:
+            plt.close("all")  # a figure that cannot be drawn must not break every later cell
 
 
 class _Writer(io.TextIOBase):

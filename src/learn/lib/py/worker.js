@@ -70,7 +70,29 @@ async function packagesFor(code) {
       status('');
     }
   }
+  // pure-Python libraries Pyodide does not ship: installed from PyPI once, on first import
+  const fromPypi = imports.filter((m) => FROM_PYPI[m] && !pypiDone.has(m));
+  if (fromPypi.length) {
+    status(`Đang cài ${fromPypi.join(', ')}...`);
+    try {
+      await py.loadPackage('micropip');
+      const micropip = py.pyimport('micropip');
+      try {
+        await micropip.install(fromPypi.map((m) => FROM_PYPI[m]));
+      } finally {
+        micropip.destroy();
+      }
+      fromPypi.forEach((m) => pypiDone.add(m));
+    } catch {
+      // offline or PyPI unreachable: the import itself reports ModuleNotFoundError
+    } finally {
+      status('');
+    }
+  }
 }
+
+const FROM_PYPI = { seaborn: 'seaborn', openpyxl: 'openpyxl' };
+const pypiDone = new Set();
 
 // Call a Python function; async ones (run_cell_async) return an awaitable proxy.
 async function call({ module, name }, ...args) {

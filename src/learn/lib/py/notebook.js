@@ -57,7 +57,7 @@ export function errorHint(err) {
     case 'FileNotFoundError':
       return 'Không thấy tệp. Xem danh sách tệp có sẵn trong khung Dữ liệu; tệp thô nằm trong thư mục raw/.';
     case 'ModuleNotFoundError':
-      return 'Không có thư viện này. Trên trang học có sẵn pandas, numpy, matplotlib, scipy và thư viện chuẩn của Python.';
+      return 'Không có thư viện này. Trên trang học có sẵn pandas, numpy, matplotlib, scipy, seaborn và thư viện chuẩn của Python. Thư viện khác (thuần Python) cài bằng: import micropip; await micropip.install("tên")';
     case 'IndexError':
       return 'Vị trí vượt quá độ dài. Vị trí trong Python bắt đầu từ 0, phần tử cuối là [-1].';
     case 'ZeroDivisionError':

@@ -105,3 +105,24 @@ function rng(seed) {
   const head = Object.keys(rows[0]);
   write('raw/feedback.csv', [head.join(','), ...rows.map((r) => head.map((h) => cell(r[h])).join(','))].join('\n'));
 }
+
+// ---------------------------------------------------------------- ab_test.csv (Python only)
+// A checkout page experiment for the hypothesis testing lesson: each visitor sees version A (old)
+// or B (new). B lifts conversion (mostly on mobile); revenue per buyer is the same in both groups.
+{
+  const rand = rng(20251103);
+  const normal = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+  const pad = (n) => String(n).padStart(2, '0');
+  const rows = [];
+  for (let i = 1; i <= 6000; i++) {
+    const group = rand() < 0.5 ? 'A' : 'B';
+    const device = rand() < 0.62 ? 'Mobile' : 'Desktop';
+    const day = 3 + Math.floor(rand() * 28);
+    const base = device === 'Mobile' ? 0.085 : 0.125;
+    const lift = group === 'B' ? (device === 'Mobile' ? 0.03 : 0.008) : 0;
+    const converted = rand() < base + lift ? 1 : 0;
+    const revenue = converted ? Math.round(Math.exp(13.25 + 0.55 * normal()) / 1000) * 1000 : 0;
+    rows.push([i, group, device, `2025-11-${pad(day)}`, converted, revenue]);
+  }
+  write('ab_test.csv', ['UserID,Group,Device,VisitDate,Converted,Revenue', ...rows.map((r) => r.join(','))].join('\n'));
+}

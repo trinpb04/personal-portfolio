@@ -220,7 +220,7 @@ export default function PyPlaygroundPage() {
             <p className="text-text-primary font-semibold">Mẹo</p>
             <p><b className="text-text-primary">Shift+Enter</b> chạy cell; ở cell cuối sẽ thêm cell mới. <b className="text-text-primary">Ctrl+Space</b> mở gợi ý code.</p>
             <p>Notebook tự lưu trên trình duyệt này. Biến chỉ sống trong phiên: tải lại trang thì bấm Chạy tất cả.</p>
-            <p>Thư viện có sẵn: pandas, numpy, matplotlib, scipy, statsmodels. Thư viện khác như seaborn: chạy <code>import micropip; await micropip.install("seaborn")</code>.</p>
+            <p>Thư viện có sẵn: pandas, numpy, matplotlib, scipy, statsmodels; seaborn tự cài ở lần import đầu. Thư viện khác (thuần Python): chạy <code>import micropip; await micropip.install("tên")</code>.</p>
           </div>
           <div>
             <p className="text-xs font-mono font-bold uppercase tracking-widest text-text-secondary mb-2">Dữ liệu của khóa</p>

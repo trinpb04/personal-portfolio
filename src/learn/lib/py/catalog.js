@@ -39,7 +39,7 @@ export const PY_BUILTINS = [
   ['dir', 'dir(obj)', 'Các thuộc tính của đối tượng.'],
 ];
 
-export const PY_MODULES = ['pandas', 'numpy', 'matplotlib', 'math', 'datetime', 'statistics', 'json', 'csv', 'os', 're', 'random', 'collections', 'itertools', 'scipy'];
+export const PY_MODULES = ['pandas', 'numpy', 'matplotlib', 'math', 'datetime', 'statistics', 'json', 'csv', 'os', 're', 'random', 'collections', 'itertools', 'scipy', 'seaborn', 'sqlite3'];
 
 export const PD_FUNCS = [
   ['read_csv', 'pd.read_csv(path, sep=",", parse_dates=None, dtype=None, thousands=None, encoding="utf-8")', 'Đọc tệp CSV thành DataFrame.'],

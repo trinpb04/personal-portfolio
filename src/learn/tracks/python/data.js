@@ -7,6 +7,7 @@ export const DATA_FILES = [
   { name: 'products.csv', description: '32 sản phẩm: tên, nhóm hàng, ngành hàng, giá niêm yết, giá vốn, còn bán hay không, ngày ra mắt.' },
   { name: 'customers.csv', description: '140 khách hàng: tên, thành phố, miền, phân khúc, ngày đăng ký.' },
   { name: 'targets.csv', description: 'Chỉ tiêu doanh thu theo tháng và ngành hàng.' },
+  { name: 'ab_test.csv', description: 'Thử nghiệm A/B trang thanh toán tháng 11/2025 (6.000 lượt khách): nhóm A (cũ) hoặc B (mới), thiết bị, ngày, có mua không, doanh thu.' },
   { name: 'raw/orders_2025_01.csv', description: 'Đơn tháng 1/2025 xuất từ hệ thống, chưa làm sạch: ngày dd/mm/yyyy, tiền có dấu chấm ngăn cách nghìn, giảm giá dạng "5%", có dòng trùng, dòng trống, chữ thừa khoảng trắng.' },
   { name: 'raw/orders_2025_02.csv', description: 'Đơn tháng 2/2025, cùng cấu trúc với tháng 1 nhưng sạch hơn.' },
   { name: 'raw/customers.csv', description: 'Khách hàng nhập tay: tên và thành phố lẫn hoa thường, thừa khoảng trắng; số điện thoại bắt đầu bằng 0.' },
