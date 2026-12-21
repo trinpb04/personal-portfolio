@@ -56,9 +56,27 @@ hljs.registerLanguage('m', () => ({
   ],
 }));
 
-const ALIASES = { py: 'python', sh: 'bash', shell: 'bash', console: 'bash', yml: 'yaml', toml: 'ini', cfg: 'ini', docker: 'dockerfile', powerquery: 'm', pq: 'm', mcode: 'm' };
+// Mermaid (flowchart and erDiagram as used in the diagram track).
+hljs.registerLanguage('mermaid', () => ({
+  name: 'Mermaid',
+  keywords: {
+    keyword: 'flowchart graph subgraph end direction erDiagram classDef class style linkStyle click',
+    literal: 'TB TD LR RL BT',
+    built_in: 'PK FK UK',
+  },
+  contains: [
+    hljs.COMMENT('%%', '$'),
+    { scope: 'type', begin: /:::[\w-]+/ },
+    { scope: 'operator', begin: /[|}][|o](--|\.\.)[|o][|{]/ },
+    { scope: 'string', begin: '"', end: '"' },
+    { scope: 'operator', begin: /<?(-{2,}|={2,}|-\.+-)[>xo]?/ },
+    { scope: 'string', begin: /\|/, end: /\|/ },
+  ],
+}));
 
-export const LANG_LABELS = { python: 'Python', bash: 'Terminal', sql: 'SQL', yaml: 'YAML', json: 'JSON', ini: 'Config', dockerfile: 'Dockerfile', dax: 'DAX', m: 'Power Query M', text: 'Text' };
+const ALIASES = { py: 'python', sh: 'bash', shell: 'bash', console: 'bash', yml: 'yaml', toml: 'ini', cfg: 'ini', docker: 'dockerfile', powerquery: 'm', pq: 'm', mcode: 'm', mmd: 'mermaid' };
+
+export const LANG_LABELS = { python: 'Python', bash: 'Terminal', sql: 'SQL', yaml: 'YAML', json: 'JSON', ini: 'Config', dockerfile: 'Dockerfile', dax: 'DAX', m: 'Power Query M', mermaid: 'Mermaid', text: 'Text' };
 
 export function normalizeLang(lang) {
   const l = (lang || '').toLowerCase();

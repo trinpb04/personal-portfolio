@@ -769,3 +769,108 @@ button.pm-tool:hover { background: var(--tag-bg); color: var(--accent); }
 .py-md-view { padding: 4px 4px; border-radius: 10px; cursor: text; }
 .py-md-view:hover { background: var(--surface-low); }
 @media (hover: none) { .py-nb-add, .py-nb-tools { opacity: 1; } }
+
+/* ---------------------------------------------------------------- diagram editor (components/diagram) */
+.dg-editor {
+  display: flex; flex-direction: column; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card);
+  overflow: hidden; min-height: 420px;
+}
+.dg-editor.is-full { position: fixed; inset: 0; z-index: 60; border-radius: 0; height: 100dvh; }
+.dg-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 6px 8px; border-bottom: 1px solid var(--card-border);
+  background: var(--surface-high);
+}
+.dg-tool {
+  width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--text-secondary);
+}
+.dg-tool:hover:not(:disabled) { background: var(--tag-bg); color: var(--accent); }
+.dg-tool:disabled { opacity: .35; cursor: default; }
+.dg-tool.is-on { background: var(--tag-bg); color: var(--accent); }
+.dg-sep { width: 1px; height: 20px; background: var(--card-border); margin: 0 4px; }
+.dg-zoom { min-width: 48px; height: 32px; font-size: 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--text-secondary); border-radius: 8px; }
+.dg-zoom:hover { background: var(--tag-bg); color: var(--accent); }
+.dg-btn {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--text-primary);
+  border: 1px solid var(--card-border); border-radius: 8px; padding: 4px 10px; min-height: 32px; background: var(--card);
+}
+.dg-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.dg-btn:disabled { opacity: .45; cursor: default; }
+.dg-menu {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; width: 260px; padding: 4px; border-radius: 12px;
+  border: 1px solid var(--card-border); background: var(--card); box-shadow: var(--card-shadow-hover);
+}
+.dg-menu button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 13px; }
+.dg-menu button:hover, .dg-menu button:focus-visible { background: var(--tag-bg); }
+
+.dg-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 176px minmax(0, 1fr) 260px; }
+.dg-body.no-palette { grid-template-columns: minmax(0, 1fr) 260px; }
+.dg-body.no-panel { grid-template-columns: 176px minmax(0, 1fr); }
+.dg-body.no-palette.no-panel { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .dg-body, .dg-body.no-palette, .dg-body.no-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(320px, 1fr) auto; }
+  .dg-palette { max-height: 150px; border-right: 0 !important; border-bottom: 1px solid var(--card-border); }
+  .dg-palette-items { display: flex !important; flex-wrap: wrap; }
+  .dg-palette-item { width: auto !important; }
+  .dg-panel { max-height: 280px; border-left: 0 !important; border-top: 1px solid var(--card-border); }
+  .dg-editor:not(.is-full) { height: auto !important; }
+  .dg-editor:not(.is-full) .dg-area { min-height: 380px; }
+}
+.dg-palette { overflow-y: auto; padding: 8px; border-right: 1px solid var(--card-border); background: var(--surface-high); }
+.dg-palette-group + .dg-palette-group { margin-top: 10px; }
+.dg-panel-title { font-size: 10.5px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-secondary); margin: 0 4px 4px; }
+.dg-palette-items { display: grid; gap: 2px; }
+.dg-palette-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 6px; border-radius: 8px; font-size: 12.5px; line-height: 1.25;
+  color: var(--text-primary); text-align: left; cursor: grab;
+}
+.dg-palette-item:hover, .dg-palette-item:focus-visible { background: var(--tag-bg); }
+
+.dg-area { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #fbfaf7; outline: none; }
+.dg-area:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.dg-svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.dg-handle { cursor: crosshair; }
+.dg-inline-edit {
+  position: absolute; z-index: 5; resize: none; padding: 6px 8px; border-radius: 8px; border: 2px solid #2f8f6b; background: #ffffff;
+  color: #1f2933; font: 13px/1.35 'Segoe UI', Arial, sans-serif; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+}
+.dg-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #5b6470; font-size: 14px; pointer-events: none; }
+
+.dg-panel { min-width: 0; display: flex; flex-direction: column; border-left: 1px solid var(--card-border); background: var(--surface-high); }
+.dg-panel-tabs { display: flex; border-bottom: 1px solid var(--card-border); }
+.dg-panel-tabs button { flex: 1; min-height: 38px; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.dg-panel-tabs button.is-on { color: var(--text-primary); border-bottom-color: var(--accent); }
+.dg-panel-body { flex: 1; overflow-y: auto; padding: 12px; }
+.dg-field-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+.dg-input { min-height: 34px !important; padding: 6px 9px !important; font-size: 13.5px !important; border-radius: 8px !important; }
+.dg-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.dg-seg button { padding: 4px 10px; font-size: 12.5px; color: var(--text-secondary); min-height: 30px; }
+.dg-seg button + button { border-left: 1px solid var(--card-border); }
+.dg-seg button.is-on { background: var(--tag-bg); color: var(--accent); font-weight: 700; }
+.dg-swatch { width: 28px; height: 28px; border-radius: 8px; display: inline-grid; place-items: center; border: 2px solid transparent; }
+.dg-swatch.is-on { border-color: var(--accent); }
+.dg-swatch span { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid; font-size: 10px; font-weight: 700; display: grid; place-items: center; color: #1f2933; }
+.dg-tips { list-style: disc; padding-left: 18px; display: grid; gap: 6px; }
+.dg-layer { display: flex; align-items: center; gap: 2px; padding: 2px 4px; border-radius: 8px; border: 1px solid transparent; }
+.dg-layer.is-active { border-color: var(--card-border); background: var(--card); }
+.dg-icon-btn { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: var(--text-secondary); flex-shrink: 0; }
+.dg-icon-btn:hover:not(:disabled) { color: var(--accent); background: var(--tag-bg); }
+.dg-icon-btn:disabled { opacity: .3; }
+.dg-status { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 5px 12px; font-size: 12px; color: var(--text-secondary); border-top: 1px solid var(--card-border); background: var(--surface-high); }
+.dg-status-msg { color: var(--text-primary); }
+
+/* read-only figures and Mermaid widgets in lessons */
+.dg-figure { margin: 1.6em 0; border: 1px solid var(--card-border); border-radius: 14px; overflow: hidden; background: var(--card); }
+.dg-figure-canvas { background: #fbfaf7; overflow-x: auto; }
+.dg-figure-canvas svg { display: block; margin: 0 auto; }
+.dg-figure-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; border-top: 1px solid var(--card-border); background: var(--surface-high); }
+.dg-figure-caption { font-size: 13px; color: var(--text-secondary); margin-right: auto; padding-left: 4px; }
+/* code above the drawing in a lesson column; side by side only when the widget is wide */
+.dg-figure { container-type: inline-size; }
+.dg-mermaid { display: grid; gap: 0; grid-template-columns: minmax(0, 1fr); }
+.dg-mermaid-code { border-bottom: 1px solid var(--card-border); min-width: 0; }
+@container (min-width: 1000px) {
+  .dg-mermaid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .dg-mermaid-code { border-bottom: 0; border-right: 1px solid var(--card-border); }
+}
+.dg-mermaid-code .sql-editor-wrap, .dg-mermaid-code > div { border-radius: 0 !important; border: 0 !important; }
+.dg-mermaid-error { padding: 8px 12px; font-size: 13px; color: var(--bad); background: var(--bad-bg); border-top: 1px solid var(--card-border); }

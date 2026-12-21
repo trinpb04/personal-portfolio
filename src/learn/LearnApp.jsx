@@ -28,6 +28,12 @@ const PyExercisePage = lazy(() => import('./pages/py/PyExercisePage'));
 const PyPlaygroundPage = lazy(() => import('./pages/py/PyPlaygroundPage'));
 const PyLearnHomePage = lazy(() => import('./pages/py/PyLearnHomePage'));
 const PyLessonPage = lazy(() => import('./pages/py/PyLessonPage'));
+// Diagram pages: the editor, the Mermaid reader and the grader are loaded only here.
+const DgPracticePage = lazy(() => import('./pages/dg/DgPracticePage'));
+const DgExercisePage = lazy(() => import('./pages/dg/DgExercisePage'));
+const DgPlaygroundPage = lazy(() => import('./pages/dg/DgPlaygroundPage'));
+const DgLearnHomePage = lazy(() => import('./pages/dg/DgLearnHomePage'));
+const DgLessonPage = lazy(() => import('./pages/dg/DgLessonPage'));
 
 // Page set of each practice track.
 const PRACTICE_PAGES = {
@@ -35,8 +41,9 @@ const PRACTICE_PAGES = {
   dax: { Practice: DaxPracticePage, Exercise: DaxExercisePage, Playground: DaxPlaygroundPage, LearnHome: DaxLearnHomePage, Lesson: DaxLessonPage },
   powerbi: { Practice: PbiPracticePage, Exercise: PbiExercisePage, Playground: PbiPlaygroundPage, LearnHome: PbiLearnHomePage, Lesson: PbiLessonPage },
   python: { Practice: PyPracticePage, Exercise: PyExercisePage, Playground: PyPlaygroundPage, LearnHome: PyLearnHomePage, Lesson: PyLessonPage },
+  diagram: { Practice: DgPracticePage, Exercise: DgExercisePage, Playground: DgPlaygroundPage, LearnHome: DgLearnHomePage, Lesson: DgLessonPage },
 };
-const PLAYGROUND_NAME = { powerbi: 'Trình mô phỏng', python: 'Notebook' };
+const PLAYGROUND_NAME = { powerbi: 'Trình mô phỏng', python: 'Notebook', diagram: 'Bảng vẽ' };
 
 const EDIT = initEditMode();
 

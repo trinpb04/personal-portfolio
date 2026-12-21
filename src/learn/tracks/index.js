@@ -17,6 +17,8 @@ import pbiExercises from './powerbi/exercises.js';
 import { PARTS as pbiParts, LESSONS as pbiAllLessons, READY_LESSONS as pbiLessons } from './powerbi/lessons.js';
 import pyExercises from './python/exercises.js';
 import { PARTS as pyParts, LESSONS as pyAllLessons, READY_LESSONS as pyLessons } from './python/lessons.js';
+import dgExercises from './diagram/exercises.js';
+import { PARTS as dgParts, LESSONS as dgAllLessons, READY_LESSONS as dgLessons } from './diagram/lessons.js';
 
 // Lesson bodies are loaded on demand, one chunk per lesson.
 const airflowContent = import.meta.glob('./airflow/content/*.md', { query: '?raw', import: 'default' });
@@ -24,6 +26,7 @@ const sqlLessonContent = import.meta.glob('./sql/lessons/*.md', { query: '?raw',
 const daxLessonContent = import.meta.glob('./dax/lessons/*.md', { query: '?raw', import: 'default' });
 const pbiLessonContent = import.meta.glob('./powerbi/lessons/*.md', { query: '?raw', import: 'default' });
 const pyLessonContent = import.meta.glob('./python/lessons/*.md', { query: '?raw', import: 'default' });
+const dgLessonContent = import.meta.glob('./diagram/lessons/*.md', { query: '?raw', import: 'default' });
 
 function lessonLoader(globbed, dir) {
   return (slug) => {
@@ -111,6 +114,21 @@ export const TRACKS = [
     parts: pyParts,
     loadLesson: lessonLoader(pyLessonContent, 'python'),
     engineNote: 'Python 3.14 và pandas 3 chạy trên trình duyệt (Pyodide)',
+  },
+  {
+    id: 'diagram',
+    kind: 'practice',
+    status: 'active',
+    title: 'Vẽ sơ đồ',
+    seriesTitle: 'Vẽ sơ đồ dữ liệu và kiến trúc giải pháp',
+    taglineEn: 'Flowcharts, ERDs, data flows and solution architecture, drawn in a browser editor or written in Mermaid.',
+    description: 'Vẽ để người khác hiểu nhanh: ký hiệu và bố cục, lưu đồ, ERD và star schema, lineage và DAG, kiến trúc pipeline và giải pháp Power BI. Bảng vẽ kéo thả ngay trên trang, viết sơ đồ bằng Mermaid, xuất PNG, SVG, draw.io và chấm bài tự động.',
+    exercises: dgExercises,
+    lessons: dgLessons,
+    allLessons: dgAllLessons,
+    parts: dgParts,
+    loadLesson: lessonLoader(dgLessonContent, 'diagram'),
+    engineNote: 'Bảng vẽ và trình đọc Mermaid tự viết, chạy trên trình duyệt',
   },
 ];
 

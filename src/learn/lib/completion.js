@@ -213,6 +213,26 @@ function completeM(text, cursor, force) {
   return { from: cursor - prefix.length, to: cursor, items: rank(items, prefix) };
 }
 
+/* ---------------- Mermaid ---------------- */
+// context.kinds: [[kind, label], ...] of the diagram editor, offered after ":::".
+const MERMAID_KEYWORDS = ['flowchart LR', 'flowchart TB', 'subgraph', 'end', 'erDiagram', 'direction LR', 'direction TB', 'classDef', 'class'];
+
+function completeMermaid(text, cursor, force, context) {
+  const lineStart = text.lastIndexOf('\n', cursor - 1) + 1;
+  const line = text.slice(lineStart, cursor);
+  const cls = line.match(/:::([\w-]*)$/);
+  if (cls) {
+    const items = (context?.kinds || []).map(([k, label]) => ({ label: k, insert: k, kind: 'kw', detail: label, doc: '' }));
+    return { from: cursor - cls[1].length, to: cursor, items: rank(items, cls[1]) };
+  }
+  if (line.trim().includes(' ') && !force) return null; // only the first word of a line
+  const w = line.match(/([A-Za-z]+)$/);
+  const prefix = w ? w[1] : '';
+  if (!prefix && !force) return null;
+  const items = MERMAID_KEYWORDS.map((k) => ({ label: k, insert: k, kind: 'kw', detail: 'Mermaid', doc: '' }));
+  return { from: cursor - prefix.length, to: cursor, items: rank(items, prefix) };
+}
+
 /* ---------------- Python ---------------- */
 // context (optional, from the running notebook): { names: { var: typeName }, columns: { df: [col, ...] } }
 
@@ -285,7 +305,8 @@ function completePy(text, cursor, force, context) {
 
 export function complete(lang, text, cursor, force = false, context = null) {
   const res =
-    lang === 'dax' ? completeDax(text, cursor, force)
+    lang === 'mermaid' ? completeMermaid(text, cursor, force, context)
+      : lang === 'dax' ? completeDax(text, cursor, force)
       : lang === 'm' ? completeM(text, cursor, force)
         : lang === 'python' ? completePy(text, cursor, force, context)
           : completeSql(text, cursor, force);
